@@ -1,0 +1,105 @@
+{
+  "generator": "BadCharacters",
+  "made": "2026-11-30T23:17:53.773Z",
+  "options": {
+    "count": 6,
+    "seed": 5011,
+    "styles": [
+      "realistic"
+    ],
+    "races": [
+      "human"
+    ],
+    "theme": "casual",
+    "faction": "mercs",
+    "clips": [],
+    "categories": [],
+    "no-anims": true
+  },
+  "characters": [
+    {
+      "file": "001_mercenary-mesh.glb",
+      "name": "Mercenary Mesh",
+      "seed": 5011,
+      "style": "realistic",
+      "race": "human",
+      "theme": "modern",
+      "faction": "mercs",
+      "role": "merc",
+      "height": 1.638,
+      "triangles": 3648,
+      "clips": 0,
+      "kb": 231
+    },
+    {
+      "file": "002_mercenary-blockwood.glb",
+      "name": "Mercenary Blockwood",
+      "seed": 5112,
+      "style": "realistic",
+      "race": "human",
+      "theme": "modern",
+      "faction": "mercs",
+      "role": "merc",
+      "height": 1.778,
+      "triangles": 3756,
+      "clips": 0,
+      "kb": 224
+    },
+    {
+      "file": "003_mercenary-vertex.glb",
+      "name": "Mercenary Vertex",
+      "seed": 5213,
+      "style": "realistic",
+      "race": "human",
+      "theme": "modern",
+      "faction": "mercs",
+      "role": "merc",
+      "height": 1.722,
+      "triangles": 3760,
+      "clips": 0,
+      "kb": 232
+    },
+    {
+      "file": "004_mercenary-pixel.glb",
+      "name": "Mercenary Pixel",
+      "seed": 5314,
+      "style": "realistic",
+      "race": "human",
+      "theme": "modern",
+      "faction": "mercs",
+      "role": "merc",
+      "height": 1.908,
+      "triangles": 3600,
+      "clips": 0,
+      "kb": 222
+    },
+    {
+      "file": "005_mercenary-blockwood.glb",
+      "name": "Mercenary Blockwood",
+      "seed": 5415,
+      "style": "realistic",
+      "race": "human",
+      "theme": "modern",
+      "faction": "mercs",
+      "role": "merc",
+      "height": 1.738,
+      "triangles": 3800,
+      "clips": 0,
+      "kb": 232
+    },
+    {
+      "file": "006_mercenary-bonebridge.glb",
+      "name": "Mercenary Bonebridge",
+      "seed": 5516,
+      "style": "realistic",
+      "race": "human",
+      "theme": "modern",
+      "faction": "mercs",
+      "role": "merc",
+      "height": 1.661,
+      "triangles": 3744,
+      "clips": 0,
+      "kb": 231
+    }
+  ]
+}

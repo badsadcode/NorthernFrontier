@@ -1,0 +1,133 @@
+{
+  "generator": "BadCharacters",
+  "made": "2026-11-30T23:17:47.531Z",
+  "options": {
+    "count": 8,
+    "seed": 2011,
+    "styles": [
+      "realistic"
+    ],
+    "races": [
+      "human"
+    ],
+    "theme": "casual",
+    "faction": "workers",
+    "clips": [],
+    "categories": [],
+    "no-anims": true
+  },
+  "characters": [
+    {
+      "file": "001_worker-elbows.glb",
+      "name": "Worker Elbows",
+      "seed": 2011,
+      "style": "realistic",
+      "race": "human",
+      "theme": "worker",
+      "faction": "workers",
+      "role": "worker",
+      "height": 1.869,
+      "triangles": 3544,
+      "clips": 0,
+      "kb": 191
+    },
+    {
+      "file": "002_worker-pixel.glb",
+      "name": "Worker Pixel",
+      "seed": 2112,
+      "style": "realistic",
+      "race": "human",
+      "theme": "worker",
+      "faction": "workers",
+      "role": "worker",
+      "height": 1.575,
+      "triangles": 3372,
+      "clips": 0,
+      "kb": 184
+    },
+    {
+      "file": "003_worker-skinner.glb",
+      "name": "Worker Skinner",
+      "seed": 2213,
+      "style": "realistic",
+      "race": "human",
+      "theme": "worker",
+      "faction": "workers",
+      "role": "worker",
+      "height": 1.792,
+      "triangles": 3556,
+      "clips": 0,
+      "kb": 193
+    },
+    {
+      "file": "004_worker-kneecap.glb",
+      "name": "Worker Kneecap",
+      "seed": 2314,
+      "style": "realistic",
+      "race": "human",
+      "theme": "worker",
+      "faction": "workers",
+      "role": "worker",
+      "height": 1.827,
+      "triangles": 3424,
+      "clips": 0,
+      "kb": 186
+    },
+    {
+      "file": "005_worker-rigsby.glb",
+      "name": "Worker Rigsby",
+      "seed": 2415,
+      "style": "realistic",
+      "race": "human",
+      "theme": "worker",
+      "faction": "workers",
+      "role": "worker",
+      "height": 1.987,
+      "triangles": 3000,
+      "clips": 0,
+      "kb": 169
+    },
+    {
+      "file": "006_worker-blockwood.glb",
+      "name": "Worker Blockwood",
+      "seed": 2516,
+      "style": "realistic",
+      "race": "human",
+      "theme": "worker",
+      "faction": "workers",
+      "role": "worker",
+      "height": 1.743,
+      "triangles": 3336,
+      "clips": 0,
+      "kb": 181
+    },
+    {
+      "file": "007_worker-mesh.glb",
+      "name": "Worker Mesh",
+      "seed": 2617,
+      "style": "realistic",
+      "race": "human",
+      "theme": "worker",
+      "faction": "workers",
+      "role": "worker",
+      "height": 1.645,
+      "triangles": 3340,
+      "clips": 0,
+      "kb": 181
+    },
+    {
+      "file": "008_worker-kneecap.glb",
+      "name": "Worker Kneecap",
+      "seed": 2718,
+      "style": "realistic",
+      "race": "human",
+      "theme": "worker",
+      "faction": "workers",
+      "role": "worker",
+      "height": 1.719,
+      "triangles": 3000,
+      "clips": 0,
+      "kb": 163
+    }
+  ]
+}

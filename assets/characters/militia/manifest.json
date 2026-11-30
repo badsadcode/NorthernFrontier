@@ -1,0 +1,133 @@
+{
+  "generator": "BadCharacters",
+  "made": "2026-11-30T23:17:49.428Z",
+  "options": {
+    "count": 8,
+    "seed": 3011,
+    "styles": [
+      "realistic"
+    ],
+    "races": [
+      "human"
+    ],
+    "theme": "casual",
+    "faction": "militia",
+    "clips": [],
+    "categories": [],
+    "no-anims": true
+  },
+  "characters": [
+    {
+      "file": "001_militiaman-lowpoly.glb",
+      "name": "Militiaman Lowpoly",
+      "seed": 3011,
+      "style": "realistic",
+      "race": "human",
+      "theme": "soldier",
+      "faction": "militia",
+      "role": "guard",
+      "height": 1.663,
+      "triangles": 3236,
+      "clips": 0,
+      "kb": 192
+    },
+    {
+      "file": "002_militiaman-mesh.glb",
+      "name": "Militiaman Mesh",
+      "seed": 3112,
+      "style": "realistic",
+      "race": "human",
+      "theme": "soldier",
+      "faction": "militia",
+      "role": "guard",
+      "height": 1.666,
+      "triangles": 3364,
+      "clips": 0,
+      "kb": 201
+    },
+    {
+      "file": "003_militiaman-badly.glb",
+      "name": "Militiaman Badly",
+      "seed": 3213,
+      "style": "realistic",
+      "race": "human",
+      "theme": "soldier",
+      "faction": "militia",
+      "role": "guard",
+      "height": 1.629,
+      "triangles": 3672,
+      "clips": 0,
+      "kb": 202
+    },
+    {
+      "file": "004_militiaman-elbows.glb",
+      "name": "Militiaman Elbows",
+      "seed": 3314,
+      "style": "realistic",
+      "race": "human",
+      "theme": "soldier",
+      "faction": "militia",
+      "role": "guard",
+      "height": 1.55,
+      "triangles": 3492,
+      "clips": 0,
+      "kb": 195
+    },
+    {
+      "file": "005_militiaman-skinner.glb",
+      "name": "Militiaman Skinner",
+      "seed": 3415,
+      "style": "realistic",
+      "race": "human",
+      "theme": "soldier",
+      "faction": "militia",
+      "role": "guard",
+      "height": 1.882,
+      "triangles": 3312,
+      "clips": 0,
+      "kb": 197
+    },
+    {
+      "file": "006_militiaman-bonebridge.glb",
+      "name": "Militiaman Bonebridge",
+      "seed": 3516,
+      "style": "realistic",
+      "race": "human",
+      "theme": "soldier",
+      "faction": "militia",
+      "role": "guard",
+      "height": 1.801,
+      "triangles": 3720,
+      "clips": 0,
+      "kb": 222
+    },
+    {
+      "file": "007_militiaman-elbows.glb",
+      "name": "Militiaman Elbows",
+      "seed": 3617,
+      "style": "realistic",
+      "race": "human",
+      "theme": "soldier",
+      "faction": "militia",
+      "role": "guard",
+      "height": 1.922,
+      "triangles": 3800,
+      "clips": 0,
+      "kb": 206
+    },
+    {
+      "file": "008_militiaman-bonebridge.glb",
+      "name": "Militiaman Bonebridge",
+      "seed": 3718,
+      "style": "realistic",
+      "race": "human",
+      "theme": "soldier",
+      "faction": "militia",
+      "role": "guard",
+      "height": 1.727,
+      "triangles": 3460,
+      "clips": 0,
+      "kb": 208
+    }
+  ]
+}

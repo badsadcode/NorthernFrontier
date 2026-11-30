@@ -1,0 +1,8 @@
+{ "format": "badcharacters-faction", "version": 1, "id": "militia",
+  "faction": { "label": "Frontier militia", "blurb": "Old army surplus, armbands, patrol caps.", "base": "soldier", "women": 0.15, "height": [1.68, 1.9],
+    "slots": { "hair": { "short": 3, "none": 1 }, "beard": { "stubble": 2, "none": 2, "mustache": 1 }, "head": { "ushanka": 2, "patrol": 2, "helmet": 1, "beret": 1 }, "mask": { "none": 1 },
+      "top": { "fieldjacket": 3, "fatigues": 2, "coat": 1 }, "bottom": { "cargo": 3 }, "legs": { "none": 2, "gaiters": 1 }, "feet": { "tallboots": 2, "boots": 2 }, "hands": { "gloves": 2, "none": 1 },
+      "armor": { "chestrig": 2, "webbing": 2, "vest": 1 }, "belt": { "utility": 2 }, "back": { "backpack": 2, "radio": 1, "none": 1 }, "neck": { "none": 2, "scarf": 1 }, "prop": { "none": 1 } },
+    "palette": ["#4a5238", "#3e4430", "#5a5a42", "#6a6a52"], "accents": ["#2a6ab0", "#c8c8c8"],
+    "patterns": { "top": { "solid": 2, "camo": 3 }, "bottom": { "solid": 2, "camo": 2 } }, "skins": ["#f0c8a8", "#e3b48f", "#d29b74"], "hairColors": ["#2a1d14", "#5a4a3a"], "weaponStyles": [],
+    "roles": [ { "id": "guard", "label": "Militiaman", "weight": 1 } ] } }

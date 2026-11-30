@@ -1,0 +1,10 @@
+.godot/
+.import/
+bin/
+obj/
+build/
+dist/
+*.user
+.vs/
+.vscode/
+node_modules/

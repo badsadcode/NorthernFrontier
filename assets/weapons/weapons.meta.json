@@ -1,0 +1,6447 @@
+{
+ "toz17": {
+  "sockets": [
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Muzzle",
+    "position": [
+     0,
+     0.0653,
+     0.7372
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Muzzle tip: projectiles, flashes, tracers."
+   },
+   {
+    "name": "SOCKET_Shoulder",
+    "parent": "Stock",
+    "position": [
+     0,
+     0.0015,
+     -0.3114
+    ],
+    "forward": [
+     0,
+     0,
+     -1
+    ],
+    "description": "Butt of the stock, where it meets the shoulder."
+   },
+   {
+    "name": "SOCKET_Optic",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.088,
+     0.1378
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Optic mount point on top of the weapon."
+   },
+   {
+    "name": "SOCKET_Optic_Rear",
+    "parent": "Optic",
+    "position": [
+     0,
+     0.104,
+     -0.0089
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Rear lens of the optic (or rear sight aperture) on the sight line; its distance to SOCKET_ADS is the eye relief."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.104,
+     -0.0789
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position when aiming down sights (place the camera here)."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Grip",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Trigger hand on the pistol grip."
+   },
+   {
+    "name": "SOCKET_Hand_Support",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0302,
+     0.4326
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Support hand under the handguard."
+   },
+   {
+    "name": "SOCKET_Underbarrel",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0422,
+     0.4182
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Underbarrel attachment mount (grip, launcher). Attachments hang down from here."
+   },
+   {
+    "name": "SOCKET_Side",
+    "parent": "Handguard",
+    "position": [
+     -0.0231,
+     0.0653,
+     0.5072
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Right-side rail mount (light, laser). Side attachments are built already turned to this side."
+   },
+   {
+    "name": "SOCKET_Barrel_End",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0653,
+     0.7372
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bare barrel tip: muzzle devices screw on here."
+   },
+   {
+    "name": "SOCKET_Bayonet",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0537,
+     0.6522
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bayonet lug under the barrel: bayonets snap on here, blade toward +Z."
+   },
+   {
+    "name": "SOCKET_Magazine",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0255,
+     0.1119
+    ],
+    "forward": [
+     0,
+     -1,
+     0
+    ],
+    "description": "Magazine well: magazine attaches here, pointing down."
+   },
+   {
+    "name": "SOCKET_Eject",
+    "parent": "Receiver",
+    "position": [
+     -0.0296,
+     0.0693,
+     0.1378
+    ],
+    "forward": [
+     -1,
+     0.3,
+     -0.2
+    ],
+    "description": "Ejection port on the right side: shell casings / heat vents."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.0706,
+    -0.1428,
+    -0.3114
+   ],
+   "max": [
+    0.0315,
+    0.1114,
+    0.7372
+   ],
+   "size": [
+    0.1021,
+    0.2542,
+    1.0486
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "rifle",
+    "action": "bolt",
+    "feed": {
+     "type": "box",
+     "capacity": 20,
+     "ammo": "rifle_303",
+     "detachable": true,
+     "magazine": "rifle_303_box_20"
+    },
+    "sights": {
+     "kind": "irons",
+     "magnification": 1
+    },
+    "mounts": {
+     "optic": "dovetail",
+     "muzzle": "thread",
+     "side": "none",
+     "underbarrel": "none",
+     "bayonet": "lug"
+    },
+    "length": 1.0486,
+    "closest": {
+     "family": "rifle",
+     "action": "bolt",
+     "feed_type": "box",
+     "sights_kind": "irons"
+    },
+    "measure": {
+     "bore": 0.0104,
+     "muzzle_od": 0.0232,
+     "receiver_width": 0.0513,
+     "handguard_height": 0.0462,
+     "top_rail": {
+      "from": [
+       0,
+       0.088,
+       -0.0189
+      ],
+      "to": [
+       0,
+       0.088,
+       0.2642
+      ]
+     }
+    }
+   }
+  }
+ },
+ "mosin": {
+  "sockets": [
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Muzzle",
+    "position": [
+     0,
+     0.0552,
+     0.8163
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Muzzle tip: projectiles, flashes, tracers."
+   },
+   {
+    "name": "SOCKET_Shoulder",
+    "parent": "Stock",
+    "position": [
+     0,
+     0.0076,
+     -0.3339
+    ],
+    "forward": [
+     0,
+     0,
+     -1
+    ],
+    "description": "Steel butt plate."
+   },
+   {
+    "name": "SOCKET_Optic",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0729,
+     0.1543
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Optic mount point on top of the weapon."
+   },
+   {
+    "name": "SOCKET_Optic_Rear",
+    "parent": "Optic",
+    "position": [
+     0,
+     0.0889,
+     -0.0207
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Rear lens of the optic (or rear sight aperture) on the sight line; its distance to SOCKET_ADS is the eye relief."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0889,
+     -0.0907
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position when aiming down sights (place the camera here)."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Grip",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Trigger hand on the pistol grip."
+   },
+   {
+    "name": "SOCKET_Hand_Support",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0215,
+     0.4824
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Support hand under the handguard."
+   },
+   {
+    "name": "SOCKET_Underbarrel",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0335,
+     0.4671
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Underbarrel attachment mount (grip, launcher). Attachments hang down from here."
+   },
+   {
+    "name": "SOCKET_Side",
+    "parent": "Handguard",
+    "position": [
+     -0.0217,
+     0.0552,
+     0.5653
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Right-side rail mount (light, laser). Side attachments are built already turned to this side."
+   },
+   {
+    "name": "SOCKET_Barrel_End",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0552,
+     0.7803
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bare barrel tip: muzzle devices screw on here."
+   },
+   {
+    "name": "SOCKET_Bayonet",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.045,
+     0.6953
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bayonet lug under the barrel: bayonets snap on here, blade toward +Z."
+   },
+   {
+    "name": "SOCKET_Magazine",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0242,
+     0.1165
+    ],
+    "forward": [
+     0,
+     -1,
+     0
+    ],
+    "description": "Magazine well: magazine attaches here, pointing down."
+   },
+   {
+    "name": "SOCKET_Eject",
+    "parent": "Receiver",
+    "position": [
+     -0.0293,
+     0.0592,
+     0.1543
+    ],
+    "forward": [
+     -1,
+     0.3,
+     -0.2
+    ],
+    "description": "Ejection port on the right side: shell casings / heat vents."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.0703,
+    -0.0465,
+    -0.3339
+   ],
+   "max": [
+    0.0309,
+    0.0999,
+    0.8163
+   ],
+   "size": [
+    0.1012,
+    0.1463,
+    1.1503
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "rifle",
+    "action": "bolt",
+    "feed": {
+     "type": "clip",
+     "capacity": 5,
+     "ammo": "rifle_303",
+     "detachable": false
+    },
+    "sights": {
+     "kind": "irons",
+     "magnification": 1
+    },
+    "mounts": {
+     "optic": "dovetail",
+     "muzzle": "thread",
+     "side": "none",
+     "underbarrel": "none",
+     "bayonet": "lug"
+    },
+    "length": 1.1503,
+    "closest": {
+     "family": "rifle",
+     "action": "bolt",
+     "feed_type": "clip",
+     "sights_kind": "irons"
+    },
+    "measure": {
+     "bore": 0.0092,
+     "muzzle_od": 0.0204,
+     "receiver_width": 0.0505,
+     "handguard_height": 0.0433,
+     "top_rail": {
+      "from": [
+       0,
+       0.0729,
+       -0.0307
+      ],
+      "to": [
+       0,
+       0.0729,
+       0.3038
+      ]
+     }
+    }
+   }
+  }
+ },
+ "mosin_pu": {
+  "sockets": [
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Muzzle",
+    "position": [
+     0,
+     0.0567,
+     0.9898
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Muzzle tip: projectiles, flashes, tracers."
+   },
+   {
+    "name": "SOCKET_Shoulder",
+    "parent": "Stock",
+    "position": [
+     0,
+     0.0093,
+     -0.3688
+    ],
+    "forward": [
+     0,
+     0,
+     -1
+    ],
+    "description": "Steel butt plate."
+   },
+   {
+    "name": "SOCKET_Optic",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0753,
+     0.1616
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Optic mount point on top of the weapon."
+   },
+   {
+    "name": "SOCKET_Optic_Rear",
+    "parent": "Optic",
+    "position": [
+     0,
+     0.1062,
+     -0.0209
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Rear lens of the optic (or rear sight aperture) on the sight line; its distance to SOCKET_ADS is the eye relief."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.1062,
+     -0.0909
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position when aiming down sights (place the camera here)."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Grip",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Trigger hand on the pistol grip."
+   },
+   {
+    "name": "SOCKET_Hand_Support",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0212,
+     0.5063
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Support hand under the handguard."
+   },
+   {
+    "name": "SOCKET_Underbarrel",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0332,
+     0.491
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Underbarrel attachment mount (grip, launcher). Attachments hang down from here."
+   },
+   {
+    "name": "SOCKET_Side",
+    "parent": "Handguard",
+    "position": [
+     -0.0235,
+     0.0567,
+     0.5894
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Right-side rail mount (light, laser). Side attachments are built already turned to this side."
+   },
+   {
+    "name": "SOCKET_Barrel_End",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0567,
+     0.9538
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bare barrel tip: muzzle devices screw on here."
+   },
+   {
+    "name": "SOCKET_Bayonet",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0456,
+     0.8688
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bayonet lug under the barrel: bayonets snap on here, blade toward +Z."
+   },
+   {
+    "name": "SOCKET_Magazine",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0242,
+     0.1165
+    ],
+    "forward": [
+     0,
+     -1,
+     0
+    ],
+    "description": "Magazine well: magazine attaches here, pointing down."
+   },
+   {
+    "name": "SOCKET_Eject",
+    "parent": "Receiver",
+    "position": [
+     -0.0305,
+     0.0607,
+     0.1616
+    ],
+    "forward": [
+     -1,
+     0.3,
+     -0.2
+    ],
+    "description": "Ejection port on the right side: shell casings / heat vents."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.0715,
+    -0.0449,
+    -0.3688
+   ],
+   "max": [
+    0.0309,
+    0.1362,
+    0.9898
+   ],
+   "size": [
+    0.1025,
+    0.1812,
+    1.3586
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "sniper",
+    "action": "bolt",
+    "feed": {
+     "type": "clip",
+     "capacity": 5,
+     "ammo": "rifle_762",
+     "detachable": false
+    },
+    "sights": {
+     "kind": "scope",
+     "magnification": 4
+    },
+    "mounts": {
+     "optic": "dovetail",
+     "muzzle": "thread",
+     "side": "none",
+     "underbarrel": "none",
+     "bayonet": "none"
+    },
+    "length": 1.3586,
+    "closest": {
+     "family": "sniper",
+     "action": "bolt",
+     "feed_type": "clip",
+     "sights_kind": "scope"
+    },
+    "measure": {
+     "bore": 0.0101,
+     "muzzle_od": 0.0224,
+     "receiver_width": 0.0531,
+     "handguard_height": 0.047,
+     "top_rail": {
+      "from": [
+       0,
+       0.0753,
+       -0.0434
+      ],
+      "to": [
+       0,
+       0.0753,
+       0.3275
+      ]
+     }
+    }
+   }
+  }
+ },
+ "sporter": {
+  "sockets": [
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Muzzle",
+    "position": [
+     0,
+     0.0646,
+     0.6728
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Muzzle tip: projectiles, flashes, tracers."
+   },
+   {
+    "name": "SOCKET_Shoulder",
+    "parent": "Stock",
+    "position": [
+     0,
+     0.0173,
+     -0.4085
+    ],
+    "forward": [
+     0,
+     0,
+     -1
+    ],
+    "description": "Butt of the stock, where it meets the shoulder."
+   },
+   {
+    "name": "SOCKET_Optic",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0949,
+     0.0863
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Optic mount point on top of the weapon."
+   },
+   {
+    "name": "SOCKET_Optic_Rear",
+    "parent": "Optic",
+    "position": [
+     0,
+     0.1348,
+     -0.0911
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Rear lens of the optic (or rear sight aperture) on the sight line; its distance to SOCKET_ADS is the eye relief."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.1348,
+     -0.1611
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position when aiming down sights (place the camera here)."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Grip",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Trigger hand on the pistol grip."
+   },
+   {
+    "name": "SOCKET_Hand_Support",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0262,
+     0.3395
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Support hand under the handguard."
+   },
+   {
+    "name": "SOCKET_Underbarrel",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0382,
+     0.3276
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Underbarrel attachment mount (grip, launcher). Attachments hang down from here."
+   },
+   {
+    "name": "SOCKET_Side",
+    "parent": "Receiver",
+    "position": [
+     -0.0264,
+     0.0646,
+     0.3912
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Right-side rail mount (light, laser). Side attachments are built already turned to this side."
+   },
+   {
+    "name": "SOCKET_Barrel_End",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0646,
+     0.6368
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bare barrel tip: muzzle devices screw on here."
+   },
+   {
+    "name": "SOCKET_Bayonet",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0527,
+     0.5518
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bayonet lug under the barrel: bayonets snap on here, blade toward +Z."
+   },
+   {
+    "name": "SOCKET_Magazine",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0248,
+     0.1138
+    ],
+    "forward": [
+     0,
+     -1,
+     0
+    ],
+    "description": "Magazine well: magazine attaches here, pointing down."
+   },
+   {
+    "name": "SOCKET_Eject",
+    "parent": "Receiver",
+    "position": [
+     -0.0297,
+     0.0686,
+     0.0863
+    ],
+    "forward": [
+     -1,
+     0.3,
+     -0.2
+    ],
+    "description": "Ejection port on the right side: shell casings / heat vents."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.0707,
+    -0.0588,
+    -0.4085
+   ],
+   "max": [
+    0.0321,
+    0.1664,
+    0.6728
+   ],
+   "size": [
+    0.1028,
+    0.2252,
+    1.0813
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "sniper",
+    "action": "bolt",
+    "feed": {
+     "type": "clip",
+     "capacity": 5,
+     "ammo": "rifle_762",
+     "detachable": false
+    },
+    "sights": {
+     "kind": "scope",
+     "magnification": 4
+    },
+    "mounts": {
+     "optic": "rail",
+     "muzzle": "thread",
+     "side": "none",
+     "underbarrel": "none",
+     "bayonet": "none"
+    },
+    "length": 1.0813,
+    "closest": {
+     "family": "sniper",
+     "action": "bolt",
+     "feed_type": "clip",
+     "sights_kind": "scope"
+    },
+    "measure": {
+     "bore": 0.0107,
+     "muzzle_od": 0.0237,
+     "receiver_width": 0.0514,
+     "handguard_height": 0.0528,
+     "top_rail": {
+      "from": [
+       0,
+       0.0949,
+       -0.0538
+      ],
+      "to": [
+       0,
+       0.0949,
+       0.1991
+      ]
+     }
+    }
+   }
+  }
+ },
+ "magnum": {
+  "sockets": [
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Muzzle",
+    "position": [
+     0,
+     0.0625,
+     0.9545
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Muzzle tip: projectiles, flashes, tracers."
+   },
+   {
+    "name": "SOCKET_Shoulder",
+    "parent": "Stock",
+    "position": [
+     0,
+     0.0048,
+     -0.3961
+    ],
+    "forward": [
+     0,
+     0,
+     -1
+    ],
+    "description": "Butt of the stock, where it meets the shoulder."
+   },
+   {
+    "name": "SOCKET_Optic",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0837,
+     0.0833
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Optic mount point on top of the weapon."
+   },
+   {
+    "name": "SOCKET_Optic_Rear",
+    "parent": "Optic",
+    "position": [
+     0,
+     0.121,
+     -0.0716
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Rear lens of the optic (or rear sight aperture) on the sight line; its distance to SOCKET_ADS is the eye relief."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.121,
+     -0.1416
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position when aiming down sights (place the camera here)."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Grip",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Trigger hand on the pistol grip."
+   },
+   {
+    "name": "SOCKET_Hand_Support",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.026,
+     0.4105
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Support hand under the handguard."
+   },
+   {
+    "name": "SOCKET_Underbarrel",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.038,
+     0.3931
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Underbarrel attachment mount (grip, launcher). Attachments hang down from here."
+   },
+   {
+    "name": "SOCKET_Side",
+    "parent": "Receiver",
+    "position": [
+     -0.0245,
+     0.0625,
+     0.5116
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Right-side rail mount (light, laser). Side attachments are built already turned to this side."
+   },
+   {
+    "name": "SOCKET_Barrel_End",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0625,
+     0.9115
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bare barrel tip: muzzle devices screw on here."
+   },
+   {
+    "name": "SOCKET_Bayonet",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0518,
+     0.8265
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bayonet lug under the barrel: bayonets snap on here, blade toward +Z."
+   },
+   {
+    "name": "SOCKET_Magazine",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0254,
+     0.1118
+    ],
+    "forward": [
+     0,
+     -1,
+     0
+    ],
+    "description": "Magazine well: magazine attaches here, pointing down."
+   },
+   {
+    "name": "SOCKET_Eject",
+    "parent": "Receiver",
+    "position": [
+     -0.0304,
+     0.0665,
+     0.0833
+    ],
+    "forward": [
+     -1,
+     0.3,
+     -0.2
+    ],
+    "description": "Ejection port on the right side: shell casings / heat vents."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.0714,
+    -0.0846,
+    -0.3961
+   ],
+   "max": [
+    0.026,
+    0.151,
+    0.9545
+   ],
+   "size": [
+    0.0974,
+    0.2356,
+    1.3506
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "sniper",
+    "action": "bolt",
+    "feed": {
+     "type": "box",
+     "capacity": 6,
+     "ammo": "rifle_762",
+     "detachable": true,
+     "magazine": "rifle_762_box_6"
+    },
+    "sights": {
+     "kind": "scope",
+     "magnification": 4
+    },
+    "mounts": {
+     "optic": "rail",
+     "muzzle": "thread",
+     "side": "none",
+     "underbarrel": "none",
+     "bayonet": "none"
+    },
+    "length": 1.3506,
+    "closest": {
+     "family": "sniper",
+     "action": "bolt",
+     "feed_type": "box",
+     "sights_kind": "scope"
+    },
+    "measure": {
+     "bore": 0.0097,
+     "muzzle_od": 0.0215,
+     "receiver_width": 0.0527,
+     "handguard_height": 0.049,
+     "top_rail": {
+      "from": [
+       0,
+       0.0837,
+       -0.0734
+      ],
+      "to": [
+       0,
+       0.0837,
+       0.2097
+      ]
+     }
+    }
+   }
+  }
+ },
+ "lever": {
+  "sockets": [
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Muzzle",
+    "position": [
+     0,
+     0.0629,
+     0.6328
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Muzzle tip: projectiles, flashes, tracers."
+   },
+   {
+    "name": "SOCKET_Shoulder",
+    "parent": "Stock",
+    "position": [
+     0,
+     0.0135,
+     -0.4057
+    ],
+    "forward": [
+     0,
+     0,
+     -1
+    ],
+    "description": "Butt of the stock, where it meets the shoulder."
+   },
+   {
+    "name": "SOCKET_Optic",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0887,
+     0.0449
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Optic mount point on top of the weapon."
+   },
+   {
+    "name": "SOCKET_Optic_Rear",
+    "parent": "Optic",
+    "position": [
+     0,
+     0.1047,
+     -0.0377
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Rear lens of the optic (or rear sight aperture) on the sight line; its distance to SOCKET_ADS is the eye relief."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.1047,
+     -0.1077
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position when aiming down sights (place the camera here)."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Grip",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Trigger hand on the pistol grip."
+   },
+   {
+    "name": "SOCKET_Hand_Support",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0292,
+     0.292
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Support hand under the handguard."
+   },
+   {
+    "name": "SOCKET_Underbarrel",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0412,
+     0.2772
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Underbarrel attachment mount (grip, launcher). Attachments hang down from here."
+   },
+   {
+    "name": "SOCKET_Side",
+    "parent": "Handguard",
+    "position": [
+     -0.0217,
+     0.0629,
+     0.3705
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Right-side rail mount (light, laser). Side attachments are built already turned to this side."
+   },
+   {
+    "name": "SOCKET_Barrel_End",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0629,
+     0.6328
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bare barrel tip: muzzle devices screw on here."
+   },
+   {
+    "name": "SOCKET_Bayonet",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0316,
+     0.5478
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bayonet lug under the barrel: bayonets snap on here, blade toward +Z."
+   },
+   {
+    "name": "SOCKET_Magazine",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0234,
+     0.0943
+    ],
+    "forward": [
+     0,
+     -1,
+     0
+    ],
+    "description": "Magazine well: magazine attaches here, pointing down."
+   },
+   {
+    "name": "SOCKET_Eject",
+    "parent": "Receiver",
+    "position": [
+     -0.029,
+     0.0669,
+     0.0449
+    ],
+    "forward": [
+     -1,
+     0.3,
+     -0.2
+    ],
+    "description": "Ejection port on the right side: shell casings / heat vents."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.0437,
+    -0.0751,
+    -0.4057
+   ],
+   "max": [
+    0.0305,
+    0.1117,
+    0.6328
+   ],
+   "size": [
+    0.0743,
+    0.1867,
+    1.0385
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "rifle",
+    "action": "lever",
+    "feed": {
+     "type": "tube",
+     "capacity": 8,
+     "ammo": "rifle_303",
+     "detachable": false
+    },
+    "sights": {
+     "kind": "irons",
+     "magnification": 1
+    },
+    "mounts": {
+     "optic": "dovetail",
+     "muzzle": "thread",
+     "side": "none",
+     "underbarrel": "none",
+     "bayonet": "none"
+    },
+    "length": 1.0385,
+    "closest": {
+     "family": "rifle",
+     "action": "lever",
+     "feed_type": "tube",
+     "sights_kind": "irons"
+    },
+    "measure": {
+     "bore": 0.0091,
+     "muzzle_od": 0.0202,
+     "receiver_width": 0.05,
+     "handguard_height": 0.0434,
+     "top_rail": {
+      "from": [
+       0,
+       0.0887,
+       -0.0477
+      ],
+      "to": [
+       0,
+       0.0887,
+       0.1189
+      ]
+     }
+    }
+   }
+  }
+ },
+ "sks": {
+  "sockets": [
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Muzzle",
+    "position": [
+     0,
+     0.066,
+     0.6755
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Muzzle tip: projectiles, flashes, tracers."
+   },
+   {
+    "name": "SOCKET_Shoulder",
+    "parent": "Stock",
+    "position": [
+     0,
+     0.0085,
+     -0.2897
+    ],
+    "forward": [
+     0,
+     0,
+     -1
+    ],
+    "description": "Butt of the stock, where it meets the shoulder."
+   },
+   {
+    "name": "SOCKET_Bayonet_Tip",
+    "parent": "Bayonet",
+    "position": [
+     0,
+     0.0222,
+     0.8549
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bayonet point: melee trace / stab origin."
+   },
+   {
+    "name": "SOCKET_Optic",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.1071,
+     0.1119
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Optic mount point on top of the weapon."
+   },
+   {
+    "name": "SOCKET_Optic_Rear",
+    "parent": "Optic",
+    "position": [
+     0,
+     0.1231,
+     -0.0092
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Rear lens of the optic (or rear sight aperture) on the sight line; its distance to SOCKET_ADS is the eye relief."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.1231,
+     -0.0792
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position when aiming down sights (place the camera here)."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Grip",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Trigger hand on the pistol grip."
+   },
+   {
+    "name": "SOCKET_Hand_Support",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0316,
+     0.3848
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Support hand under the handguard."
+   },
+   {
+    "name": "SOCKET_Underbarrel",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0436,
+     0.3705
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Underbarrel attachment mount (grip, launcher). Attachments hang down from here."
+   },
+   {
+    "name": "SOCKET_Side",
+    "parent": "Handguard",
+    "position": [
+     -0.0224,
+     0.066,
+     0.4588
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Right-side rail mount (light, laser). Side attachments are built already turned to this side."
+   },
+   {
+    "name": "SOCKET_Barrel_End",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.066,
+     0.6395
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bare barrel tip: muzzle devices screw on here."
+   },
+   {
+    "name": "SOCKET_Bayonet",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0535,
+     0.5545
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bayonet lug under the barrel: bayonets snap on here, blade toward +Z."
+   },
+   {
+    "name": "SOCKET_Magazine",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0256,
+     0.1118
+    ],
+    "forward": [
+     0,
+     -1,
+     0
+    ],
+    "description": "Magazine well: magazine attaches here, pointing down."
+   },
+   {
+    "name": "SOCKET_Eject",
+    "parent": "Receiver",
+    "position": [
+     -0.0297,
+     0.07,
+     0.1119
+    ],
+    "forward": [
+     -1,
+     0.3,
+     -0.2
+    ],
+    "description": "Ejection port on the right side: shell casings / heat vents."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.0293,
+    -0.0845,
+    -0.2897
+   ],
+   "max": [
+    0.0293,
+    0.1301,
+    0.8549
+   ],
+   "size": [
+    0.0587,
+    0.2146,
+    1.1446
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "rifle",
+    "action": "semi",
+    "feed": {
+     "type": "clip",
+     "capacity": 5,
+     "ammo": "rifle_762",
+     "detachable": false
+    },
+    "sights": {
+     "kind": "irons",
+     "magnification": 1
+    },
+    "mounts": {
+     "optic": "dovetail",
+     "muzzle": "thread",
+     "side": "none",
+     "underbarrel": "none",
+     "bayonet": "lug"
+    },
+    "length": 1.1446,
+    "closest": {
+     "family": "rifle",
+     "action": "semi",
+     "feed_type": "clip",
+     "sights_kind": "irons"
+    },
+    "measure": {
+     "bore": 0.0113,
+     "muzzle_od": 0.025,
+     "receiver_width": 0.0515,
+     "handguard_height": 0.0448,
+     "top_rail": {
+      "from": [
+       0,
+       0.1071,
+       -0.0192
+      ],
+      "to": [
+       0,
+       0.1071,
+       0.2172
+      ]
+     }
+    }
+   }
+  }
+ },
+ "vepr": {
+  "sockets": [
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Muzzle",
+    "position": [
+     0,
+     0.0544,
+     0.7257
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Muzzle tip: projectiles, flashes, tracers."
+   },
+   {
+    "name": "SOCKET_Shoulder",
+    "parent": "Stock",
+    "position": [
+     0,
+     0.0109,
+     -0.2862
+    ],
+    "forward": [
+     0,
+     0,
+     -1
+    ],
+    "description": "Butt of the stock, where it meets the shoulder."
+   },
+   {
+    "name": "SOCKET_Optic",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0851,
+     0.1129
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Optic mount point on top of the weapon."
+   },
+   {
+    "name": "SOCKET_Optic_Rear",
+    "parent": "Optic",
+    "position": [
+     0,
+     0.1101,
+     0.0909
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Rear lens of the optic (or rear sight aperture) on the sight line; its distance to SOCKET_ADS is the eye relief."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.1101,
+     0.0209
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position when aiming down sights (place the camera here)."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Grip",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Trigger hand on the pistol grip."
+   },
+   {
+    "name": "SOCKET_Hand_Support",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.02,
+     0.3954
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Support hand under the handguard."
+   },
+   {
+    "name": "SOCKET_Underbarrel",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.032,
+     0.38
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Underbarrel attachment mount (grip, launcher). Attachments hang down from here."
+   },
+   {
+    "name": "SOCKET_Side",
+    "parent": "Handguard",
+    "position": [
+     -0.0224,
+     0.0544,
+     0.4796
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Right-side rail mount (light, laser). Side attachments are built already turned to this side."
+   },
+   {
+    "name": "SOCKET_Barrel_End",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0544,
+     0.6782
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bare barrel tip: muzzle devices screw on here."
+   },
+   {
+    "name": "SOCKET_Bayonet",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0435,
+     0.5932
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bayonet lug under the barrel: bayonets snap on here, blade toward +Z."
+   },
+   {
+    "name": "SOCKET_Magazine",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0252,
+     0.1123
+    ],
+    "forward": [
+     0,
+     -1,
+     0
+    ],
+    "description": "Magazine well: magazine attaches here, pointing down."
+   },
+   {
+    "name": "SOCKET_Eject",
+    "parent": "Receiver",
+    "position": [
+     -0.0283,
+     0.0584,
+     0.1129
+    ],
+    "forward": [
+     -1,
+     0.3,
+     -0.2
+    ],
+    "description": "Ejection port on the right side: shell casings / heat vents."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.0423,
+    -0.1005,
+    -0.2862
+   ],
+   "max": [
+    0.026,
+    0.1321,
+    0.7257
+   ],
+   "size": [
+    0.0683,
+    0.2326,
+    1.0119
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "rifle",
+    "action": "auto",
+    "feed": {
+     "type": "box",
+     "capacity": 20,
+     "ammo": "rifle_556",
+     "detachable": true,
+     "magazine": "rifle_556_box_20"
+    },
+    "sights": {
+     "kind": "dot",
+     "magnification": 1
+    },
+    "mounts": {
+     "optic": "rail",
+     "muzzle": "thread",
+     "side": "rail",
+     "underbarrel": "rail",
+     "bayonet": "none"
+    },
+    "length": 1.0119,
+    "closest": {
+     "family": "rifle",
+     "action": "auto",
+     "feed_type": "box",
+     "sights_kind": "scope"
+    },
+    "measure": {
+     "bore": 0.0098,
+     "muzzle_od": 0.0217,
+     "receiver_width": 0.0486,
+     "handguard_height": 0.0448,
+     "top_rail": {
+      "from": [
+       0,
+       0.0851,
+       -0.0144
+      ],
+      "to": [
+       0,
+       0.0851,
+       0.2153
+      ]
+     }
+    }
+   }
+  }
+ },
+ "ak": {
+  "sockets": [
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Muzzle",
+    "position": [
+     0,
+     0.055,
+     0.8916
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Muzzle tip: projectiles, flashes, tracers."
+   },
+   {
+    "name": "SOCKET_Shoulder",
+    "parent": "Stock",
+    "position": [
+     0,
+     -0.0005,
+     -0.3792
+    ],
+    "forward": [
+     0,
+     0,
+     -1
+    ],
+    "description": "Butt of the stock, where it meets the shoulder."
+   },
+   {
+    "name": "SOCKET_Optic",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0799,
+     0.1145
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Optic mount point on top of the weapon."
+   },
+   {
+    "name": "SOCKET_Optic_Rear",
+    "parent": "Optic",
+    "position": [
+     0,
+     0.0959,
+     -0.0348
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Rear lens of the optic (or rear sight aperture) on the sight line; its distance to SOCKET_ADS is the eye relief."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0959,
+     -0.1048
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position when aiming down sights (place the camera here)."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Grip",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Trigger hand on the pistol grip."
+   },
+   {
+    "name": "SOCKET_Hand_Support",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0179,
+     0.4426
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Support hand under the handguard."
+   },
+   {
+    "name": "SOCKET_Underbarrel",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0299,
+     0.4253
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Underbarrel attachment mount (grip, launcher). Attachments hang down from here."
+   },
+   {
+    "name": "SOCKET_Side",
+    "parent": "Handguard",
+    "position": [
+     -0.0251,
+     0.055,
+     0.5426
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Right-side rail mount (light, laser). Side attachments are built already turned to this side."
+   },
+   {
+    "name": "SOCKET_Barrel_End",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.055,
+     0.8496
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bare barrel tip: muzzle devices screw on here."
+   },
+   {
+    "name": "SOCKET_Bayonet",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.046,
+     0.7646
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bayonet lug under the barrel: bayonets snap on here, blade toward +Z."
+   },
+   {
+    "name": "SOCKET_Magazine",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0236,
+     0.1173
+    ],
+    "forward": [
+     0,
+     -1,
+     0
+    ],
+    "description": "Magazine well: magazine attaches here, pointing down."
+   },
+   {
+    "name": "SOCKET_Eject",
+    "parent": "Receiver",
+    "position": [
+     -0.0286,
+     0.059,
+     0.1145
+    ],
+    "forward": [
+     -1,
+     0.3,
+     -0.2
+    ],
+    "description": "Ejection port on the right side: shell casings / heat vents."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.0426,
+    -0.1245,
+    -0.3792
+   ],
+   "max": [
+    0.0285,
+    0.103,
+    0.8916
+   ],
+   "size": [
+    0.0711,
+    0.2275,
+    1.2709
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "rifle",
+    "action": "auto",
+    "feed": {
+     "type": "box",
+     "capacity": 30,
+     "ammo": "rifle_762",
+     "detachable": true,
+     "magazine": "rifle_762_box_30"
+    },
+    "sights": {
+     "kind": "irons",
+     "magnification": 1
+    },
+    "mounts": {
+     "optic": "dovetail",
+     "muzzle": "thread",
+     "side": "rail",
+     "underbarrel": "rail",
+     "bayonet": "lug"
+    },
+    "length": 1.2709,
+    "closest": {
+     "family": "rifle",
+     "action": "auto",
+     "feed_type": "box",
+     "sights_kind": "irons"
+    },
+    "measure": {
+     "bore": 0.008,
+     "muzzle_od": 0.0179,
+     "receiver_width": 0.0492,
+     "handguard_height": 0.0501,
+     "top_rail": {
+      "from": [
+       0,
+       0.0799,
+       -0.0448
+      ],
+      "to": [
+       0,
+       0.0799,
+       0.2431
+      ]
+     }
+    }
+   }
+  }
+ },
+ "svd": {
+  "sockets": [
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Muzzle",
+    "position": [
+     0,
+     0.0683,
+     1.122
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Muzzle tip: projectiles, flashes, tracers."
+   },
+   {
+    "name": "SOCKET_Shoulder",
+    "parent": "Stock",
+    "position": [
+     0,
+     0.03,
+     -0.4075
+    ],
+    "forward": [
+     0,
+     0,
+     -1
+    ],
+    "description": "Butt of the stock, where it meets the shoulder."
+   },
+   {
+    "name": "SOCKET_Optic",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.1025,
+     0.1445
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Optic mount point on top of the weapon."
+   },
+   {
+    "name": "SOCKET_Optic_Rear",
+    "parent": "Optic",
+    "position": [
+     0,
+     0.133,
+     0.0149
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Rear lens of the optic (or rear sight aperture) on the sight line; its distance to SOCKET_ADS is the eye relief."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.133,
+     -0.0551
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position when aiming down sights (place the camera here)."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Grip",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Trigger hand on the pistol grip."
+   },
+   {
+    "name": "SOCKET_Hand_Support",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0307,
+     0.506
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Support hand under the handguard."
+   },
+   {
+    "name": "SOCKET_Underbarrel",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0427,
+     0.4886
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Underbarrel attachment mount (grip, launcher). Attachments hang down from here."
+   },
+   {
+    "name": "SOCKET_Side",
+    "parent": "Handguard",
+    "position": [
+     -0.0256,
+     0.0683,
+     0.6077
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Right-side rail mount (light, laser). Side attachments are built already turned to this side."
+   },
+   {
+    "name": "SOCKET_Barrel_End",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0683,
+     1.0721
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bare barrel tip: muzzle devices screw on here."
+   },
+   {
+    "name": "SOCKET_Bayonet",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0582,
+     0.9871
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bayonet lug under the barrel: bayonets snap on here, blade toward +Z."
+   },
+   {
+    "name": "SOCKET_Magazine",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0253,
+     0.1121
+    ],
+    "forward": [
+     0,
+     -1,
+     0
+    ],
+    "description": "Magazine well: magazine attaches here, pointing down."
+   },
+   {
+    "name": "SOCKET_Eject",
+    "parent": "Receiver",
+    "position": [
+     -0.03,
+     0.0723,
+     0.1445
+    ],
+    "forward": [
+     -1,
+     0.3,
+     -0.2
+    ],
+    "description": "Ejection port on the right side: shell casings / heat vents."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.071,
+    -0.0849,
+    -0.4075
+   ],
+   "max": [
+    0.0277,
+    0.163,
+    1.1221
+   ],
+   "size": [
+    0.0986,
+    0.2479,
+    1.5296
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "sniper",
+    "action": "bolt",
+    "feed": {
+     "type": "box",
+     "capacity": 6,
+     "ammo": "rifle_762",
+     "detachable": true,
+     "magazine": "rifle_762_box_6"
+    },
+    "sights": {
+     "kind": "scope",
+     "magnification": 4
+    },
+    "mounts": {
+     "optic": "dovetail",
+     "muzzle": "thread",
+     "side": "rail",
+     "underbarrel": "bipod",
+     "bayonet": "none"
+    },
+    "length": 1.5296,
+    "closest": {
+     "family": "sniper",
+     "action": "bolt",
+     "feed_type": "box",
+     "sights_kind": "scope"
+    },
+    "measure": {
+     "bore": 0.0091,
+     "muzzle_od": 0.0203,
+     "receiver_width": 0.0519,
+     "handguard_height": 0.0512,
+     "top_rail": {
+      "from": [
+       0,
+       0.1025,
+       -0.0532
+      ],
+      "to": [
+       0,
+       0.1025,
+       0.3045
+      ]
+     }
+    }
+   }
+  }
+ },
+ "pipe_rifle": {
+  "sockets": [
+   {
+    "name": "SOCKET_Muzzle_2",
+    "parent": "Barrel",
+    "position": [
+     -0.0117,
+     0.0621,
+     0.4261
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Second barrel muzzle."
+   },
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Muzzle",
+    "position": [
+     0.0117,
+     0.0621,
+     0.4261
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Muzzle tip: projectiles, flashes, tracers."
+   },
+   {
+    "name": "SOCKET_Shoulder",
+    "parent": "Stock",
+    "position": [
+     0,
+     0.0581,
+     -0.0706
+    ],
+    "forward": [
+     0,
+     0,
+     -1
+    ],
+    "description": "No stock: rear of the receiver (fired from the hip or one-handed)."
+   },
+   {
+    "name": "SOCKET_Optic",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0928,
+     0.0446
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Optic mount point on top of the weapon."
+   },
+   {
+    "name": "SOCKET_Optic_Rear",
+    "parent": "Optic",
+    "position": [
+     0,
+     0.1088,
+     -0.0426
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Rear lens of the optic (or rear sight aperture) on the sight line; its distance to SOCKET_ADS is the eye relief."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.1088,
+     -0.1126
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position when aiming down sights (place the camera here)."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Grip",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Trigger hand on the pistol grip."
+   },
+   {
+    "name": "SOCKET_Hand_Support",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0253,
+     0.2161
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Support hand under the handguard."
+   },
+   {
+    "name": "SOCKET_Underbarrel",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0373,
+     0.2085
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Underbarrel attachment mount (grip, launcher). Attachments hang down from here."
+   },
+   {
+    "name": "SOCKET_Side",
+    "parent": "Handguard",
+    "position": [
+     -0.0248,
+     0.0621,
+     0.2297
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Right-side rail mount (light, laser). Side attachments are built already turned to this side."
+   },
+   {
+    "name": "SOCKET_Barrel_End",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0621,
+     0.4261
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bare barrel tip: muzzle devices screw on here."
+   },
+   {
+    "name": "SOCKET_Bayonet",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0515,
+     0.3411
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bayonet lug under the barrel: bayonets snap on here, blade toward +Z."
+   },
+   {
+    "name": "SOCKET_Magazine",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0234,
+     0.0943
+    ],
+    "forward": [
+     0,
+     -1,
+     0
+    ],
+    "description": "Magazine well: magazine attaches here, pointing down."
+   },
+   {
+    "name": "SOCKET_Eject",
+    "parent": "Receiver",
+    "position": [
+     -0.0287,
+     0.0661,
+     0.0446
+    ],
+    "forward": [
+     -1,
+     0.3,
+     -0.2
+    ],
+    "description": "Ejection port on the right side: shell casings / heat vents."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.0475,
+    -0.0672,
+    -0.0706
+   ],
+   "max": [
+    0.0492,
+    0.1138,
+    0.4261
+   ],
+   "size": [
+    0.0967,
+    0.181,
+    0.4967
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "carbine",
+    "action": "break",
+    "feed": {
+     "type": "internal",
+     "capacity": 2,
+     "ammo": "rifle_556",
+     "detachable": false
+    },
+    "sights": {
+     "kind": "bead",
+     "magnification": 1
+    },
+    "mounts": {
+     "optic": "dovetail",
+     "muzzle": "none",
+     "side": "none",
+     "underbarrel": "none",
+     "bayonet": "none"
+    },
+    "length": 0.4967,
+    "closest": {
+     "family": "carbine",
+     "action": "break",
+     "feed_type": "internal",
+     "sights_kind": "bead"
+    },
+    "measure": {
+     "bore": 0.0095,
+     "muzzle_od": 0.021,
+     "receiver_width": 0.0494,
+     "handguard_height": 0.0496,
+     "top_rail": {
+      "from": [
+       0,
+       0.0928,
+       -0.0526
+      ],
+      "to": [
+       0,
+       0.0928,
+       0.1222
+      ]
+     }
+    }
+   }
+  }
+ },
+ "izh43": {
+  "sockets": [
+   {
+    "name": "SOCKET_Muzzle_2",
+    "parent": "Barrel",
+    "position": [
+     -0.0149,
+     0.0641,
+     0.5246
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Second barrel muzzle."
+   },
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Muzzle",
+    "position": [
+     0.0149,
+     0.0641,
+     0.5246
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Muzzle tip: projectiles, flashes, tracers."
+   },
+   {
+    "name": "SOCKET_Shoulder",
+    "parent": "Stock",
+    "position": [
+     0,
+     0.0079,
+     -0.4201
+    ],
+    "forward": [
+     0,
+     0,
+     -1
+    ],
+    "description": "Butt of the stock, where it meets the shoulder."
+   },
+   {
+    "name": "SOCKET_Optic",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.1162,
+     0.0442
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Optic mount point on top of the weapon."
+   },
+   {
+    "name": "SOCKET_Optic_Rear",
+    "parent": "Optic",
+    "position": [
+     0,
+     0.1322,
+     -0.0419
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Rear lens of the optic (or rear sight aperture) on the sight line; its distance to SOCKET_ADS is the eye relief."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.1322,
+     -0.1119
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position when aiming down sights (place the camera here)."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Grip",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Trigger hand on the pistol grip."
+   },
+   {
+    "name": "SOCKET_Hand_Support",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0257,
+     0.248
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Support hand on the pump."
+   },
+   {
+    "name": "SOCKET_Underbarrel",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0377,
+     0.2373
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Underbarrel attachment mount (grip, launcher). Attachments hang down from here."
+   },
+   {
+    "name": "SOCKET_Side",
+    "parent": "Handguard",
+    "position": [
+     -0.0264,
+     0.0641,
+     0.2887
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Right-side rail mount (light, laser). Side attachments are built already turned to this side."
+   },
+   {
+    "name": "SOCKET_Barrel_End",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0641,
+     0.5246
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bare barrel tip: muzzle devices screw on here."
+   },
+   {
+    "name": "SOCKET_Bayonet",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0504,
+     0.4396
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bayonet lug under the barrel: bayonets snap on here, blade toward +Z."
+   },
+   {
+    "name": "SOCKET_Magazine",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0236,
+     0.0938
+    ],
+    "forward": [
+     0,
+     -1,
+     0
+    ],
+    "description": "Loading port: shells go in here."
+   },
+   {
+    "name": "SOCKET_Eject",
+    "parent": "Receiver",
+    "position": [
+     -0.03,
+     0.0681,
+     0.0442
+    ],
+    "forward": [
+     -1,
+     0.3,
+     -0.2
+    ],
+    "description": "Ejection port on the right side: shell casings / heat vents."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.0536,
+    -0.0856,
+    -0.4201
+   ],
+   "max": [
+    0.0502,
+    0.1372,
+    0.5246
+   ],
+   "size": [
+    0.1038,
+    0.2228,
+    0.9447
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "shotgun",
+    "action": "break",
+    "feed": {
+     "type": "internal",
+     "capacity": 2,
+     "ammo": "shell_12",
+     "detachable": false
+    },
+    "sights": {
+     "kind": "bead",
+     "magnification": 1
+    },
+    "mounts": {
+     "optic": "dovetail",
+     "muzzle": "none",
+     "side": "none",
+     "underbarrel": "none",
+     "bayonet": "none"
+    },
+    "length": 0.9447,
+    "closest": {
+     "family": "shotgun",
+     "action": "break",
+     "feed_type": "internal",
+     "sights_kind": "bead"
+    },
+    "measure": {
+     "bore": 0.0124,
+     "muzzle_od": 0.0275,
+     "receiver_width": 0.0521,
+     "handguard_height": 0.0528,
+     "top_rail": {
+      "from": [
+       0,
+       0.1162,
+       -0.0519
+      ],
+      "to": [
+       0,
+       0.1162,
+       0.121
+      ]
+     }
+    }
+   }
+  }
+ },
+ "izh27": {
+  "sockets": [
+   {
+    "name": "SOCKET_Muzzle_2",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0311,
+     0.7025
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Lower barrel muzzle."
+   },
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Muzzle",
+    "position": [
+     0,
+     0.0565,
+     0.7025
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Muzzle tip: projectiles, flashes, tracers."
+   },
+   {
+    "name": "SOCKET_Shoulder",
+    "parent": "Stock",
+    "position": [
+     0,
+     0.0052,
+     -0.4106
+    ],
+    "forward": [
+     0,
+     0,
+     -1
+    ],
+    "description": "Butt of the stock, where it meets the shoulder."
+   },
+   {
+    "name": "SOCKET_Optic",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.1005,
+     0.0451
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Optic mount point on top of the weapon."
+   },
+   {
+    "name": "SOCKET_Optic_Rear",
+    "parent": "Optic",
+    "position": [
+     0,
+     0.1165,
+     -0.0381
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Rear lens of the optic (or rear sight aperture) on the sight line; its distance to SOCKET_ADS is the eye relief."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.1165,
+     -0.1081
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position when aiming down sights (place the camera here)."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Grip",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Trigger hand on the pistol grip."
+   },
+   {
+    "name": "SOCKET_Hand_Support",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0191,
+     0.2797
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Support hand on the pump."
+   },
+   {
+    "name": "SOCKET_Underbarrel",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0311,
+     0.266
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Underbarrel attachment mount (grip, launcher). Attachments hang down from here."
+   },
+   {
+    "name": "SOCKET_Side",
+    "parent": "Handguard",
+    "position": [
+     -0.0254,
+     0.0565,
+     0.3475
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Right-side rail mount (light, laser). Side attachments are built already turned to this side."
+   },
+   {
+    "name": "SOCKET_Barrel_End",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0565,
+     0.7025
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bare barrel tip: muzzle devices screw on here."
+   },
+   {
+    "name": "SOCKET_Bayonet",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0445,
+     0.6175
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bayonet lug under the barrel: bayonets snap on here, blade toward +Z."
+   },
+   {
+    "name": "SOCKET_Magazine",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0233,
+     0.0945
+    ],
+    "forward": [
+     0,
+     -1,
+     0
+    ],
+    "description": "Loading port: shells go in here."
+   },
+   {
+    "name": "SOCKET_Eject",
+    "parent": "Receiver",
+    "position": [
+     -0.0304,
+     0.0605,
+     0.0451
+    ],
+    "forward": [
+     -1,
+     0.3,
+     -0.2
+    ],
+    "description": "Ejection port on the right side: shell casings / heat vents."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.0299,
+    -0.0792,
+    -0.4106
+   ],
+   "max": [
+    0.0569,
+    0.1215,
+    0.7025
+   ],
+   "size": [
+    0.0868,
+    0.2007,
+    1.1132
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "shotgun",
+    "action": "break",
+    "feed": {
+     "type": "internal",
+     "capacity": 2,
+     "ammo": "shell_12",
+     "detachable": false
+    },
+    "sights": {
+     "kind": "bead",
+     "magnification": 1
+    },
+    "mounts": {
+     "optic": "rail",
+     "muzzle": "none",
+     "side": "none",
+     "underbarrel": "none",
+     "bayonet": "none"
+    },
+    "length": 1.1132,
+    "closest": {
+     "family": "shotgun",
+     "action": "break",
+     "feed_type": "internal",
+     "sights_kind": "bead"
+    },
+    "measure": {
+     "bore": 0.0108,
+     "muzzle_od": 0.0239,
+     "receiver_width": 0.0529,
+     "handguard_height": 0.0507,
+     "top_rail": {
+      "from": [
+       0,
+       0.1005,
+       -0.0481
+      ],
+      "to": [
+       0,
+       0.1005,
+       0.1195
+      ]
+     }
+    }
+   }
+  }
+ },
+ "sawnoff": {
+  "sockets": [
+   {
+    "name": "SOCKET_Muzzle_2",
+    "parent": "Barrel",
+    "position": [
+     -0.0121,
+     0.0806,
+     0.3607
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Second barrel muzzle."
+   },
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Muzzle",
+    "position": [
+     0.0121,
+     0.0806,
+     0.3607
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Muzzle tip: projectiles, flashes, tracers."
+   },
+   {
+    "name": "SOCKET_Shoulder",
+    "parent": "Stock",
+    "position": [
+     0,
+     0.0736,
+     -0.0386
+    ],
+    "forward": [
+     0,
+     0,
+     -1
+    ],
+    "description": "No stock: rear of the receiver (fired from the hip or one-handed)."
+   },
+   {
+    "name": "SOCKET_Optic",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.1234,
+     0.0463
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Optic mount point on top of the weapon."
+   },
+   {
+    "name": "SOCKET_Optic_Rear",
+    "parent": "Optic",
+    "position": [
+     0,
+     0.1394,
+     -0.0106
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Rear lens of the optic (or rear sight aperture) on the sight line; its distance to SOCKET_ADS is the eye relief."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.1394,
+     -0.0806
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position when aiming down sights (place the camera here)."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Grip",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Trigger hand on the pistol grip."
+   },
+   {
+    "name": "SOCKET_Hand_Support",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0382,
+     0.2215
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Support hand on the pump."
+   },
+   {
+    "name": "SOCKET_Underbarrel",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0502,
+     0.2113
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Underbarrel attachment mount (grip, launcher). Attachments hang down from here."
+   },
+   {
+    "name": "SOCKET_Side",
+    "parent": "Handguard",
+    "position": [
+     -0.0304,
+     0.0806,
+     0.2583
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Right-side rail mount (light, laser). Side attachments are built already turned to this side."
+   },
+   {
+    "name": "SOCKET_Barrel_End",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0806,
+     0.3607
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bare barrel tip: muzzle devices screw on here."
+   },
+   {
+    "name": "SOCKET_Bayonet",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0696,
+     0.2757
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bayonet lug under the barrel: bayonets snap on here, blade toward +Z."
+   },
+   {
+    "name": "SOCKET_Magazine",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0238,
+     0.0933
+    ],
+    "forward": [
+     0,
+     -1,
+     0
+    ],
+    "description": "Loading port: shells go in here."
+   },
+   {
+    "name": "SOCKET_Eject",
+    "parent": "Receiver",
+    "position": [
+     -0.0468,
+     0.0846,
+     0.0463
+    ],
+    "forward": [
+     -1,
+     0.3,
+     -0.2
+    ],
+    "description": "Ejection port on the right side: shell casings / heat vents."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.0728,
+    -0.0806,
+    -0.0552
+   ],
+   "max": [
+    0.067,
+    0.1444,
+    0.3607
+   ],
+   "size": [
+    0.1398,
+    0.2249,
+    0.4159
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "shotgun",
+    "action": "break",
+    "feed": {
+     "type": "internal",
+     "capacity": 2,
+     "ammo": "shell_12",
+     "detachable": false
+    },
+    "sights": {
+     "kind": "bead",
+     "magnification": 1
+    },
+    "mounts": {
+     "optic": "dovetail",
+     "muzzle": "none",
+     "side": "none",
+     "underbarrel": "none",
+     "bayonet": "none"
+    },
+    "length": 0.4159,
+    "closest": {
+     "family": "shotgun",
+     "action": "break",
+     "feed_type": "internal",
+     "sights_kind": "bead"
+    },
+    "measure": {
+     "bore": 0.0099,
+     "muzzle_od": 0.0219,
+     "receiver_width": 0.0856,
+     "handguard_height": 0.0608,
+     "top_rail": {
+      "from": [
+       0,
+       0.1234,
+       -0.0206
+      ],
+      "to": [
+       0,
+       0.1234,
+       0.0992
+      ]
+     }
+    }
+   }
+  }
+ },
+ "pump": {
+  "sockets": [
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Muzzle",
+    "position": [
+     0,
+     0.0612,
+     0.6475
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Muzzle tip: projectiles, flashes, tracers."
+   },
+   {
+    "name": "SOCKET_Shoulder",
+    "parent": "Stock",
+    "position": [
+     0,
+     0.0138,
+     -0.3581
+    ],
+    "forward": [
+     0,
+     0,
+     -1
+    ],
+    "description": "Butt of the stock, where it meets the shoulder."
+   },
+   {
+    "name": "SOCKET_Optic",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0897,
+     0.0874
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Optic mount point on top of the weapon."
+   },
+   {
+    "name": "SOCKET_Optic_Rear",
+    "parent": "Optic",
+    "position": [
+     0,
+     0.1057,
+     -0.0348
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Rear lens of the optic (or rear sight aperture) on the sight line; its distance to SOCKET_ADS is the eye relief."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.1057,
+     -0.1048
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position when aiming down sights (place the camera here)."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Grip",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Trigger hand on the pistol grip."
+   },
+   {
+    "name": "SOCKET_Hand_Support",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0232,
+     0.3546
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Support hand on the pump."
+   },
+   {
+    "name": "SOCKET_Underbarrel",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0352,
+     0.3431
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Underbarrel attachment mount (grip, launcher). Attachments hang down from here."
+   },
+   {
+    "name": "SOCKET_Side",
+    "parent": "Handguard",
+    "position": [
+     -0.026,
+     0.0612,
+     0.4026
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Right-side rail mount (light, laser). Side attachments are built already turned to this side."
+   },
+   {
+    "name": "SOCKET_Barrel_End",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0612,
+     0.6475
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bare barrel tip: muzzle devices screw on here."
+   },
+   {
+    "name": "SOCKET_Bayonet",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0208,
+     0.5625
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bayonet lug under the barrel: bayonets snap on here, blade toward +Z."
+   },
+   {
+    "name": "SOCKET_Magazine",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0243,
+     0.1152
+    ],
+    "forward": [
+     0,
+     -1,
+     0
+    ],
+    "description": "Loading port: shells go in here."
+   },
+   {
+    "name": "SOCKET_Eject",
+    "parent": "Receiver",
+    "position": [
+     -0.0296,
+     0.0652,
+     0.0874
+    ],
+    "forward": [
+     -1,
+     0.3,
+     -0.2
+    ],
+    "description": "Ejection port on the right side: shell casings / heat vents."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.0555,
+    -0.0644,
+    -0.3581
+   ],
+   "max": [
+    0.0261,
+    0.1107,
+    0.6475
+   ],
+   "size": [
+    0.0816,
+    0.175,
+    1.0057
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "shotgun",
+    "action": "pump",
+    "feed": {
+     "type": "tube",
+     "capacity": 7,
+     "ammo": "shell_12",
+     "detachable": false
+    },
+    "sights": {
+     "kind": "bead",
+     "magnification": 1
+    },
+    "mounts": {
+     "optic": "rail",
+     "muzzle": "thread",
+     "side": "none",
+     "underbarrel": "none",
+     "bayonet": "none"
+    },
+    "length": 1.0057,
+    "closest": {
+     "family": "shotgun",
+     "action": "pump",
+     "feed_type": "tube",
+     "sights_kind": "bead"
+    },
+    "measure": {
+     "bore": 0.0109,
+     "muzzle_od": 0.0242,
+     "receiver_width": 0.0513,
+     "handguard_height": 0.0521,
+     "top_rail": {
+      "from": [
+       0,
+       0.0897,
+       -0.0448
+      ],
+      "to": [
+       0,
+       0.0897,
+       0.1937
+      ]
+     }
+    }
+   }
+  }
+ },
+ "saiga": {
+  "sockets": [
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Muzzle",
+    "position": [
+     0,
+     0.0613,
+     0.6552
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Muzzle tip: projectiles, flashes, tracers."
+   },
+   {
+    "name": "SOCKET_Shoulder",
+    "parent": "Stock",
+    "position": [
+     0,
+     0.0175,
+     -0.4055
+    ],
+    "forward": [
+     0,
+     0,
+     -1
+    ],
+    "description": "Butt of the stock, where it meets the shoulder."
+   },
+   {
+    "name": "SOCKET_Optic",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0913,
+     0.1131
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Optic mount point on top of the weapon."
+   },
+   {
+    "name": "SOCKET_Optic_Rear",
+    "parent": "Optic",
+    "position": [
+     0,
+     0.1073,
+     -0.0262
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Rear lens of the optic (or rear sight aperture) on the sight line; its distance to SOCKET_ADS is the eye relief."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.1073,
+     -0.0962
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position when aiming down sights (place the camera here)."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Grip",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Trigger hand on the pistol grip."
+   },
+   {
+    "name": "SOCKET_Hand_Support",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0194,
+     0.3344
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Support hand on the pump."
+   },
+   {
+    "name": "SOCKET_Underbarrel",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0314,
+     0.3262
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Underbarrel attachment mount (grip, launcher). Attachments hang down from here."
+   },
+   {
+    "name": "SOCKET_Side",
+    "parent": "Handguard",
+    "position": [
+     -0.0299,
+     0.0613,
+     0.3539
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Right-side rail mount (light, laser). Side attachments are built already turned to this side."
+   },
+   {
+    "name": "SOCKET_Barrel_End",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0613,
+     0.5862
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bare barrel tip: muzzle devices screw on here."
+   },
+   {
+    "name": "SOCKET_Bayonet",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0509,
+     0.5012
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bayonet lug under the barrel: bayonets snap on here, blade toward +Z."
+   },
+   {
+    "name": "SOCKET_Magazine",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0236,
+     0.118
+    ],
+    "forward": [
+     0,
+     -1,
+     0
+    ],
+    "description": "Loading port: shells go in here."
+   },
+   {
+    "name": "SOCKET_Eject",
+    "parent": "Receiver",
+    "position": [
+     -0.0304,
+     0.0653,
+     0.1131
+    ],
+    "forward": [
+     -1,
+     0.3,
+     -0.2
+    ],
+    "description": "Ejection port on the right side: shell casings / heat vents."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.0444,
+    -0.0778,
+    -0.4055
+   ],
+   "max": [
+    0.0284,
+    0.1143,
+    0.6552
+   ],
+   "size": [
+    0.0728,
+    0.192,
+    1.0607
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "shotgun",
+    "action": "semi",
+    "feed": {
+     "type": "box",
+     "capacity": 5,
+     "ammo": "shell_12",
+     "detachable": true,
+     "magazine": "shell_12_box_5"
+    },
+    "sights": {
+     "kind": "irons",
+     "magnification": 1
+    },
+    "mounts": {
+     "optic": "dovetail",
+     "muzzle": "thread",
+     "side": "rail",
+     "underbarrel": "none",
+     "bayonet": "lug"
+    },
+    "length": 1.0607,
+    "closest": {
+     "family": "shotgun",
+     "action": "semi",
+     "feed_type": "box",
+     "sights_kind": "irons"
+    },
+    "measure": {
+     "bore": 0.0094,
+     "muzzle_od": 0.0209,
+     "receiver_width": 0.0528,
+     "handguard_height": 0.0598,
+     "top_rail": {
+      "from": [
+       0,
+       0.0913,
+       -0.0362
+      ],
+      "to": [
+       0,
+       0.0913,
+       0.2334
+      ]
+     }
+    }
+   }
+  }
+ },
+ "ppsh": {
+  "sockets": [
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Muzzle",
+    "position": [
+     0,
+     0.0543,
+     0.4591
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Muzzle tip: projectiles, flashes, tracers."
+   },
+   {
+    "name": "SOCKET_Shoulder",
+    "parent": "Stock",
+    "position": [
+     0,
+     -0.0168,
+     -0.2002
+    ],
+    "forward": [
+     0,
+     0,
+     -1
+    ],
+    "description": "Butt of the stock, where it meets the shoulder."
+   },
+   {
+    "name": "SOCKET_Optic",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0786,
+     0.1184
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Optic mount point on top of the weapon."
+   },
+   {
+    "name": "SOCKET_Optic_Rear",
+    "parent": "Optic",
+    "position": [
+     0,
+     0.0946,
+     0.0125
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Rear lens of the optic (or rear sight aperture) on the sight line; its distance to SOCKET_ADS is the eye relief."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0946,
+     -0.0575
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position when aiming down sights (place the camera here)."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Grip",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Trigger hand on the pistol grip."
+   },
+   {
+    "name": "SOCKET_Hand_Support",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0215,
+     0.2794
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Support hand under the handguard."
+   },
+   {
+    "name": "SOCKET_Underbarrel",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0335,
+     0.2741
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Underbarrel attachment mount (grip, launcher). Attachments hang down from here."
+   },
+   {
+    "name": "SOCKET_Side",
+    "parent": "Handguard",
+    "position": [
+     -0.0208,
+     0.0543,
+     0.2719
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Right-side rail mount (light, laser). Side attachments are built already turned to this side."
+   },
+   {
+    "name": "SOCKET_Barrel_End",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0543,
+     0.4039
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bare barrel tip: muzzle devices screw on here."
+   },
+   {
+    "name": "SOCKET_Bayonet",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0471,
+     0.3189
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bayonet lug under the barrel: bayonets snap on here, blade toward +Z."
+   },
+   {
+    "name": "SOCKET_Magazine",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0238,
+     0.1173
+    ],
+    "forward": [
+     0,
+     -1,
+     0
+    ],
+    "description": "Magazine well: magazine attaches here, pointing down."
+   },
+   {
+    "name": "SOCKET_Eject",
+    "parent": "Receiver",
+    "position": [
+     -0.027,
+     0.0583,
+     0.1184
+    ],
+    "forward": [
+     -1,
+     0.3,
+     -0.2
+    ],
+    "description": "Ejection port on the right side: shell casings / heat vents."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.041,
+    -0.1174,
+    -0.2002
+   ],
+   "max": [
+    0.047,
+    0.1016,
+    0.4591
+   ],
+   "size": [
+    0.0881,
+    0.219,
+    0.6593
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "smg",
+    "action": "auto",
+    "feed": {
+     "type": "drum",
+     "capacity": 86,
+     "ammo": "pistol_45",
+     "detachable": true,
+     "magazine": "pistol_45_drum_86"
+    },
+    "sights": {
+     "kind": "irons",
+     "magnification": 1
+    },
+    "mounts": {
+     "optic": "dovetail",
+     "muzzle": "thread",
+     "side": "none",
+     "underbarrel": "none",
+     "bayonet": "none"
+    },
+    "length": 0.6593,
+    "closest": {
+     "family": "smg",
+     "action": "auto",
+     "feed_type": "drum",
+     "sights_kind": "irons"
+    },
+    "measure": {
+     "bore": 0.0065,
+     "muzzle_od": 0.0145,
+     "receiver_width": 0.046,
+     "handguard_height": 0.0416,
+     "top_rail": {
+      "from": [
+       0,
+       0.0786,
+       0.0025
+      ],
+      "to": [
+       0,
+       0.0786,
+       0.2113
+      ]
+     }
+    }
+   }
+  }
+ },
+ "kedr": {
+  "sockets": [
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Muzzle",
+    "position": [
+     0,
+     0.0571,
+     0.5467
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Muzzle tip: projectiles, flashes, tracers."
+   },
+   {
+    "name": "SOCKET_Shoulder",
+    "parent": "Stock",
+    "position": [
+     0,
+     0.0129,
+     -0.194
+    ],
+    "forward": [
+     0,
+     0,
+     -1
+    ],
+    "description": "Butt of the stock, where it meets the shoulder."
+   },
+   {
+    "name": "SOCKET_Optic",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0916,
+     0.1389
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Optic mount point on top of the weapon."
+   },
+   {
+    "name": "SOCKET_Optic_Rear",
+    "parent": "Optic",
+    "position": [
+     0,
+     0.1076,
+     0.0039
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Rear lens of the optic (or rear sight aperture) on the sight line; its distance to SOCKET_ADS is the eye relief."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.1076,
+     -0.0661
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position when aiming down sights (place the camera here)."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Grip",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Trigger hand on the pistol grip."
+   },
+   {
+    "name": "SOCKET_Hand_Support",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0267,
+     0.3225
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Support hand under the handguard."
+   },
+   {
+    "name": "SOCKET_Underbarrel",
+    "parent": "Handguard",
+    "position": [
+     0,
+     0.0387,
+     0.3173
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Underbarrel attachment mount (grip, launcher). Attachments hang down from here."
+   },
+   {
+    "name": "SOCKET_Side",
+    "parent": "Handguard",
+    "position": [
+     -0.0184,
+     0.0571,
+     0.3138
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Right-side rail mount (light, laser). Side attachments are built already turned to this side."
+   },
+   {
+    "name": "SOCKET_Barrel_End",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0571,
+     0.397
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bare barrel tip: muzzle devices screw on here."
+   },
+   {
+    "name": "SOCKET_Bayonet",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.049,
+     0.312
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bayonet lug under the barrel: bayonets snap on here, blade toward +Z."
+   },
+   {
+    "name": "SOCKET_Magazine",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0231,
+     0.1187
+    ],
+    "forward": [
+     0,
+     -1,
+     0
+    ],
+    "description": "Magazine well: magazine attaches here, pointing down."
+   },
+   {
+    "name": "SOCKET_Eject",
+    "parent": "Receiver",
+    "position": [
+     -0.0269,
+     0.0611,
+     0.1389
+    ],
+    "forward": [
+     -1,
+     0.3,
+     -0.2
+    ],
+    "description": "Ejection port on the right side: shell casings / heat vents."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.0369,
+    -0.176,
+    -0.194
+   ],
+   "max": [
+    0.0229,
+    0.1146,
+    0.5467
+   ],
+   "size": [
+    0.0597,
+    0.2906,
+    0.7407
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "smg",
+    "action": "auto",
+    "feed": {
+     "type": "box",
+     "capacity": 23,
+     "ammo": "pistol_9",
+     "detachable": true,
+     "magazine": "pistol_9_box_23"
+    },
+    "sights": {
+     "kind": "irons",
+     "magnification": 1
+    },
+    "mounts": {
+     "optic": "rail",
+     "muzzle": "thread",
+     "side": "rail",
+     "underbarrel": "rail",
+     "bayonet": "none"
+    },
+    "length": 0.7407,
+    "closest": {
+     "family": "smg",
+     "action": "auto",
+     "feed_type": "box",
+     "sights_kind": "irons"
+    },
+    "measure": {
+     "bore": 0.0073,
+     "muzzle_od": 0.0162,
+     "receiver_width": 0.0457,
+     "handguard_height": 0.0368,
+     "top_rail": {
+      "from": [
+       0,
+       0.0916,
+       -0.0061
+      ],
+      "to": [
+       0,
+       0.0916,
+       0.2558
+      ]
+     }
+    }
+   }
+  }
+ },
+ "makarov": {
+  "sockets": [
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Muzzle",
+    "position": [
+     0,
+     0.0547,
+     0.1834
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Muzzle tip: projectiles, flashes, tracers."
+   },
+   {
+    "name": "SOCKET_Optic",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.072,
+     0.0083
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Optic mount point on top of the weapon."
+   },
+   {
+    "name": "SOCKET_Optic_Rear",
+    "parent": "Optic",
+    "position": [
+     0,
+     0.088,
+     -0.0167
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Rear lens of the optic (or rear sight aperture) on the sight line; its distance to SOCKET_ADS is the eye relief."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.088,
+     -0.0867
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position when aiming down sights (place the camera here)."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Grip",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Shooting hand on the grip."
+   },
+   {
+    "name": "SOCKET_Hand_Support",
+    "parent": "Grip",
+    "position": [
+     0.02,
+     -0.01,
+     0.005
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Support hand wrapped around the shooting hand (left side)."
+   },
+   {
+    "name": "SOCKET_Magazine",
+    "parent": "Frame",
+    "position": [
+     0,
+     -0.0693,
+     -0.0235
+    ],
+    "forward": [
+     0,
+     -0.9564,
+     -0.292
+    ],
+    "description": "Magazine well at the bottom of the grip."
+   },
+   {
+    "name": "SOCKET_Eject",
+    "parent": "Slide",
+    "position": [
+     -0.0174,
+     0.07,
+     0.0822
+    ],
+    "forward": [
+     -1,
+     0.6,
+     -0.1
+    ],
+    "description": "Where casings (or heat) come out, right side."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.015,
+    -0.0687,
+    -0.0548
+   ],
+   "max": [
+    0.0151,
+    0.095,
+    0.1834
+   ],
+   "size": [
+    0.0301,
+    0.1637,
+    0.2381
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "pistol",
+    "action": "semi",
+    "feed": {
+     "type": "box",
+     "capacity": 15,
+     "ammo": "pistol_9",
+     "detachable": true,
+     "magazine": "pistol_9_box_15"
+    },
+    "sights": {
+     "kind": "irons",
+     "magnification": 1
+    },
+    "mounts": {
+     "optic": "rail",
+     "muzzle": "thread",
+     "side": "none",
+     "underbarrel": "none",
+     "bayonet": "none"
+    },
+    "length": 0.2381,
+    "closest": {
+     "family": "pistol",
+     "action": "semi",
+     "feed_type": "box",
+     "sights_kind": "irons"
+    },
+    "measure": {
+     "bore": 0.0067,
+     "muzzle_od": 0.0133,
+     "receiver_width": 0.0269,
+     "handguard_height": 0.028,
+     "top_rail": {
+      "from": [
+       0,
+       0.072,
+       -0.0267
+      ],
+      "to": [
+       0,
+       0.072,
+       0.1694
+      ]
+     }
+    }
+   }
+  }
+ },
+ "tokarev": {
+  "sockets": [
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Muzzle",
+    "position": [
+     0,
+     0.0563,
+     0.1633
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Muzzle tip: projectiles, flashes, tracers."
+   },
+   {
+    "name": "SOCKET_Optic",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.075,
+     0.0071
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Optic mount point on top of the weapon."
+   },
+   {
+    "name": "SOCKET_Optic_Rear",
+    "parent": "Optic",
+    "position": [
+     0,
+     0.091,
+     -0.0179
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Rear lens of the optic (or rear sight aperture) on the sight line; its distance to SOCKET_ADS is the eye relief."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.091,
+     -0.0879
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position when aiming down sights (place the camera here)."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Grip",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Shooting hand on the grip."
+   },
+   {
+    "name": "SOCKET_Hand_Support",
+    "parent": "Grip",
+    "position": [
+     0.02,
+     -0.01,
+     0.005
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Support hand wrapped around the shooting hand (left side)."
+   },
+   {
+    "name": "SOCKET_Magazine",
+    "parent": "Frame",
+    "position": [
+     0,
+     -0.0743,
+     -0.0247
+    ],
+    "forward": [
+     0,
+     -0.958,
+     -0.2868
+    ],
+    "description": "Magazine well at the bottom of the grip."
+   },
+   {
+    "name": "SOCKET_Underbarrel",
+    "parent": "Frame",
+    "position": [
+     0,
+     0.0315,
+     0.1118
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Under-frame mount for a light or laser. Attachments hang down from here."
+   },
+   {
+    "name": "SOCKET_Eject",
+    "parent": "Slide",
+    "position": [
+     -0.0186,
+     0.073,
+     0.0711
+    ],
+    "forward": [
+     -1,
+     0.6,
+     -0.1
+    ],
+    "description": "Where casings (or heat) come out, right side."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.0152,
+    -0.0815,
+    -0.0494
+   ],
+   "max": [
+    0.0152,
+    0.098,
+    0.1633
+   ],
+   "size": [
+    0.0303,
+    0.1795,
+    0.2127
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "pistol",
+    "action": "semi",
+    "feed": {
+     "type": "box",
+     "capacity": 15,
+     "ammo": "pistol_45",
+     "detachable": true,
+     "magazine": "pistol_45_box_15"
+    },
+    "sights": {
+     "kind": "irons",
+     "magnification": 1
+    },
+    "mounts": {
+     "optic": "none",
+     "muzzle": "none",
+     "side": "none",
+     "underbarrel": "none",
+     "bayonet": "none"
+    },
+    "length": 0.2127,
+    "closest": {
+     "family": "pistol",
+     "action": "semi",
+     "feed_type": "box",
+     "sights_kind": "irons"
+    },
+    "measure": {
+     "bore": 0.0072,
+     "muzzle_od": 0.0145,
+     "receiver_width": 0.0291,
+     "handguard_height": 0.028,
+     "top_rail": {
+      "from": [
+       0,
+       0.075,
+       -0.0279
+      ],
+      "to": [
+       0,
+       0.075,
+       0.1503
+      ]
+     }
+    }
+   }
+  }
+ },
+ "nagant": {
+  "sockets": [
+   {
+    "name": "SOCKET_Optic",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0899,
+     0.068
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Optic mount point on top of the weapon."
+   },
+   {
+    "name": "SOCKET_Optic_Rear",
+    "parent": "Optic",
+    "position": [
+     0,
+     0.1059,
+     0.0364
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Rear lens of the optic (or rear sight aperture) on the sight line; its distance to SOCKET_ADS is the eye relief."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.1059,
+     -0.0336
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position when aiming down sights (place the camera here)."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Grip",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Shooting hand on the grip."
+   },
+   {
+    "name": "SOCKET_Hand_Support",
+    "parent": "Grip",
+    "position": [
+     0.02,
+     -0.01,
+     0.005
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Support hand wrapped around the shooting hand (left side)."
+   },
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0728,
+     0.2664
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Muzzle tip: projectiles, flashes, tracers."
+   },
+   {
+    "name": "SOCKET_Magazine",
+    "parent": "Frame",
+    "position": [
+     -0.007,
+     0.0512,
+     0.0454
+    ],
+    "forward": [
+     0,
+     0,
+     -1
+    ],
+    "description": "Chamber loading point at the back of the cylinder (revolvers load through the cylinder, not a magazine)."
+   },
+   {
+    "name": "SOCKET_Eject",
+    "parent": "Frame",
+    "position": [
+     -0.0234,
+     0.0609,
+     0.0534
+    ],
+    "forward": [
+     -1,
+     0.5,
+     -0.4
+    ],
+    "description": "Where spent casings come out (right side of the cylinder)."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.0214,
+    -0.0531,
+    -0.0491
+   ],
+   "max": [
+    0.0214,
+    0.1129,
+    0.2664
+   ],
+   "size": [
+    0.0428,
+    0.1659,
+    0.3156
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "revolver",
+    "action": "revolver",
+    "feed": {
+     "type": "cylinder",
+     "capacity": 5,
+     "ammo": "pistol_45",
+     "detachable": false
+    },
+    "sights": {
+     "kind": "irons",
+     "magnification": 1
+    },
+    "mounts": {
+     "optic": "none",
+     "muzzle": "none",
+     "side": "none",
+     "underbarrel": "none",
+     "bayonet": "none"
+    },
+    "length": 0.3156,
+    "closest": {
+     "family": "pistol",
+     "action": "semi",
+     "feed_type": "internal",
+     "sights_kind": "irons"
+    },
+    "measure": {
+     "bore": 0.0082,
+     "muzzle_od": 0.0164,
+     "receiver_width": 0.0263,
+     "handguard_height": 0.0164,
+     "top_rail": {
+      "from": [
+       0,
+       0.0899,
+       0.0264
+      ],
+      "to": [
+       0,
+       0.0899,
+       0.0923
+      ]
+     }
+    }
+   }
+  }
+ },
+ "bigbore": {
+  "sockets": [
+   {
+    "name": "SOCKET_Optic",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0958,
+     0.0621
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Optic mount point on top of the weapon."
+   },
+   {
+    "name": "SOCKET_Optic_Rear",
+    "parent": "Optic",
+    "position": [
+     0,
+     0.1118,
+     0.0281
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Rear lens of the optic (or rear sight aperture) on the sight line; its distance to SOCKET_ADS is the eye relief."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.1118,
+     -0.0419
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position when aiming down sights (place the camera here)."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Grip",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Shooting hand on the grip."
+   },
+   {
+    "name": "SOCKET_Hand_Support",
+    "parent": "Grip",
+    "position": [
+     0.02,
+     -0.01,
+     0.005
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Support hand wrapped around the shooting hand (left side)."
+   },
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Barrel",
+    "position": [
+     0,
+     0.0773,
+     0.2129
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Muzzle tip: projectiles, flashes, tracers."
+   },
+   {
+    "name": "SOCKET_Magazine",
+    "parent": "Crane",
+    "position": [
+     -0.0111,
+     0.0581,
+     0.0371
+    ],
+    "forward": [
+     0,
+     0,
+     -1
+    ],
+    "description": "Chamber loading point at the back of the cylinder (revolvers load through the cylinder, not a magazine)."
+   },
+   {
+    "name": "SOCKET_Eject",
+    "parent": "Crane",
+    "position": [
+     -0.024,
+     0.0645,
+     0.0451
+    ],
+    "forward": [
+     -1,
+     0.5,
+     -0.4
+    ],
+    "description": "Where spent casings come out (right side of the cylinder)."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.0232,
+    -0.0533,
+    -0.0359
+   ],
+   "max": [
+    0.0232,
+    0.1188,
+    0.2129
+   ],
+   "size": [
+    0.0465,
+    0.1721,
+    0.2487
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "revolver",
+    "action": "revolver",
+    "feed": {
+     "type": "cylinder",
+     "capacity": 6,
+     "ammo": "pistol_357",
+     "detachable": false
+    },
+    "sights": {
+     "kind": "irons",
+     "magnification": 1
+    },
+    "mounts": {
+     "optic": "rail",
+     "muzzle": "none",
+     "side": "none",
+     "underbarrel": "none",
+     "bayonet": "none"
+    },
+    "length": 0.2487,
+    "closest": {
+     "family": "pistol",
+     "action": "semi",
+     "feed_type": "internal",
+     "sights_kind": "irons"
+    },
+    "measure": {
+     "bore": 0.0092,
+     "muzzle_od": 0.0184,
+     "receiver_width": 0.0296,
+     "handguard_height": 0.0184,
+     "top_rail": {
+      "from": [
+       0,
+       0.0958,
+       0.0181
+      ],
+      "to": [
+       0,
+       0.0958,
+       0.0883
+      ]
+     }
+    }
+   }
+  }
+ },
+ "flare": {
+  "sockets": [
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Muzzle",
+    "position": [
+     0,
+     0.0557,
+     0.1737
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Muzzle tip: projectiles, flashes, tracers."
+   },
+   {
+    "name": "SOCKET_Optic",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0753,
+     0.0245
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Optic mount point on top of the weapon."
+   },
+   {
+    "name": "SOCKET_Optic_Rear",
+    "parent": "Optic",
+    "position": [
+     0,
+     0.0913,
+     -0.0005
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Rear lens of the optic (or rear sight aperture) on the sight line; its distance to SOCKET_ADS is the eye relief."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0913,
+     -0.0705
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position when aiming down sights (place the camera here)."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Grip",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Shooting hand on the grip."
+   },
+   {
+    "name": "SOCKET_Hand_Support",
+    "parent": "Grip",
+    "position": [
+     0.02,
+     -0.01,
+     0.005
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Support hand wrapped around the shooting hand (left side)."
+   },
+   {
+    "name": "SOCKET_Magazine",
+    "parent": "Frame",
+    "position": [
+     0,
+     -0.0716,
+     -0.0195
+    ],
+    "forward": [
+     0,
+     -0.9727,
+     -0.2321
+    ],
+    "description": "Magazine well at the bottom of the grip."
+   },
+   {
+    "name": "SOCKET_Eject",
+    "parent": "Frame",
+    "position": [
+     -0.0177,
+     0.0713,
+     0.0863
+    ],
+    "forward": [
+     -1,
+     0.6,
+     -0.1
+    ],
+    "description": "Where casings (or heat) come out, right side."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.0186,
+    -0.0801,
+    -0.0345
+   ],
+   "max": [
+    0.019,
+    0.0983,
+    0.1737
+   ],
+   "size": [
+    0.0376,
+    0.1783,
+    0.2082
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "pistol",
+    "action": "break",
+    "feed": {
+     "type": "single",
+     "capacity": 1,
+     "ammo": "flare",
+     "detachable": false
+    },
+    "sights": {
+     "kind": "irons",
+     "magnification": 1
+    },
+    "mounts": {
+     "optic": "none",
+     "muzzle": "none",
+     "side": "none",
+     "underbarrel": "none",
+     "bayonet": "none"
+    },
+    "length": 0.2082,
+    "closest": {
+     "family": "pistol",
+     "action": "break",
+     "feed_type": "internal",
+     "sights_kind": "irons"
+    },
+    "measure": {
+     "bore": 0.0132,
+     "muzzle_od": 0.0264,
+     "receiver_width": 0.0274,
+     "handguard_height": 0.028,
+     "top_rail": {
+      "from": [
+       0,
+       0.0753,
+       -0.0105
+      ],
+      "to": [
+       0,
+       0.0753,
+       0.1637
+      ]
+     }
+    }
+   }
+  }
+ },
+ "recurve": {
+  "sockets": [
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Arrow",
+    "position": [
+     0,
+     0.055,
+     0.6345
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Arrow tip: where the projectile starts its flight."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Riser",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bow hand around the grip."
+   },
+   {
+    "name": "SOCKET_Hand_Draw",
+    "parent": "String",
+    "position": [
+     0,
+     0.055,
+     -0.134
+    ],
+    "forward": [
+     0,
+     0,
+     -1
+    ],
+    "description": "Draw hand on the string (pull toward -Z to draw)."
+   },
+   {
+    "name": "SOCKET_Nock",
+    "parent": "String",
+    "position": [
+     0,
+     0.055,
+     -0.124
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Nocking point: arrows clip onto the string here."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Riser",
+    "position": [
+     0.03,
+     0.115,
+     -0.6974
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position at full draw (anchor point)."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.0184,
+    -0.7098,
+    -0.143
+   ],
+   "max": [
+    0.0184,
+    0.8198,
+    0.6345
+   ],
+   "size": [
+    0.0367,
+    1.5295,
+    0.7775
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "bow",
+    "action": "draw",
+    "feed": {
+     "type": "single",
+     "capacity": 1,
+     "ammo": "arrow",
+     "detachable": false
+    },
+    "sights": {
+     "kind": "none",
+     "magnification": 1
+    },
+    "mounts": {
+     "optic": "none",
+     "muzzle": "none",
+     "side": "none",
+     "underbarrel": "none",
+     "bayonet": "none"
+    },
+    "length": 1.5295,
+    "closest": {
+     "family": "rifle",
+     "action": "semi",
+     "feed_type": "internal",
+     "sights_kind": "irons"
+    },
+    "measure": {
+     "bore": 0.008,
+     "muzzle_od": 0.008,
+     "receiver_width": 0.03,
+     "handguard_height": 0.04,
+     "top_rail": {
+      "from": [
+       0,
+       0.3228,
+       0.006
+      ],
+      "to": [
+       0,
+       0.3228,
+       0.006
+      ]
+     }
+    }
+   }
+  }
+ },
+ "compound": {
+  "sockets": [
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Arrow",
+    "position": [
+     0,
+     0.055,
+     0.6153
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Arrow tip: where the projectile starts its flight."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Riser",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bow hand around the grip."
+   },
+   {
+    "name": "SOCKET_Hand_Draw",
+    "parent": "String",
+    "position": [
+     0,
+     0.055,
+     -0.1446
+    ],
+    "forward": [
+     0,
+     0,
+     -1
+    ],
+    "description": "Draw hand on the string (pull toward -Z to draw)."
+   },
+   {
+    "name": "SOCKET_Nock",
+    "parent": "String",
+    "position": [
+     0,
+     0.055,
+     -0.1346
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Nocking point: arrows clip onto the string here."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Riser",
+    "position": [
+     0.03,
+     0.115,
+     -0.7015
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position at full draw (anchor point)."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.023,
+    -0.3894,
+    -0.1406
+   ],
+   "max": [
+    0.022,
+    0.4994,
+    0.6153
+   ],
+   "size": [
+    0.045,
+    0.8887,
+    0.7559
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "bow",
+    "action": "draw",
+    "feed": {
+     "type": "single",
+     "capacity": 1,
+     "ammo": "arrow",
+     "detachable": false
+    },
+    "sights": {
+     "kind": "none",
+     "magnification": 1
+    },
+    "mounts": {
+     "optic": "none",
+     "muzzle": "none",
+     "side": "none",
+     "underbarrel": "none",
+     "bayonet": "none"
+    },
+    "length": 0.8887,
+    "closest": {
+     "family": "rifle",
+     "action": "semi",
+     "feed_type": "internal",
+     "sights_kind": "irons"
+    },
+    "measure": {
+     "bore": 0.008,
+     "muzzle_od": 0.008,
+     "receiver_width": 0.03,
+     "handguard_height": 0.04,
+     "top_rail": {
+      "from": [
+       0,
+       0.3561,
+       0.006
+      ],
+      "to": [
+       0,
+       0.3561,
+       0.006
+      ]
+     }
+    }
+   }
+  }
+ },
+ "longbow": {
+  "sockets": [
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Arrow",
+    "position": [
+     0,
+     0.055,
+     0.6094
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Arrow tip: where the projectile starts its flight."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Riser",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bow hand around the grip."
+   },
+   {
+    "name": "SOCKET_Hand_Draw",
+    "parent": "String",
+    "position": [
+     0,
+     0.055,
+     -0.1735
+    ],
+    "forward": [
+     0,
+     0,
+     -1
+    ],
+    "description": "Draw hand on the string (pull toward -Z to draw)."
+   },
+   {
+    "name": "SOCKET_Nock",
+    "parent": "String",
+    "position": [
+     0,
+     0.055,
+     -0.1635
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Nocking point: arrows clip onto the string here."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Riser",
+    "position": [
+     0.03,
+     0.115,
+     -0.7476
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position at full draw (anchor point)."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.0165,
+    -0.8562,
+    -0.1705
+   ],
+   "max": [
+    0.0165,
+    0.9662,
+    0.6094
+   ],
+   "size": [
+    0.033,
+    1.8224,
+    0.7798
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "bow",
+    "action": "draw",
+    "feed": {
+     "type": "single",
+     "capacity": 1,
+     "ammo": "arrow",
+     "detachable": false
+    },
+    "sights": {
+     "kind": "none",
+     "magnification": 1
+    },
+    "mounts": {
+     "optic": "none",
+     "muzzle": "none",
+     "side": "none",
+     "underbarrel": "none",
+     "bayonet": "none"
+    },
+    "length": 1.8224,
+    "closest": {
+     "family": "rifle",
+     "action": "semi",
+     "feed_type": "internal",
+     "sights_kind": "irons"
+    },
+    "measure": {
+     "bore": 0.008,
+     "muzzle_od": 0.008,
+     "receiver_width": 0.03,
+     "handguard_height": 0.04,
+     "top_rail": {
+      "from": [
+       0,
+       0.1722,
+       0.006
+      ],
+      "to": [
+       0,
+       0.1722,
+       0.006
+      ]
+     }
+    }
+   }
+  }
+ },
+ "crossbow": {
+  "sockets": [
+   {
+    "name": "SOCKET_Shoulder",
+    "parent": "Stock",
+    "position": [
+     0,
+     0.0234,
+     -0.2878
+    ],
+    "forward": [
+     0,
+     0,
+     -1
+    ],
+    "description": "Butt of the stock, where it meets the shoulder."
+   },
+   {
+    "name": "SOCKET_Muzzle",
+    "parent": "Bolt",
+    "position": [
+     0,
+     0.0604,
+     0.6047
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Bolt tip: where the projectile starts its flight."
+   },
+   {
+    "name": "SOCKET_Nock",
+    "parent": "Tiller",
+    "position": [
+     0,
+     0.0604,
+     0.0582
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Latch / nock point: load new bolts here."
+   },
+   {
+    "name": "SOCKET_Optic",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.0887,
+     0.0522
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Optic mount point on top of the weapon."
+   },
+   {
+    "name": "SOCKET_Optic_Rear",
+    "parent": "Optic",
+    "position": [
+     0,
+     0.1192,
+     -0.0775
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Rear lens of the optic (or rear sight aperture) on the sight line; its distance to SOCKET_ADS is the eye relief."
+   },
+   {
+    "name": "SOCKET_ADS",
+    "parent": "Receiver",
+    "position": [
+     0,
+     0.1192,
+     -0.1475
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Eye position when aiming down sights (place the camera here)."
+   },
+   {
+    "name": "SOCKET_Hand_Grip",
+    "parent": "Grip",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Trigger hand on the grip."
+   },
+   {
+    "name": "SOCKET_Hand_Support",
+    "parent": "Tiller",
+    "position": [
+     0,
+     0.0104,
+     0.3003
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "description": "Support hand under the flight rail."
+   }
+  ],
+  "bounds": {
+   "min": [
+    -0.2821,
+    -0.0717,
+    -0.2878
+   ],
+   "max": [
+    0.2819,
+    0.1492,
+    0.628
+   ],
+   "size": [
+    0.564,
+    0.2209,
+    0.9158
+   ]
+  },
+  "interchange": {
+   "kind": "weapon",
+   "weapon": {
+    "family": "crossbow",
+    "action": "crank",
+    "feed": {
+     "type": "single",
+     "capacity": 1,
+     "ammo": "crossbow_bolt",
+     "detachable": false
+    },
+    "sights": {
+     "kind": "scope",
+     "magnification": 4
+    },
+    "mounts": {
+     "optic": "rail",
+     "muzzle": "none",
+     "side": "none",
+     "underbarrel": "none",
+     "bayonet": "none"
+    },
+    "length": 0.9158,
+    "closest": {
+     "family": "rifle",
+     "action": "semi",
+     "feed_type": "internal",
+     "sights_kind": "scope"
+    },
+    "measure": {
+     "bore": 0.012,
+     "muzzle_od": 0.012,
+     "receiver_width": 0.051,
+     "handguard_height": 0.04,
+     "top_rail": {
+      "from": [
+       0,
+       0.0887,
+       -0.0078
+      ],
+      "to": [
+       0,
+       0.0887,
+       0.1122
+      ]
+     }
+    }
+   }
+  }
+ }
+}

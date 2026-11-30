@@ -1,0 +1,8 @@
+{ "format": "badcharacters-faction", "version": 1, "id": "villagers",
+  "faction": { "label": "Northern villagers", "blurb": "Traders, fishermen, shopkeepers.", "base": "peasant", "women": 0.45, "height": [1.55, 1.85],
+    "slots": { "hair": { "short": 3, "messy": 1, "bun": 1, "ponytail": 1, "long": 1, "none": 1 }, "beard": { "none": 3, "mustache": 1, "full": 1, "stubble": 1 }, "head": { "ushanka": 2, "beanie": 2, "flatcap": 2, "hood": 1, "none": 2 }, "mask": { "none": 1 },
+      "top": { "coat": 3, "jacket": 2, "longsleeve": 1, "hoodie": 1, "suit": 1 }, "bottom": { "pants": 3, "skirt": 1 }, "legs": { "none": 1 }, "feet": { "boots": 3, "tallboots": 1 }, "hands": { "none": 2, "gloves": 1 },
+      "armor": { "none": 4, "waistcoat": 1 }, "belt": { "none": 1, "belt": 1 }, "back": { "none": 3, "backpack": 1 }, "neck": { "scarf": 2, "none": 2 }, "prop": { "none": 1 } },
+    "palette": ["#5a3a2a", "#3a4252", "#6a6250", "#4a2e2e", "#2e3a4a", "#7a6a52", "#5a5a5a"], "accents": ["#a85a3a", "#c8b088", "#3a4a6a"],
+    "patterns": { "top": { "solid": 4, "patched": 1, "grime": 1 } }, "skins": ["#f0c8a8", "#e3b48f", "#d29b74", "#c08a62", "#a87050"], "hairColors": ["#2a1d14", "#5a4a3a", "#8a8070", "#c8b088", "#d8d4cc"], "weaponStyles": [],
+    "roles": [ { "id": "villager", "label": "Villager", "weight": 1 } ] } }

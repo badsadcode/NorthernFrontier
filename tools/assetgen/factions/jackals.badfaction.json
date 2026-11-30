@@ -1,0 +1,8 @@
+{ "format": "badcharacters-faction", "version": 1, "id": "jackals",
+  "faction": { "label": "The Jackals", "blurb": "Track suits, leather jackets, balaclavas.", "base": "raider", "women": 0.15, "height": [1.65, 1.92],
+    "slots": { "hair": { "short": 2, "mohawk": 1, "none": 2 }, "beard": { "stubble": 2, "goatee": 1, "none": 1 }, "head": { "beanie": 3, "hood": 2, "cap": 1, "none": 2 }, "mask": { "none": 2, "bandanamask": 1, "shemagh": 1, "gasmask": 1 },
+      "top": { "jacket": 3, "hoodie": 3, "tee": 1, "coat": 1 }, "bottom": { "pants": 2, "cargo": 2 }, "legs": { "none": 2, "kneepads": 1 }, "feet": { "sneakers": 2, "boots": 2 }, "hands": { "gloves": 2, "none": 1 },
+      "armor": { "none": 2, "scrap": 1, "chestrig": 1, "vest": 1 }, "belt": { "belt": 1, "utility": 1 }, "back": { "none": 2, "backpack": 1 }, "neck": { "none": 2, "scarf": 1 }, "prop": { "none": 1 } },
+    "palette": ["#1e1e22", "#2a2a3a", "#3a2a2a", "#4a3a2a", "#1e2a3a"], "accents": ["#e8e8e8", "#a82020", "#2a5ab0"],
+    "patterns": { "top": { "solid": 3, "grime": 2, "patched": 1 } }, "skins": ["#f0c8a8", "#e3b48f", "#d29b74", "#c08a62"], "hairColors": ["#1a1410", "#2a1d14", "#5a4a3a"], "weaponStyles": [],
+    "roles": [ { "id": "bandit", "label": "Bandit", "weight": 1 } ] } }

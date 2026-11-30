@@ -1,0 +1,8 @@
+{ "format": "badcharacters-faction", "version": 1, "id": "mercs",
+  "faction": { "label": "Mercenaries", "blurb": "Plate carriers and modern helmets.", "base": "modern", "women": 0.1, "height": [1.72, 1.92],
+    "slots": { "hair": { "short": 2, "none": 2 }, "beard": { "full": 1, "stubble": 2, "none": 1 }, "head": { "modern": 2, "helmet": 1, "cap": 1, "beanie": 1 }, "mask": { "none": 2, "shemagh": 1, "goggles": 1 },
+      "top": { "combat": 3, "fieldjacket": 1 }, "bottom": { "cargo": 3 }, "legs": { "kneepads": 2 }, "feet": { "boots": 2, "hikers": 1 }, "hands": { "gloves": 3 },
+      "armor": { "platecarrier": 3, "chestrig": 1 }, "belt": { "utility": 2 }, "back": { "assault": 2, "radio": 1 }, "neck": { "none": 1 }, "prop": { "none": 1 } },
+    "palette": ["#5a5a4a", "#3a3a32", "#6a6050", "#4a4a4a"], "accents": ["#2a2a2a", "#8a8a7a"],
+    "patterns": { "top": { "camo": 3, "solid": 1 }, "bottom": { "camo": 2, "solid": 1 } }, "skins": ["#f0c8a8", "#e3b48f", "#d29b74", "#a87050"], "hairColors": ["#1a1410", "#5a4a3a"], "weaponStyles": [],
+    "roles": [ { "id": "merc", "label": "Mercenary", "weight": 1 } ] } }

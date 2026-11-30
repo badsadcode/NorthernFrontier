@@ -1,0 +1,8 @@
+{ "format": "badcharacters-faction", "version": 1, "id": "hunters",
+  "faction": { "label": "Taiga hunters", "blurb": "Ushankas, padded coats, rucksacks.", "base": "survivor", "women": 0.25, "height": [1.62, 1.88],
+    "slots": { "hair": { "short": 3, "messy": 2, "none": 1 }, "beard": { "full": 3, "stubble": 2, "mustache": 1, "none": 1 }, "head": { "ushanka": 4, "beanie": 2, "boonie": 1, "none": 1 }, "mask": { "none": 1 },
+      "top": { "coat": 3, "jacket": 2, "fieldjacket": 2 }, "bottom": { "pants": 2, "cargo": 2 }, "legs": { "gaiters": 1, "none": 2 }, "feet": { "tallboots": 2, "boots": 2, "hikers": 1 }, "hands": { "gloves": 2, "none": 1 },
+      "armor": { "none": 3, "vest": 1, "bandolier": 1 }, "belt": { "belt": 2, "utility": 1 }, "back": { "rucksack": 3, "backpack": 2, "none": 1 }, "neck": { "scarf": 1, "furcollar": 1, "none": 2 }, "prop": { "none": 1 } },
+    "palette": ["#4a4a32", "#5a4630", "#3e3a2a", "#6a5a40", "#2f3a2c", "#5c3a28"], "accents": ["#8a7a58", "#3a2e22", "#7a3022"],
+    "patterns": { "top": { "solid": 3, "grime": 2, "patched": 1, "camo": 1 } }, "skins": ["#f0c8a8", "#e3b48f", "#d29b74", "#c08a62"], "hairColors": ["#2a1d14", "#5a4a3a", "#8a8070", "#c8b088"], "weaponStyles": [],
+    "roles": [ { "id": "hunter", "label": "Hunter", "weight": 1 } ] } }

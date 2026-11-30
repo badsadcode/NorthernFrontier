@@ -1,0 +1,8 @@
+{ "format": "badcharacters-faction", "version": 1, "id": "workers",
+  "faction": { "label": "Northern Timber Company", "blurb": "Loggers, miners, mechanics.", "base": "worker", "women": 0.2, "height": [1.65, 1.9],
+    "slots": { "hair": { "short": 3, "none": 1 }, "beard": { "stubble": 2, "full": 1, "none": 2 }, "head": { "hardhat": 3, "beanie": 2, "cap": 1 }, "mask": { "none": 3, "respirator": 1 },
+      "top": { "jacket": 3, "fatigues": 1, "hoodie": 1 }, "bottom": { "cargo": 2, "pants": 2 }, "legs": { "kneepads": 1, "none": 2 }, "feet": { "boots": 3 }, "hands": { "gloves": 3 },
+      "armor": { "hivis": 3, "vest": 1, "none": 1 }, "belt": { "utility": 2, "belt": 1 }, "back": { "none": 2, "backpack": 1 }, "neck": { "none": 1 }, "prop": { "none": 1 } },
+    "palette": ["#3a4a62", "#5a4a32", "#4a4a4a", "#6a3a22"], "accents": ["#e8a020", "#d86a1a", "#c8c8c8"],
+    "patterns": { "top": { "solid": 3, "grime": 3 } }, "skins": ["#f0c8a8", "#e3b48f", "#d29b74"], "hairColors": ["#2a1d14", "#5a4a3a", "#8a8070"], "weaponStyles": [],
+    "roles": [ { "id": "worker", "label": "Worker", "weight": 1 } ] } }
