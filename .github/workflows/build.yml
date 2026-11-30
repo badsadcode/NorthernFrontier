@@ -1,0 +1,154 @@
+# Builds Northern Frontier for Windows and Linux with Godot 4.7.2 .NET.
+# - Every push to main: build, upload artifacts, and refresh the rolling "latest" GitHub Release.
+# - Pull requests: build only (a compile + export check), nothing is published.
+name: Build game
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["site/**", "**.md", ".github/workflows/pages.yml"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.7.2"
+  GODOT_BASE: https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable
+  GODOT_ZIP: Godot_v4.7.2-stable_mono_linux_x86_64.zip
+  GODOT_TPZ: Godot_v4.7.2-stable_mono_export_templates.tpz
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Cache Godot editor
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-editor-${{ env.GODOT_VERSION }}-mono-linux
+
+      - name: Cache export templates
+        id: cache-templates
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/godot/export_templates/${{ env.GODOT_VERSION }}.stable.mono
+          key: godot-templates-${{ env.GODOT_VERSION }}-mono
+
+      - name: Download Godot
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          curl -sSIL --fail "$GODOT_BASE/$GODOT_ZIP" | grep -iE '^HTTP|content-length' || { echo "Godot download not found"; exit 1; }
+          mkdir -p ~/godot
+          curl -sSL --fail --retry 4 -o /tmp/godot.zip "$GODOT_BASE/$GODOT_ZIP"
+          unzip -q /tmp/godot.zip -d ~/godot
+          ls -la ~/godot/*
+
+      - name: Download export templates
+        if: steps.cache-templates.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          curl -sSIL --fail "$GODOT_BASE/$GODOT_TPZ" | grep -iE '^HTTP|content-length' || { echo "Export templates not found"; exit 1; }
+          curl -sSL --fail --retry 4 -o /tmp/templates.tpz "$GODOT_BASE/$GODOT_TPZ"
+          DEST=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable.mono
+          mkdir -p "$DEST"
+          unzip -q /tmp/templates.tpz -d /tmp/tpl
+          mv /tmp/tpl/templates/* "$DEST"/
+          rm -rf /tmp/tpl /tmp/templates.tpz
+          ls "$DEST"
+
+      - name: Put Godot on PATH
+        run: |
+          set -euo pipefail
+          BIN=$(find ~/godot -maxdepth 2 -type f -name 'Godot_v*_mono_linux.x86_64' | head -1)
+          chmod +x "$BIN"
+          mkdir -p ~/bin && ln -sf "$BIN" ~/bin/godot
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+          "$BIN" --version
+
+      - name: Build C#
+        run: dotnet build -c Release
+
+      - name: Import assets
+        run: |
+          set -uo pipefail
+          # The first import of a fresh checkout can exit non-zero; a second pass settles it.
+          timeout 900 godot --headless --verbose --import || true
+          timeout 600 godot --headless --import || true
+
+      - name: Export Windows
+        run: |
+          set -euo pipefail
+          mkdir -p build/windows
+          godot --headless --export-release "Windows Desktop" build/windows/NorthernFrontier.exe
+          ls -la build/windows
+
+      - name: Export Linux
+        run: |
+          set -euo pipefail
+          mkdir -p build/linux
+          godot --headless --export-release "Linux" build/linux/NorthernFrontier.x86_64
+          chmod +x build/linux/NorthernFrontier.x86_64
+          ls -la build/linux
+
+      - name: Package
+        run: |
+          set -euo pipefail
+          test -f build/windows/NorthernFrontier.exe
+          test -f build/linux/NorthernFrontier.x86_64
+          (cd build/windows && zip -qr ../NorthernFrontier-windows.zip .)
+          (cd build/linux && zip -qr ../NorthernFrontier-linux.zip .)
+          ls -la build/*.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NorthernFrontier-windows
+          path: build/windows/
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NorthernFrontier-linux
+          path: build/linux/
+          if-no-files-found: error
+
+      - name: Move the latest tag to this commit
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          git tag -f latest "$GITHUB_SHA"
+          git push -f origin refs/tags/latest
+
+      - name: Publish rolling release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Northern Frontier (latest build)
+          prerelease: true
+          body: |
+            Automatic build of `main` at ${{ github.sha }}.
+            Windows: unzip and run NorthernFrontier.exe. Linux: unzip and run NorthernFrontier.x86_64.
+            Keep the data_* folder next to the executable.
+          files: |
+            build/NorthernFrontier-windows.zip
+            build/NorthernFrontier-linux.zip
