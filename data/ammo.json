@@ -1,0 +1,69 @@
+{
+ "ammo_22lr": {
+  "Energy": 12,
+  "Class": 1
+ },
+ "ammo_762x54r": {
+  "Energy": 95,
+  "Class": 4
+ },
+ "ammo_762x39": {
+  "Energy": 60,
+  "Class": 3
+ },
+ "ammo_308": {
+  "Energy": 95,
+  "Class": 4
+ },
+ "ammo_300wm": {
+  "Energy": 135,
+  "Class": 5
+ },
+ "ammo_9x18": {
+  "Energy": 22,
+  "Class": 1
+ },
+ "ammo_762x25": {
+  "Energy": 28,
+  "Class": 2
+ },
+ "ammo_762x38r": {
+  "Energy": 22,
+  "Class": 1
+ },
+ "ammo_357": {
+  "Energy": 45,
+  "Class": 2
+ },
+ "ammo_12_bird": {
+  "Energy": 6,
+  "Class": 1,
+  "Pellets": 24,
+  "Spread": 4.5
+ },
+ "ammo_12_buck": {
+  "Energy": 11,
+  "Class": 2,
+  "Pellets": 9,
+  "Spread": 2.8
+ },
+ "ammo_12_slug": {
+  "Energy": 85,
+  "Class": 3,
+  "Pellets": 1,
+  "Spread": 0.5
+ },
+ "ammo_flare": {
+  "Energy": 8,
+  "Class": 0,
+  "Flare": true
+ },
+ "arrow": {
+  "Energy": 55,
+  "Class": 3
+ },
+ "bolt": {
+  "Energy": 65,
+  "Class": 3
+ }
+}

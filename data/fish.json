@@ -1,0 +1,87 @@
+[
+ {
+  "Id": "trout",
+  "Name": "Brown trout",
+  "Item": "fish_trout",
+  "WMin": 0.3,
+  "WMax": 3.5,
+  "Water": "river",
+  "Baits": [
+   "worm",
+   "spinner",
+   "fly"
+  ],
+  "Fight": 0.7,
+  "Hours": "dawn_dusk"
+ },
+ {
+  "Id": "grayling",
+  "Name": "Grayling",
+  "Item": "fish_grayling",
+  "WMin": 0.2,
+  "WMax": 1.6,
+  "Water": "river",
+  "Baits": [
+   "fly",
+   "worm"
+  ],
+  "Fight": 0.5,
+  "Hours": "day"
+ },
+ {
+  "Id": "pike",
+  "Name": "Northern pike",
+  "Item": "fish_pike",
+  "WMin": 0.8,
+  "WMax": 12,
+  "Water": "lake",
+  "Baits": [
+   "spinner",
+   "worm"
+  ],
+  "Fight": 0.9,
+  "Hours": "day"
+ },
+ {
+  "Id": "perch",
+  "Name": "Perch",
+  "Item": "fish_perch",
+  "WMin": 0.1,
+  "WMax": 1.4,
+  "Water": "lake",
+  "Baits": [
+   "worm",
+   "spinner"
+  ],
+  "Fight": 0.3,
+  "Hours": "day"
+ },
+ {
+  "Id": "char",
+  "Name": "Arctic char",
+  "Item": "fish_char",
+  "WMin": 0.4,
+  "WMax": 5,
+  "Water": "cold",
+  "Baits": [
+   "fly",
+   "spinner"
+  ],
+  "Fight": 0.8,
+  "Hours": "dawn_dusk"
+ },
+ {
+  "Id": "taimen",
+  "Name": "Taimen",
+  "Item": "fish_taimen",
+  "WMin": 6,
+  "WMax": 30,
+  "Water": "bigriver",
+  "Baits": [
+   "spinner"
+  ],
+  "Fight": 1.4,
+  "Hours": "dawn_dusk",
+  "Rare": true
+ }
+]
