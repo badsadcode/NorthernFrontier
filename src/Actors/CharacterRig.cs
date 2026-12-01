@@ -141,7 +141,6 @@ public partial class CharacterRig : Node3D
     public override void _Process(double delta)
     {
         _upperW = M.Approach(_upperW, _upperTarget, (float)delta * 6f);
-        UpdateHold((float)delta);
         Tree?.Set("parameters/layer/blend_amount", _upperW);
     }
 
@@ -179,6 +178,10 @@ public partial class CharacterRig : Node3D
             _tgtR = new Node3D { Name = "IkR", TopLevel = true }; _tgtL = new Node3D { Name = "IkL", TopLevel = true };
             _poleR = new Node3D { Name = "PoleR", TopLevel = true }; _poleL = new Node3D { Name = "PoleL", TopLevel = true };
             AddChild(_tgtR); AddChild(_tgtL); AddChild(_poleR); AddChild(_poleL);
+            // the hold is computed inside the skeleton update (after AnimationTree + AimModifier, before the IK), so it
+            // always reads this frame's final spine pose; reading bones from _Process alternated between the
+            // animated and the aimed pose and made the weapon twitch
+            Skel.AddChild(new HoldModifier { Name = "Hold", Rig = this });
             _ik = new TwoBoneIK3D { Name = "ArmsIK" };
             Skel.AddChild(_ik);
             _ik.SettingCount = 2;
@@ -192,7 +195,8 @@ public partial class CharacterRig : Node3D
 
     Vector3 BoneWorld(int b) => Skel.GlobalTransform * Skel.GetBoneGlobalPose(b).Origin;
 
-    void UpdateHold(float dt)
+    Vector3 _aimS;
+    internal void UpdateHold(float dt)
     {
         if (Held == null || !IsInstanceValid(Held) || !Visible) return;
         if (_bShoulderR == -2) { _bShoulderR = Skel.FindBone("RightUpperArm"); _bShoulderL = Skel.FindBone("LeftUpperArm"); _bChest = Skel.FindBone("UpperChest"); }
@@ -200,7 +204,10 @@ public partial class CharacterRig : Node3D
         var gb = GlobalBasis.Orthonormalized();
         var fwd = gb.Z; var right = -gb.X; var up = Vector3.Up;   // BadCharacters face +Z, their left is +X
         var shR = BoneWorld(_bShoulderR); var shL = BoneWorld(_bShoulderL); var chest = BoneWorld(_bChest);
-        var aim = AimDir.LengthSquared() > 0.01f ? AimDir.Normalized() : fwd;
+        var aimRaw = AimDir.LengthSquared() > 0.01f ? AimDir.Normalized() : fwd;
+        // light smoothing: the aim ray can jump between near and far hits (grass, branches)
+        _aimS = _aimS.LengthSquared() < 0.5f ? aimRaw : _aimS.Slerp(aimRaw, M.Clamp01(dt * 30f)).Normalized();
+        var aim = _aimS;
         Basis wb; Vector3 origin;
         if (_heldKind == "bow")
         {
@@ -245,6 +252,13 @@ public partial class CharacterRig : Node3D
     {
         if (Tree != null) Tree.Active = on;
     }
+}
+
+/// <summary>Places the held weapon and the hand IK targets from the current (animated + aimed) skeleton pose.</summary>
+public partial class HoldModifier : SkeletonModifier3D
+{
+    public CharacterRig Rig;
+    public override void _ProcessModificationWithDelta(double delta) { if (Rig != null) Rig.UpdateHold((float)delta); }
 }
 
 /// <summary>Bends spine and chest toward the look pitch (and a bit of yaw) after animation.</summary>

@@ -104,12 +104,17 @@ public static class NoorFlora
         return mesh.GetSurfaceCount() > 0 ? mesh : null;
     }
 
+    static Shader _leafShader;
     static ShaderMaterial MakeMat(BaseMaterial3D src, Shader shader, bool deciduous, float height, bool billboard)
     {
-        var m = new ShaderMaterial { Shader = shader };
         string name = src?.ResourceName ?? "";
         bool isLeaves = name.Contains("Leaves", StringComparison.OrdinalIgnoreCase) || name.Contains("Needle", StringComparison.OrdinalIgnoreCase) || name.Contains("Foliage", StringComparison.OrdinalIgnoreCase);
         bool isBillboard = billboard || name.Contains("Billboard", StringComparison.OrdinalIgnoreCase);
+        // leaf cards still cast shadows but don't receive them: self-shadowed cards flip between lit and dark every
+        // time the sun steps, which made the whole forest blink
+        if (isLeaves || isBillboard)
+            shader = _leafShader ??= new Shader { Code = shader.Code.Replace("render_mode cull_disabled, depth_draw_opaque;", "render_mode cull_disabled, depth_draw_opaque, shadows_disabled;") };
+        var m = new ShaderMaterial { Shader = shader };
         m.SetShaderParameter("albedo_tint", src?.AlbedoColor ?? Colors.White);
         if (src?.AlbedoTexture != null) { m.SetShaderParameter("use_albedo_texture", true); m.SetShaderParameter("albedo_texture", src.AlbedoTexture); m.SetShaderParameter("use_alpha_cutoff", true); m.SetShaderParameter("alpha_cutoff", src.AlphaScissorThreshold > 0 ? src.AlphaScissorThreshold : 0.5f); }
         if (src?.NormalEnabled == true && src.NormalTexture != null) { m.SetShaderParameter("use_normal_texture", true); m.SetShaderParameter("normal_texture", src.NormalTexture); m.SetShaderParameter("normal_strength", src.NormalScale); }

@@ -156,7 +156,8 @@ public partial class SkySystem : Node3D
         }
         Sun.LightColor = sunCol;
         Sun.LightEnergy = M.SmoothStep(-0.05f, 0.25f, en) * (1.15f - Now.Cloud * 0.6f - dark * 0.3f);
-        Sun.ShadowEnabled = Quality > 0 && Sun.LightEnergy > 0.15f;
+        // hysteresis so shadows don't flick on and off while clouds hover around the threshold
+        Sun.ShadowEnabled = Quality > 0 && Sun.LightEnergy > (Sun.ShadowEnabled ? 0.12f : 0.18f);
         var moonDir = (-SunDirection + new Vector3(0, 0.7f, 0)).Normalized();
         Moon.Visible = Night > 0.05f;
         if (Moon.Visible) Moon.LookAtFromPosition(Vector3.Zero, -moonDir, Vector3.Up);
