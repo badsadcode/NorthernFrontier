@@ -142,6 +142,7 @@ public partial class Player : CharacterBody3D, IShootable
         if (FirstPerson)
         {
             _vm.AddChild(n);
+            ViewModelFx.Apply(n);
             Rig.Attach("Socket_RightHand_Weapon", null);
         }
         else
@@ -378,6 +379,7 @@ public partial class Player : CharacterBody3D, IShootable
         _bob += Speed * dt * 1.8f;
         t.Origin += new Vector3(MathF.Sin(_bob) * 0.008f, MathF.Abs(MathF.Cos(_bob)) * 0.01f, _recoil * 0.06f) * (Aiming ? 0.3f : 1);
         _held.Transform = _held.Transform.InterpolateWith(t, M.Clamp01(dt * 16));
+        ViewModelFx.Update(_held, Cam);
     }
 
     void UpdateLook()
