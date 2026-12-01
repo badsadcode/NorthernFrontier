@@ -26,26 +26,26 @@
       },
       "bounds": {
         "min": [
-          -4.22,
+          -4.131,
           -0.208,
-          -4.243
+          -4.088
         ],
         "max": [
-          4.058,
-          12.06,
-          4.747
+          3.993,
+          12.177,
+          2.932
         ],
         "size": [
-          8.278,
-          12.268,
-          8.99
+          8.125,
+          12.385,
+          7.019
         ]
       },
       "height": 11,
-      "heightMetres": 12.06,
-      "widthMetres": 8.99,
+      "heightMetres": 12.177,
+      "widthMetres": 8.125,
       "texture": {
-        "size": 0,
+        "size": 256,
         "sampling": "linear",
         "pixelArt": false
       },
@@ -62,18 +62,18 @@
           "level": 0,
           "file": "Birch_01_LOD0.glb",
           "node": null,
-          "triangles": 4070,
+          "triangles": 2034,
           "objects": 2,
           "bounds": {
             "min": [
-              -4.22,
+              -4.131,
               -0.208,
-              -4.243
+              -4.088
             ],
             "max": [
-              4.058,
-              12.06,
-              4.747
+              3.993,
+              12.177,
+              2.932
             ]
           },
           "billboard": false,
@@ -82,24 +82,24 @@
             "Leaves"
           ],
           "visibleFrom": 0,
-          "visibleTo": 30.15
+          "visibleTo": 30.44
         },
         {
           "level": 1,
           "file": "Birch_01_LOD1.glb",
           "node": null,
-          "triangles": 2041,
+          "triangles": 1032,
           "objects": 2,
           "bounds": {
             "min": [
-              -4.526,
+              -2.754,
               -0.208,
-              -4.666
+              -3.674
             ],
             "max": [
-              3.704,
-              12.238,
-              4.784
+              2.27,
+              12.16,
+              2.991
             ]
           },
           "billboard": false,
@@ -107,25 +107,25 @@
             "Trunk",
             "Leaves"
           ],
-          "visibleFrom": 30.15,
-          "visibleTo": 75.38
+          "visibleFrom": 30.44,
+          "visibleTo": 76.11
         },
         {
           "level": 2,
           "file": "Birch_01_LOD2.glb",
           "node": null,
-          "triangles": 1071,
+          "triangles": 574,
           "objects": 2,
           "bounds": {
             "min": [
-              -4.246,
+              -3.025,
               -0.208,
-              -4.072
+              -2.151
             ],
             "max": [
-              4.249,
-              12.376,
-              2.913
+              2.59,
+              11.969,
+              3.305
             ]
           },
           "billboard": false,
@@ -133,8 +133,8 @@
             "Trunk",
             "Leaves"
           ],
-          "visibleFrom": 75.38,
-          "visibleTo": 188.44
+          "visibleFrom": 76.11,
+          "visibleTo": 190.27
         },
         {
           "level": 3,
@@ -144,21 +144,21 @@
           "objects": 1,
           "bounds": {
             "min": [
-              -4.747,
+              -4.131,
               0,
-              -4.747
+              -4.131
             ],
             "max": [
-              4.747,
-              12.06,
-              4.747
+              4.131,
+              12.177,
+              4.131
             ]
           },
           "billboard": true,
           "nodes": [
             "Billboard"
           ],
-          "visibleFrom": 188.44,
+          "visibleFrom": 190.27,
           "visibleTo": 0
         }
       ],
@@ -167,28 +167,80 @@
           "name": "Bark",
           "alpha": "opaque",
           "doubleSided": false,
-          "embedded": false,
-          "maps": []
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
         },
         {
           "name": "Leaves",
           "alpha": "mask",
           "doubleSided": false,
-          "embedded": false,
-          "maps": []
-        },
-        {
-          "name": "Billboard",
-          "alpha": "mask",
-          "doubleSided": false,
-          "embedded": false,
+          "embedded": true,
           "maps": [
             {
               "map": "baseColor",
               "gltf": "baseColorTexture",
               "colorSpace": "sRGB",
               "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
-              "size": 404,
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 348,
               "sampling": "linear"
             }
           ]
@@ -225,26 +277,26 @@
       },
       "bounds": {
         "min": [
-          -3.4,
+          -2.845,
           -0.12,
-          -2.765
+          -2.936
         ],
         "max": [
-          3.746,
-          10.186,
-          5.078
+          3.782,
+          10.378,
+          3.37
         ],
         "size": [
-          7.145,
-          10.307,
-          7.843
+          6.627,
+          10.498,
+          6.306
         ]
       },
       "height": 9.18204812690711,
-      "heightMetres": 10.186,
-      "widthMetres": 7.843,
+      "heightMetres": 10.378,
+      "widthMetres": 6.627,
       "texture": {
-        "size": 0,
+        "size": 256,
         "sampling": "linear",
         "pixelArt": false
       },
@@ -261,18 +313,18 @@
           "level": 0,
           "file": "Birch_02_LOD0.glb",
           "node": null,
-          "triangles": 4105,
+          "triangles": 1986,
           "objects": 2,
           "bounds": {
             "min": [
-              -3.4,
+              -2.845,
               -0.12,
-              -2.765
+              -2.936
             ],
             "max": [
-              3.746,
-              10.186,
-              5.078
+              3.782,
+              10.378,
+              3.37
             ]
           },
           "billboard": false,
@@ -281,24 +333,24 @@
             "Leaves"
           ],
           "visibleFrom": 0,
-          "visibleTo": 25.47
+          "visibleTo": 25.94
         },
         {
           "level": 1,
           "file": "Birch_02_LOD1.glb",
           "node": null,
-          "triangles": 2065,
+          "triangles": 1032,
           "objects": 2,
           "bounds": {
             "min": [
-              -3.417,
+              -2.249,
               -0.121,
-              -3.054
+              -2.623
             ],
             "max": [
-              3.814,
-              10.437,
-              4.767
+              1.947,
+              10.315,
+              3.251
             ]
           },
           "billboard": false,
@@ -306,25 +358,25 @@
             "Trunk",
             "Leaves"
           ],
-          "visibleFrom": 25.47,
-          "visibleTo": 63.66
+          "visibleFrom": 25.94,
+          "visibleTo": 64.86
         },
         {
           "level": 2,
           "file": "Birch_02_LOD2.glb",
           "node": null,
-          "triangles": 1015,
+          "triangles": 494,
           "objects": 2,
           "bounds": {
             "min": [
-              -2.664,
+              -2.093,
               -0.119,
-              -2.897
+              -1.794
             ],
             "max": [
-              4.23,
-              10.422,
-              3.621
+              1.917,
+              10.747,
+              2.517
             ]
           },
           "billboard": false,
@@ -332,8 +384,8 @@
             "Trunk",
             "Leaves"
           ],
-          "visibleFrom": 63.66,
-          "visibleTo": 159.16
+          "visibleFrom": 64.86,
+          "visibleTo": 162.15
         },
         {
           "level": 3,
@@ -343,21 +395,21 @@
           "objects": 1,
           "bounds": {
             "min": [
-              -5.078,
+              -3.782,
               0,
-              -5.078
+              -3.782
             ],
             "max": [
-              5.078,
-              10.186,
-              5.078
+              3.782,
+              10.378,
+              3.782
             ]
           },
           "billboard": true,
           "nodes": [
             "Billboard"
           ],
-          "visibleFrom": 159.16,
+          "visibleFrom": 162.15,
           "visibleTo": 0
         }
       ],
@@ -366,28 +418,80 @@
           "name": "Bark",
           "alpha": "opaque",
           "doubleSided": false,
-          "embedded": false,
-          "maps": []
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
         },
         {
           "name": "Leaves",
           "alpha": "mask",
           "doubleSided": false,
-          "embedded": false,
-          "maps": []
-        },
-        {
-          "name": "Billboard",
-          "alpha": "mask",
-          "doubleSided": false,
-          "embedded": false,
+          "embedded": true,
           "maps": [
             {
               "map": "baseColor",
               "gltf": "baseColorTexture",
               "colorSpace": "sRGB",
               "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
-              "size": 510,
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 374,
               "sampling": "linear"
             }
           ]
@@ -424,26 +528,26 @@
       },
       "bounds": {
         "min": [
-          -3.578,
+          -3.616,
           -0.119,
-          -4.448
+          -4.743
         ],
         "max": [
-          3.055,
-          11.225,
-          5.085
+          3.114,
+          11.197,
+          3.123
         ],
         "size": [
-          6.633,
-          11.343,
-          9.533
+          6.73,
+          11.316,
+          7.866
         ]
       },
       "height": 10.1287418280862,
-      "heightMetres": 11.225,
-      "widthMetres": 9.533,
+      "heightMetres": 11.197,
+      "widthMetres": 7.866,
       "texture": {
-        "size": 0,
+        "size": 256,
         "sampling": "linear",
         "pixelArt": false
       },
@@ -460,18 +564,18 @@
           "level": 0,
           "file": "Birch_03_LOD0.glb",
           "node": null,
-          "triangles": 4107,
+          "triangles": 2042,
           "objects": 2,
           "bounds": {
             "min": [
-              -3.578,
+              -3.616,
               -0.119,
-              -4.448
+              -4.743
             ],
             "max": [
-              3.055,
-              11.225,
-              5.085
+              3.114,
+              11.197,
+              3.123
             ]
           },
           "billboard": false,
@@ -480,24 +584,24 @@
             "Leaves"
           ],
           "visibleFrom": 0,
-          "visibleTo": 28.06
+          "visibleTo": 27.99
         },
         {
           "level": 1,
           "file": "Birch_03_LOD1.glb",
           "node": null,
-          "triangles": 2025,
+          "triangles": 1064,
           "objects": 2,
           "bounds": {
             "min": [
-              -3.902,
+              -3.878,
               -0.118,
-              -4.614
+              -3.186
             ],
             "max": [
-              3.144,
-              11.379,
-              5.155
+              1.958,
+              11.639,
+              3.169
             ]
           },
           "billboard": false,
@@ -505,25 +609,25 @@
             "Trunk",
             "Leaves"
           ],
-          "visibleFrom": 28.06,
-          "visibleTo": 70.15
+          "visibleFrom": 27.99,
+          "visibleTo": 69.98
         },
         {
           "level": 2,
           "file": "Birch_03_LOD2.glb",
           "node": null,
-          "triangles": 1063,
+          "triangles": 593,
           "objects": 2,
           "bounds": {
             "min": [
-              -3.635,
+              -2.343,
               -0.118,
-              -3.007
+              -1.598
             ],
             "max": [
-              2.918,
-              11.433,
-              3.313
+              1.859,
+              11.522,
+              2.686
             ]
           },
           "billboard": false,
@@ -531,8 +635,8 @@
             "Trunk",
             "Leaves"
           ],
-          "visibleFrom": 70.15,
-          "visibleTo": 175.38
+          "visibleFrom": 69.98,
+          "visibleTo": 174.96
         },
         {
           "level": 3,
@@ -542,21 +646,21 @@
           "objects": 1,
           "bounds": {
             "min": [
-              -5.085,
+              -4.743,
               0,
-              -5.085
+              -4.743
             ],
             "max": [
-              5.085,
-              11.225,
-              5.085
+              4.743,
+              11.197,
+              4.743
             ]
           },
           "billboard": true,
           "nodes": [
             "Billboard"
           ],
-          "visibleFrom": 175.38,
+          "visibleFrom": 174.96,
           "visibleTo": 0
         }
       ],
@@ -565,28 +669,80 @@
           "name": "Bark",
           "alpha": "opaque",
           "doubleSided": false,
-          "embedded": false,
-          "maps": []
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
         },
         {
           "name": "Leaves",
           "alpha": "mask",
           "doubleSided": false,
-          "embedded": false,
-          "maps": []
-        },
-        {
-          "name": "Billboard",
-          "alpha": "mask",
-          "doubleSided": false,
-          "embedded": false,
+          "embedded": true,
           "maps": [
             {
               "map": "baseColor",
               "gltf": "baseColorTexture",
               "colorSpace": "sRGB",
               "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
-              "size": 464,
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 434,
               "sampling": "linear"
             }
           ]
@@ -623,26 +779,26 @@
       },
       "bounds": {
         "min": [
-          -3.524,
+          -3.461,
           -0.144,
-          -3.959
+          -3.686
         ],
         "max": [
-          4.895,
-          12.342,
-          3.964
+          4.767,
+          12.238,
+          3.516
         ],
         "size": [
-          8.42,
-          12.487,
-          7.923
+          8.228,
+          12.382,
+          7.202
         ]
       },
       "height": 11.07543552926529,
-      "heightMetres": 12.342,
-      "widthMetres": 8.42,
+      "heightMetres": 12.238,
+      "widthMetres": 8.228,
       "texture": {
-        "size": 0,
+        "size": 256,
         "sampling": "linear",
         "pixelArt": false
       },
@@ -659,18 +815,18 @@
           "level": 0,
           "file": "Birch_04_LOD0.glb",
           "node": null,
-          "triangles": 4214,
+          "triangles": 2086,
           "objects": 2,
           "bounds": {
             "min": [
-              -3.524,
+              -3.461,
               -0.144,
-              -3.959
+              -3.686
             ],
             "max": [
-              4.895,
-              12.342,
-              3.964
+              4.767,
+              12.238,
+              3.516
             ]
           },
           "billboard": false,
@@ -679,24 +835,24 @@
             "Leaves"
           ],
           "visibleFrom": 0,
-          "visibleTo": 30.86
+          "visibleTo": 30.59
         },
         {
           "level": 1,
           "file": "Birch_04_LOD1.glb",
           "node": null,
-          "triangles": 2181,
+          "triangles": 1078,
           "objects": 2,
           "bounds": {
             "min": [
-              -3.375,
+              -3.34,
               -0.145,
-              -3.922
+              -3.307
             ],
             "max": [
-              4.791,
-              12.025,
-              4.775
+              3.55,
+              12.226,
+              3.237
             ]
           },
           "billboard": false,
@@ -704,25 +860,25 @@
             "Trunk",
             "Leaves"
           ],
-          "visibleFrom": 30.86,
-          "visibleTo": 77.14
+          "visibleFrom": 30.59,
+          "visibleTo": 76.49
         },
         {
           "level": 2,
           "file": "Birch_04_LOD2.glb",
           "node": null,
-          "triangles": 961,
+          "triangles": 570,
           "objects": 2,
           "bounds": {
             "min": [
-              -3.506,
+              -2.303,
               -0.143,
-              -3.582
+              -1.72
             ],
             "max": [
-              4.922,
-              12.52,
-              3.418
+              2.611,
+              12.587,
+              2.533
             ]
           },
           "billboard": false,
@@ -730,8 +886,8 @@
             "Trunk",
             "Leaves"
           ],
-          "visibleFrom": 77.14,
-          "visibleTo": 192.85
+          "visibleFrom": 76.49,
+          "visibleTo": 191.22
         },
         {
           "level": 3,
@@ -741,21 +897,21 @@
           "objects": 1,
           "bounds": {
             "min": [
-              -4.895,
+              -4.767,
               0,
-              -4.895
+              -4.767
             ],
             "max": [
-              4.895,
-              12.342,
-              4.895
+              4.767,
+              12.238,
+              4.767
             ]
           },
           "billboard": true,
           "nodes": [
             "Billboard"
           ],
-          "visibleFrom": 192.85,
+          "visibleFrom": 191.22,
           "visibleTo": 0
         }
       ],
@@ -764,28 +920,80 @@
           "name": "Bark",
           "alpha": "opaque",
           "doubleSided": false,
-          "embedded": false,
-          "maps": []
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
         },
         {
           "name": "Leaves",
           "alpha": "mask",
           "doubleSided": false,
-          "embedded": false,
-          "maps": []
-        },
-        {
-          "name": "Billboard",
-          "alpha": "mask",
-          "doubleSided": false,
-          "embedded": false,
+          "embedded": true,
           "maps": [
             {
               "map": "baseColor",
               "gltf": "baseColorTexture",
               "colorSpace": "sRGB",
               "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
-              "size": 406,
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 398,
               "sampling": "linear"
             }
           ]
@@ -822,26 +1030,26 @@
       },
       "bounds": {
         "min": [
-          -4.017,
+          -4.349,
           -0.145,
-          -3.785
+          -3.787
         ],
         "max": [
-          4.484,
-          13.079,
-          5.149
+          4.657,
+          13.047,
+          4.21
         ],
         "size": [
-          8.501,
-          13.224,
-          8.934
+          9.006,
+          13.192,
+          7.997
         ]
       },
       "height": 12.02212923044438,
-      "heightMetres": 13.079,
-      "widthMetres": 8.934,
+      "heightMetres": 13.047,
+      "widthMetres": 9.006,
       "texture": {
-        "size": 0,
+        "size": 256,
         "sampling": "linear",
         "pixelArt": false
       },
@@ -858,18 +1066,18 @@
           "level": 0,
           "file": "Birch_05_LOD0.glb",
           "node": null,
-          "triangles": 4028,
+          "triangles": 2034,
           "objects": 2,
           "bounds": {
             "min": [
-              -4.017,
+              -4.349,
               -0.145,
-              -3.785
+              -3.787
             ],
             "max": [
-              4.484,
-              13.079,
-              5.149
+              4.657,
+              13.047,
+              4.21
             ]
           },
           "billboard": false,
@@ -878,24 +1086,24 @@
             "Leaves"
           ],
           "visibleFrom": 0,
-          "visibleTo": 32.7
+          "visibleTo": 32.62
         },
         {
           "level": 1,
           "file": "Birch_05_LOD1.glb",
           "node": null,
-          "triangles": 2108,
+          "triangles": 1003,
           "objects": 2,
           "bounds": {
             "min": [
-              -4.673,
+              -2.659,
               -0.145,
-              -4.164
+              -3.492
             ],
             "max": [
-              5.057,
-              13.122,
-              5.25
+              3.378,
+              13.211,
+              3.444
             ]
           },
           "billboard": false,
@@ -903,25 +1111,25 @@
             "Trunk",
             "Leaves"
           ],
-          "visibleFrom": 32.7,
-          "visibleTo": 81.75
+          "visibleFrom": 32.62,
+          "visibleTo": 81.54
         },
         {
           "level": 2,
           "file": "Birch_05_LOD2.glb",
           "node": null,
-          "triangles": 994,
+          "triangles": 542,
           "objects": 2,
           "bounds": {
             "min": [
-              -4.24,
+              -2.263,
               -0.144,
-              -3.76
+              -1.794
             ],
             "max": [
-              4.54,
-              13.31,
-              4.153
+              3.05,
+              13.027,
+              4.68
             ]
           },
           "billboard": false,
@@ -929,8 +1137,8 @@
             "Trunk",
             "Leaves"
           ],
-          "visibleFrom": 81.75,
-          "visibleTo": 204.36
+          "visibleFrom": 81.54,
+          "visibleTo": 203.86
         },
         {
           "level": 3,
@@ -940,21 +1148,21 @@
           "objects": 1,
           "bounds": {
             "min": [
-              -5.149,
+              -4.657,
               0,
-              -5.149
+              -4.657
             ],
             "max": [
-              5.149,
-              13.079,
-              5.149
+              4.657,
+              13.047,
+              4.657
             ]
           },
           "billboard": true,
           "nodes": [
             "Billboard"
           ],
-          "visibleFrom": 204.36,
+          "visibleFrom": 203.86,
           "visibleTo": 0
         }
       ],
@@ -963,28 +1171,80 @@
           "name": "Bark",
           "alpha": "opaque",
           "doubleSided": false,
-          "embedded": false,
-          "maps": []
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
         },
         {
           "name": "Leaves",
           "alpha": "mask",
           "doubleSided": false,
-          "embedded": false,
-          "maps": []
-        },
-        {
-          "name": "Billboard",
-          "alpha": "mask",
-          "doubleSided": false,
-          "embedded": false,
+          "embedded": true,
           "maps": [
             {
               "map": "baseColor",
               "gltf": "baseColorTexture",
               "colorSpace": "sRGB",
               "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
-              "size": 404,
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 366,
               "sampling": "linear"
             }
           ]

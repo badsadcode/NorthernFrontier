@@ -40,15 +40,19 @@ public static class NoorFlora
             var list = new List<Variant>();
             foreach (var sp in species)
             {
-                float height = ReadHeight($"res://assets/noor/{dir}/{sp}.manifest.json");
-                for (int v = 1; v <= 2; v++)
+                string manifest = $"res://assets/noor/{dir}/{sp}.manifest.json";
+                for (int v = 1; v <= 10; v++)
                 {
+                    float height = ReadHeight(manifest, v - 1);
                     var vr = new Variant { Height = height };
-                    for (int l = 1; l <= 3; l++)
+                    // textured exports ship LOD0/1/3 (lighter meshes): close = LOD0, middle = LOD1; older ones LOD1/2/3
+                    bool textured = ResourceLoader.Exists($"res://assets/noor/{dir}/{sp}_{v:00}_LOD0.glb");
+                    int[] files = textured ? new[] { 0, 1, 3 } : new[] { 1, 2, 3 };
+                    for (int b = 0; b < 3; b++)
                     {
-                        string path = $"res://assets/noor/{dir}/{sp}_{v:00}_LOD{l}.glb";
+                        string path = $"res://assets/noor/{dir}/{sp}_{v:00}_LOD{files[b]}.glb";
                         if (!ResourceLoader.Exists(path)) continue;
-                        vr.Lod[l - 1] = Extract(path, shader, deciduous, height, l == 3);
+                        vr.Lod[b] = Extract(path, shader, deciduous, height, files[b] == 3);
                     }
                     if (vr.Lod[0] != null) list.Add(vr);
                 }
@@ -59,13 +63,14 @@ public static class NoorFlora
         GD.Print($"[NoorFlora] {Sets.Count} kinds, {_mats.Count} materials");
     }
 
-    static float ReadHeight(string path)
+    static float ReadHeight(string path, int index)
     {
         try
         {
             using var f = FileAccess.Open(path, FileAccess.ModeFlags.Read);
             using var doc = JsonDocument.Parse(f.GetAsText());
-            return doc.RootElement.GetProperty("variants")[0].GetProperty("heightMetres").GetSingle();
+            var vs = doc.RootElement.GetProperty("variants");
+            return vs[System.Math.Min(index, vs.GetArrayLength() - 1)].GetProperty("heightMetres").GetSingle();
         }
         catch { return 8f; }
     }
@@ -107,6 +112,7 @@ public static class NoorFlora
         bool isBillboard = billboard || name.Contains("Billboard", StringComparison.OrdinalIgnoreCase);
         m.SetShaderParameter("albedo_tint", src?.AlbedoColor ?? Colors.White);
         if (src?.AlbedoTexture != null) { m.SetShaderParameter("use_albedo_texture", true); m.SetShaderParameter("albedo_texture", src.AlbedoTexture); m.SetShaderParameter("use_alpha_cutoff", true); m.SetShaderParameter("alpha_cutoff", src.AlphaScissorThreshold > 0 ? src.AlphaScissorThreshold : 0.5f); }
+        if (src?.NormalEnabled == true && src.NormalTexture != null) { m.SetShaderParameter("use_normal_texture", true); m.SetShaderParameter("normal_texture", src.NormalTexture); m.SetShaderParameter("normal_strength", src.NormalScale); }
         m.SetShaderParameter("vertex_shading", !isBillboard);
         m.SetShaderParameter("leaves", isLeaves);
         m.SetShaderParameter("billboard", isBillboard);

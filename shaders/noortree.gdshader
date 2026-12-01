@@ -13,6 +13,9 @@ uniform float alpha_cutoff : hint_range(0.0, 1.0) = 0.5;
 uniform float keep_coverage : hint_range(0.0, 1.0) = 0.25;
 uniform float backlight : hint_range(0.0, 1.0) = 0.0;
 uniform float roughness : hint_range(0.0, 1.0) = 0.85;
+uniform bool use_normal_texture = false;
+uniform sampler2D normal_texture : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform float normal_strength : hint_range(0.0, 4.0) = 1.0;
 uniform bool vertex_shading = true;
 uniform bool wind_enabled = true;
 uniform vec3 wind_direction = vec3(1.0, 0.0, 0.3);
@@ -70,5 +73,6 @@ void fragment() {
 	c = mix(c, vec3(0.86, 0.89, 0.93), s);
 	ALBEDO = c;
 	ROUGHNESS = roughness;
+	if (use_normal_texture) { NORMAL_MAP = texture(normal_texture, UV).rgb; NORMAL_MAP_DEPTH = normal_strength; }
 	if (backlight > 0.0) BACKLIGHT = ALBEDO * backlight;
 }

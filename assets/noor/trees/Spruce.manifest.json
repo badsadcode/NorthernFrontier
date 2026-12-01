@@ -12,7 +12,7 @@
       "species": "spruce",
       "variant": "A",
       "recipe": "Spruce_01.noortree.json",
-      "seed": 1,
+      "seed": 525612,
       "units": "metres",
       "up": "\u002BY",
       "forward": "\u002BZ",
@@ -26,26 +26,26 @@
       },
       "bounds": {
         "min": [
-          -4.163,
-          -0.456,
-          -3.653
+          -3.947,
+          -0.365,
+          -3.395
         ],
         "max": [
-          3.213,
-          18.005,
-          3.788
+          3.443,
+          17.996,
+          3.103
         ],
         "size": [
-          7.376,
-          18.461,
-          7.441
+          7.39,
+          18.362,
+          6.499
         ]
       },
       "height": 18,
-      "heightMetres": 18.005,
-      "widthMetres": 7.441,
+      "heightMetres": 17.996,
+      "widthMetres": 7.39,
       "texture": {
-        "size": 0,
+        "size": 256,
         "sampling": "linear",
         "pixelArt": false
       },
@@ -62,18 +62,18 @@
           "level": 0,
           "file": "Spruce_01_LOD0.glb",
           "node": null,
-          "triangles": 4150,
+          "triangles": 2037,
           "objects": 2,
           "bounds": {
             "min": [
-              -4.163,
-              -0.456,
-              -3.653
+              -3.947,
+              -0.365,
+              -3.395
             ],
             "max": [
-              3.213,
-              18.005,
-              3.788
+              3.443,
+              17.996,
+              3.103
             ]
           },
           "billboard": false,
@@ -82,24 +82,24 @@
             "Leaves"
           ],
           "visibleFrom": 0,
-          "visibleTo": 45.01
+          "visibleTo": 44.99
         },
         {
           "level": 1,
           "file": "Spruce_01_LOD1.glb",
           "node": null,
-          "triangles": 2000,
+          "triangles": 1034,
           "objects": 2,
           "bounds": {
             "min": [
-              -3.877,
-              -0.456,
-              -3.77
+              -3.714,
+              -0.367,
+              -3.739
             ],
             "max": [
-              3.847,
-              18.005,
-              3.779
+              3.42,
+              17.996,
+              3.849
             ]
           },
           "billboard": false,
@@ -107,25 +107,25 @@
             "Trunk",
             "Leaves"
           ],
-          "visibleFrom": 45.01,
-          "visibleTo": 112.53
+          "visibleFrom": 44.99,
+          "visibleTo": 112.48
         },
         {
           "level": 2,
           "file": "Spruce_01_LOD2.glb",
           "node": null,
-          "triangles": 1031,
+          "triangles": 529,
           "objects": 2,
           "bounds": {
             "min": [
-              -6.163,
-              -0.997,
-              -6.257
+              -3.694,
+              -0.367,
+              -3.789
             ],
             "max": [
-              4.458,
-              18.005,
-              5.519
+              3.891,
+              17.996,
+              3.935
             ]
           },
           "billboard": false,
@@ -133,8 +133,8 @@
             "Trunk",
             "Leaves"
           ],
-          "visibleFrom": 112.53,
-          "visibleTo": 281.33
+          "visibleFrom": 112.48,
+          "visibleTo": 281.19
         },
         {
           "level": 3,
@@ -144,21 +144,21 @@
           "objects": 1,
           "bounds": {
             "min": [
-              -4.163,
+              -3.947,
               0,
-              -4.163
+              -3.947
             ],
             "max": [
-              4.163,
-              18.005,
-              4.163
+              3.947,
+              17.996,
+              3.947
             ]
           },
           "billboard": true,
           "nodes": [
             "Billboard"
           ],
-          "visibleFrom": 281.33,
+          "visibleFrom": 281.19,
           "visibleTo": 0
         }
       ],
@@ -167,28 +167,80 @@
           "name": "Bark",
           "alpha": "opaque",
           "doubleSided": false,
-          "embedded": false,
-          "maps": []
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
         },
         {
           "name": "Leaves",
           "alpha": "mask",
           "doubleSided": false,
-          "embedded": false,
-          "maps": []
-        },
-        {
-          "name": "Billboard",
-          "alpha": "mask",
-          "doubleSided": false,
-          "embedded": false,
+          "embedded": true,
           "maps": [
             {
               "map": "baseColor",
               "gltf": "baseColorTexture",
               "colorSpace": "sRGB",
               "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
-              "size": 236,
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 224,
               "sampling": "linear"
             }
           ]
@@ -211,7 +263,7 @@
       "species": "spruce",
       "variant": "B",
       "recipe": "Spruce_02.noortree.json",
-      "seed": 7920,
+      "seed": 533531,
       "units": "metres",
       "up": "\u002BY",
       "forward": "\u002BZ",
@@ -225,26 +277,26 @@
       },
       "bounds": {
         "min": [
-          -2.908,
-          -0.288,
-          -3.56
+          -3.898,
+          -0.418,
+          -3.372
         ],
         "max": [
-          3.752,
-          15.032,
-          3.402
+          5.208,
+          23.878,
+          4.601
         ],
         "size": [
-          6.66,
-          15.321,
-          6.961
+          9.105,
+          24.295,
+          7.973
         ]
       },
-      "height": 15.025169662211635,
-      "heightMetres": 15.032,
-      "widthMetres": 6.961,
+      "height": 23.877862420341863,
+      "heightMetres": 23.878,
+      "widthMetres": 9.105,
       "texture": {
-        "size": 0,
+        "size": 256,
         "sampling": "linear",
         "pixelArt": false
       },
@@ -261,18 +313,18 @@
           "level": 0,
           "file": "Spruce_02_LOD0.glb",
           "node": null,
-          "triangles": 3817,
+          "triangles": 2037,
           "objects": 2,
           "bounds": {
             "min": [
-              -2.908,
-              -0.288,
-              -3.56
+              -3.898,
+              -0.418,
+              -3.372
             ],
             "max": [
-              3.752,
-              15.032,
-              3.402
+              5.208,
+              23.878,
+              4.601
             ]
           },
           "billboard": false,
@@ -281,24 +333,24 @@
             "Leaves"
           ],
           "visibleFrom": 0,
-          "visibleTo": 37.58
+          "visibleTo": 59.69
         },
         {
           "level": 1,
           "file": "Spruce_02_LOD1.glb",
           "node": null,
-          "triangles": 2101,
+          "triangles": 1034,
           "objects": 2,
           "bounds": {
             "min": [
-              -3.177,
-              -0.291,
-              -3.609
+              -4.061,
+              -0.421,
+              -3.688
             ],
             "max": [
-              3.681,
-              15.032,
-              3.645
+              2.944,
+              23.878,
+              3.387
             ]
           },
           "billboard": false,
@@ -306,25 +358,25 @@
             "Trunk",
             "Leaves"
           ],
-          "visibleFrom": 37.58,
-          "visibleTo": 93.95
+          "visibleFrom": 59.69,
+          "visibleTo": 149.24
         },
         {
           "level": 2,
           "file": "Spruce_02_LOD2.glb",
           "node": null,
-          "triangles": 1031,
+          "triangles": 550,
           "objects": 2,
           "bounds": {
             "min": [
-              -5.018,
-              -0.288,
-              -3.89
+              -3.194,
+              -0.418,
+              -3.762
             ],
             "max": [
-              3.605,
-              15.032,
-              4.111
+              4.095,
+              23.878,
+              3.601
             ]
           },
           "billboard": false,
@@ -332,8 +384,8 @@
             "Trunk",
             "Leaves"
           ],
-          "visibleFrom": 93.95,
-          "visibleTo": 234.88
+          "visibleFrom": 149.24,
+          "visibleTo": 373.09
         },
         {
           "level": 3,
@@ -343,21 +395,21 @@
           "objects": 1,
           "bounds": {
             "min": [
-              -3.752,
+              -5.208,
               0,
-              -3.752
+              -5.208
             ],
             "max": [
-              3.752,
-              15.032,
-              3.752
+              5.208,
+              23.878,
+              5.208
             ]
           },
           "billboard": true,
           "nodes": [
             "Billboard"
           ],
-          "visibleFrom": 234.88,
+          "visibleFrom": 373.09,
           "visibleTo": 0
         }
       ],
@@ -366,21 +418,40 @@
           "name": "Bark",
           "alpha": "opaque",
           "doubleSided": false,
-          "embedded": false,
-          "maps": []
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
         },
         {
           "name": "Leaves",
           "alpha": "mask",
           "doubleSided": false,
-          "embedded": false,
-          "maps": []
-        },
-        {
-          "name": "Billboard",
-          "alpha": "mask",
-          "doubleSided": false,
-          "embedded": false,
+          "embedded": true,
           "maps": [
             {
               "map": "baseColor",
@@ -388,6 +459,39 @@
               "colorSpace": "sRGB",
               "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
               "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 224,
               "sampling": "linear"
             }
           ]
@@ -410,7 +514,7 @@
       "species": "spruce",
       "variant": "C",
       "recipe": "Spruce_03.noortree.json",
-      "seed": 15839,
+      "seed": 541450,
       "units": "metres",
       "up": "\u002BY",
       "forward": "\u002BZ",
@@ -424,26 +528,26 @@
       },
       "bounds": {
         "min": [
-          -3.117,
-          -0.276,
-          -3.707
+          -4.607,
+          -0.291,
+          -3.835
         ],
         "max": [
-          3.647,
-          16.575,
-          3.572
+          4.363,
+          25.438,
+          4.251
         ],
         "size": [
-          6.764,
-          16.851,
-          7.279
+          8.97,
+          25.729,
+          8.086
         ]
       },
-      "height": 16.5743048095956,
-      "heightMetres": 16.575,
-      "widthMetres": 7.279,
+      "height": 25.426997567725834,
+      "heightMetres": 25.438,
+      "widthMetres": 8.97,
       "texture": {
-        "size": 0,
+        "size": 256,
         "sampling": "linear",
         "pixelArt": false
       },
@@ -460,18 +564,18 @@
           "level": 0,
           "file": "Spruce_03_LOD0.glb",
           "node": null,
-          "triangles": 4129,
+          "triangles": 2037,
           "objects": 2,
           "bounds": {
             "min": [
-              -3.117,
-              -0.276,
-              -3.707
+              -4.607,
+              -0.291,
+              -3.835
             ],
             "max": [
-              3.647,
-              16.575,
-              3.572
+              4.363,
+              25.438,
+              4.251
             ]
           },
           "billboard": false,
@@ -480,24 +584,24 @@
             "Leaves"
           ],
           "visibleFrom": 0,
-          "visibleTo": 41.44
+          "visibleTo": 63.6
         },
         {
           "level": 1,
           "file": "Spruce_03_LOD1.glb",
           "node": null,
-          "triangles": 2080,
+          "triangles": 1034,
           "objects": 2,
           "bounds": {
             "min": [
-              -3.8,
-              -0.279,
-              -3.992
+              -3.111,
+              -0.294,
+              -4.974
             ],
             "max": [
-              4.287,
-              16.575,
-              4.463
+              4.444,
+              25.438,
+              3.445
             ]
           },
           "billboard": false,
@@ -505,25 +609,25 @@
             "Trunk",
             "Leaves"
           ],
-          "visibleFrom": 41.44,
-          "visibleTo": 103.59
+          "visibleFrom": 63.6,
+          "visibleTo": 158.99
         },
         {
           "level": 2,
           "file": "Spruce_03_LOD2.glb",
           "node": null,
-          "triangles": 1031,
+          "triangles": 529,
           "objects": 2,
           "bounds": {
             "min": [
-              -4.144,
-              -0.277,
-              -5.226
+              -3.565,
+              -0.289,
+              -4.296
             ],
             "max": [
-              4.05,
-              16.575,
-              4.161
+              3.518,
+              25.438,
+              3.887
             ]
           },
           "billboard": false,
@@ -531,8 +635,8 @@
             "Trunk",
             "Leaves"
           ],
-          "visibleFrom": 103.59,
-          "visibleTo": 258.98
+          "visibleFrom": 158.99,
+          "visibleTo": 397.47
         },
         {
           "level": 3,
@@ -542,21 +646,21 @@
           "objects": 1,
           "bounds": {
             "min": [
-              -3.707,
+              -4.607,
               0,
-              -3.707
+              -4.607
             ],
             "max": [
-              3.707,
-              16.575,
-              3.707
+              4.607,
+              25.438,
+              4.607
             ]
           },
           "billboard": true,
           "nodes": [
             "Billboard"
           ],
-          "visibleFrom": 258.98,
+          "visibleFrom": 397.47,
           "visibleTo": 0
         }
       ],
@@ -565,28 +669,80 @@
           "name": "Bark",
           "alpha": "opaque",
           "doubleSided": false,
-          "embedded": false,
-          "maps": []
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
         },
         {
           "name": "Leaves",
           "alpha": "mask",
           "doubleSided": false,
-          "embedded": false,
-          "maps": []
-        },
-        {
-          "name": "Billboard",
-          "alpha": "mask",
-          "doubleSided": false,
-          "embedded": false,
+          "embedded": true,
           "maps": [
             {
               "map": "baseColor",
               "gltf": "baseColorTexture",
               "colorSpace": "sRGB",
               "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
-              "size": 228,
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 186,
               "sampling": "linear"
             }
           ]
@@ -609,7 +765,7 @@
       "species": "spruce",
       "variant": "D",
       "recipe": "Spruce_04.noortree.json",
-      "seed": 23758,
+      "seed": 549369,
       "units": "metres",
       "up": "\u002BY",
       "forward": "\u002BZ",
@@ -623,26 +779,26 @@
       },
       "bounds": {
         "min": [
-          -3.709,
-          -0.268,
-          -4.308
+          -5.157,
+          -0.329,
+          -4.104
         ],
         "max": [
-          3.95,
-          18.132,
-          4.267
+          3.877,
+          26.968,
+          5.346
         ],
         "size": [
-          7.659,
-          18.399,
-          8.575
+          9.034,
+          27.297,
+          9.45
         ]
       },
-      "height": 18.123439956979567,
-      "heightMetres": 18.132,
-      "widthMetres": 8.575,
+      "height": 26.9761327151098,
+      "heightMetres": 26.968,
+      "widthMetres": 9.45,
       "texture": {
-        "size": 0,
+        "size": 256,
         "sampling": "linear",
         "pixelArt": false
       },
@@ -659,18 +815,18 @@
           "level": 0,
           "file": "Spruce_04_LOD0.glb",
           "node": null,
-          "triangles": 4108,
+          "triangles": 2035,
           "objects": 2,
           "bounds": {
             "min": [
-              -3.709,
-              -0.268,
-              -4.308
+              -5.157,
+              -0.329,
+              -4.104
             ],
             "max": [
-              3.95,
-              18.132,
-              4.267
+              3.877,
+              26.968,
+              5.346
             ]
           },
           "billboard": false,
@@ -679,24 +835,24 @@
             "Leaves"
           ],
           "visibleFrom": 0,
-          "visibleTo": 45.33
+          "visibleTo": 67.42
         },
         {
           "level": 1,
           "file": "Spruce_04_LOD1.glb",
           "node": null,
-          "triangles": 2059,
+          "triangles": 1034,
           "objects": 2,
           "bounds": {
             "min": [
-              -4.638,
-              -0.267,
-              -3.863
+              -4.134,
+              -0.33,
+              -4.478
             ],
             "max": [
-              5.015,
-              18.132,
-              4.163
+              4.274,
+              26.968,
+              4.375
             ]
           },
           "billboard": false,
@@ -704,25 +860,25 @@
             "Trunk",
             "Leaves"
           ],
-          "visibleFrom": 45.33,
-          "visibleTo": 113.32
+          "visibleFrom": 67.42,
+          "visibleTo": 168.55
         },
         {
           "level": 2,
           "file": "Spruce_04_LOD2.glb",
           "node": null,
-          "triangles": 1010,
+          "triangles": 529,
           "objects": 2,
           "bounds": {
             "min": [
-              -4.103,
-              -0.267,
-              -5.604
+              -3.724,
+              -0.332,
+              -4.365
             ],
             "max": [
-              4.429,
-              18.132,
-              3.631
+              4.173,
+              26.968,
+              3.415
             ]
           },
           "billboard": false,
@@ -730,8 +886,8 @@
             "Trunk",
             "Leaves"
           ],
-          "visibleFrom": 113.32,
-          "visibleTo": 283.31
+          "visibleFrom": 168.55,
+          "visibleTo": 421.37
         },
         {
           "level": 3,
@@ -741,21 +897,21 @@
           "objects": 1,
           "bounds": {
             "min": [
-              -4.308,
+              -5.346,
               0,
-              -4.308
+              -5.346
             ],
             "max": [
-              4.308,
-              18.132,
-              4.308
+              5.346,
+              26.968,
+              5.346
             ]
           },
           "billboard": true,
           "nodes": [
             "Billboard"
           ],
-          "visibleFrom": 283.31,
+          "visibleFrom": 421.37,
           "visibleTo": 0
         }
       ],
@@ -764,28 +920,80 @@
           "name": "Bark",
           "alpha": "opaque",
           "doubleSided": false,
-          "embedded": false,
-          "maps": []
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
         },
         {
           "name": "Leaves",
           "alpha": "mask",
           "doubleSided": false,
-          "embedded": false,
-          "maps": []
-        },
-        {
-          "name": "Billboard",
-          "alpha": "mask",
-          "doubleSided": false,
-          "embedded": false,
+          "embedded": true,
           "maps": [
             {
               "map": "baseColor",
               "gltf": "baseColorTexture",
               "colorSpace": "sRGB",
               "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
-              "size": 244,
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 204,
               "sampling": "linear"
             }
           ]
@@ -808,7 +1016,7 @@
       "species": "spruce",
       "variant": "E",
       "recipe": "Spruce_05.noortree.json",
-      "seed": 31677,
+      "seed": 557288,
       "units": "metres",
       "up": "\u002BY",
       "forward": "\u002BZ",
@@ -822,26 +1030,26 @@
       },
       "bounds": {
         "min": [
-          -4.639,
-          -0.309,
-          -3.686
+          -2.184,
+          -0.231,
+          -2.104
         ],
         "max": [
-          3.539,
-          19.682,
-          3.987
+          2.742,
+          10.617,
+          2.256
         ],
         "size": [
-          8.178,
-          19.991,
-          7.672
+          4.925,
+          10.848,
+          4.36
         ]
       },
-      "height": 19.67257510436353,
-      "heightMetres": 19.682,
-      "widthMetres": 8.178,
+      "height": 10.525267862493763,
+      "heightMetres": 10.617,
+      "widthMetres": 4.925,
       "texture": {
-        "size": 0,
+        "size": 256,
         "sampling": "linear",
         "pixelArt": false
       },
@@ -858,18 +1066,18 @@
           "level": 0,
           "file": "Spruce_05_LOD0.glb",
           "node": null,
-          "triangles": 4108,
+          "triangles": 2037,
           "objects": 2,
           "bounds": {
             "min": [
-              -4.639,
-              -0.309,
-              -3.686
+              -2.184,
+              -0.231,
+              -2.104
             ],
             "max": [
-              3.539,
-              19.682,
-              3.987
+              2.742,
+              10.617,
+              2.256
             ]
           },
           "billboard": false,
@@ -878,24 +1086,24 @@
             "Leaves"
           ],
           "visibleFrom": 0,
-          "visibleTo": 49.2
+          "visibleTo": 26.54
         },
         {
           "level": 1,
           "file": "Spruce_05_LOD1.glb",
           "node": null,
-          "triangles": 1904,
+          "triangles": 1055,
           "objects": 2,
           "bounds": {
             "min": [
-              -5.16,
-              -0.311,
-              -4.848
+              -3.212,
+              -0.665,
+              -2.838
             ],
             "max": [
-              3.45,
-              19.682,
-              4.115
+              3.376,
+              10.524,
+              3.095
             ]
           },
           "billboard": false,
@@ -903,25 +1111,25 @@
             "Trunk",
             "Leaves"
           ],
-          "visibleFrom": 49.2,
-          "visibleTo": 123.01
+          "visibleFrom": 26.54,
+          "visibleTo": 66.35
         },
         {
           "level": 2,
           "file": "Spruce_05_LOD2.glb",
           "node": null,
-          "triangles": 1031,
+          "triangles": 550,
           "objects": 2,
           "bounds": {
             "min": [
-              -5.381,
-              -0.308,
-              -6.096
+              -3.579,
+              -0.23,
+              -3.404
             ],
             "max": [
-              5.766,
-              19.682,
-              5.959
+              3.595,
+              10.524,
+              3.278
             ]
           },
           "billboard": false,
@@ -929,8 +1137,8 @@
             "Trunk",
             "Leaves"
           ],
-          "visibleFrom": 123.01,
-          "visibleTo": 307.52
+          "visibleFrom": 66.35,
+          "visibleTo": 165.89
         },
         {
           "level": 3,
@@ -940,21 +1148,21 @@
           "objects": 1,
           "bounds": {
             "min": [
-              -4.639,
+              -2.742,
               0,
-              -4.639
+              -2.742
             ],
             "max": [
-              4.639,
-              19.682,
-              4.639
+              2.742,
+              10.617,
+              2.742
             ]
           },
           "billboard": true,
           "nodes": [
             "Billboard"
           ],
-          "visibleFrom": 307.52,
+          "visibleFrom": 165.89,
           "visibleTo": 0
         }
       ],
@@ -963,21 +1171,826 @@
           "name": "Bark",
           "alpha": "opaque",
           "doubleSided": false,
-          "embedded": false,
-          "maps": []
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
         },
         {
           "name": "Leaves",
           "alpha": "mask",
           "doubleSided": false,
-          "embedded": false,
-          "maps": []
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
         },
         {
           "name": "Billboard",
           "alpha": "mask",
           "doubleSided": false,
-          "embedded": false,
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 264,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Spruce 06",
+      "profile": null,
+      "catalogue": null,
+      "species": "spruce",
+      "variant": "F",
+      "recipe": "Spruce_06.noortree.json",
+      "seed": 565207,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -3.086,
+          -0.355,
+          -2.785
+        ],
+        "max": [
+          2.474,
+          12.081,
+          2.319
+        ],
+        "size": [
+          5.56,
+          12.435,
+          5.104
+        ]
+      },
+      "height": 12.074403009877727,
+      "heightMetres": 12.081,
+      "widthMetres": 5.56,
+      "texture": {
+        "size": 256,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Spruce_06_LOD0.glb",
+        "Spruce_06_LOD1.glb",
+        "Spruce_06_LOD2.glb",
+        "Spruce_06_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Spruce_06_LOD0.glb",
+          "node": null,
+          "triangles": 2037,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.086,
+              -0.355,
+              -2.785
+            ],
+            "max": [
+              2.474,
+              12.081,
+              2.319
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 30.2
+        },
+        {
+          "level": 1,
+          "file": "Spruce_06_LOD1.glb",
+          "node": null,
+          "triangles": 1034,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.046,
+              -0.355,
+              -3.349
+            ],
+            "max": [
+              2.631,
+              12.081,
+              2.746
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 30.2,
+          "visibleTo": 75.5
+        },
+        {
+          "level": 2,
+          "file": "Spruce_06_LOD2.glb",
+          "node": null,
+          "triangles": 529,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -4.364,
+              -0.355,
+              -4
+            ],
+            "max": [
+              3.707,
+              12.081,
+              4.11
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 75.5,
+          "visibleTo": 188.76
+        },
+        {
+          "level": 3,
+          "file": "Spruce_06_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -3.086,
+              0,
+              -3.086
+            ],
+            "max": [
+              3.086,
+              12.081,
+              3.086
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 188.76,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 262,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Spruce 07",
+      "profile": null,
+      "catalogue": null,
+      "species": "spruce",
+      "variant": "G",
+      "recipe": "Spruce_07.noortree.json",
+      "seed": 573126,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -3.283,
+          -0.248,
+          -2.858
+        ],
+        "max": [
+          3.3,
+          13.629,
+          3.787
+        ],
+        "size": [
+          6.583,
+          13.877,
+          6.645
+        ]
+      },
+      "height": 13.623538157261692,
+      "heightMetres": 13.629,
+      "widthMetres": 6.645,
+      "texture": {
+        "size": 256,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Spruce_07_LOD0.glb",
+        "Spruce_07_LOD1.glb",
+        "Spruce_07_LOD2.glb",
+        "Spruce_07_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Spruce_07_LOD0.glb",
+          "node": null,
+          "triangles": 2037,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.283,
+              -0.248,
+              -2.858
+            ],
+            "max": [
+              3.3,
+              13.629,
+              3.787
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 34.07
+        },
+        {
+          "level": 1,
+          "file": "Spruce_07_LOD1.glb",
+          "node": null,
+          "triangles": 1034,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.411,
+              -0.251,
+              -3.541
+            ],
+            "max": [
+              3.123,
+              13.629,
+              3.119
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 34.07,
+          "visibleTo": 85.18
+        },
+        {
+          "level": 2,
+          "file": "Spruce_07_LOD2.glb",
+          "node": null,
+          "triangles": 529,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -4.67,
+              -1.389,
+              -4.117
+            ],
+            "max": [
+              3.708,
+              14.467,
+              3.986
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 85.18,
+          "visibleTo": 212.95
+        },
+        {
+          "level": 3,
+          "file": "Spruce_07_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -3.787,
+              0,
+              -3.787
+            ],
+            "max": [
+              3.787,
+              13.629,
+              3.787
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 212.95,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 284,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Spruce 08",
+      "profile": null,
+      "catalogue": null,
+      "species": "spruce",
+      "variant": "H",
+      "recipe": "Spruce_08.noortree.json",
+      "seed": 581045,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -3.413,
+          -0.314,
+          -3.596
+        ],
+        "max": [
+          3.287,
+          15.167,
+          2.53
+        ],
+        "size": [
+          6.7,
+          15.48,
+          6.126
+        ]
+      },
+      "height": 15.172673304645658,
+      "heightMetres": 15.167,
+      "widthMetres": 6.7,
+      "texture": {
+        "size": 256,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Spruce_08_LOD0.glb",
+        "Spruce_08_LOD1.glb",
+        "Spruce_08_LOD2.glb",
+        "Spruce_08_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Spruce_08_LOD0.glb",
+          "node": null,
+          "triangles": 2037,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.413,
+              -0.314,
+              -3.596
+            ],
+            "max": [
+              3.287,
+              15.167,
+              2.53
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 37.92
+        },
+        {
+          "level": 1,
+          "file": "Spruce_08_LOD1.glb",
+          "node": null,
+          "triangles": 1034,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -2.671,
+              -0.314,
+              -3.192
+            ],
+            "max": [
+              2.856,
+              15.167,
+              2.969
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 37.92,
+          "visibleTo": 94.79
+        },
+        {
+          "level": 2,
+          "file": "Spruce_08_LOD2.glb",
+          "node": null,
+          "triangles": 550,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.329,
+              -0.314,
+              -2.676
+            ],
+            "max": [
+              1.921,
+              15.167,
+              3.364
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 94.79,
+          "visibleTo": 236.98
+        },
+        {
+          "level": 3,
+          "file": "Spruce_08_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -3.596,
+              0,
+              -3.596
+            ],
+            "max": [
+              3.596,
+              15.167,
+              3.596
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 236.98,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": true,
           "maps": [
             {
               "map": "baseColor",
@@ -985,6 +1998,508 @@
               "colorSpace": "sRGB",
               "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
               "size": 242,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Spruce 09",
+      "profile": null,
+      "catalogue": null,
+      "species": "spruce",
+      "variant": "I",
+      "recipe": "Spruce_09.noortree.json",
+      "seed": 588964,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -3.262,
+          -0.286,
+          -3.14
+        ],
+        "max": [
+          2.827,
+          16.73,
+          2.994
+        ],
+        "size": [
+          6.088,
+          17.015,
+          6.135
+        ]
+      },
+      "height": 16.721808452029624,
+      "heightMetres": 16.73,
+      "widthMetres": 6.135,
+      "texture": {
+        "size": 256,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Spruce_09_LOD0.glb",
+        "Spruce_09_LOD1.glb",
+        "Spruce_09_LOD2.glb",
+        "Spruce_09_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Spruce_09_LOD0.glb",
+          "node": null,
+          "triangles": 2016,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.262,
+              -0.286,
+              -3.14
+            ],
+            "max": [
+              2.827,
+              16.73,
+              2.994
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 41.82
+        },
+        {
+          "level": 1,
+          "file": "Spruce_09_LOD1.glb",
+          "node": null,
+          "triangles": 1034,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -2.649,
+              -0.288,
+              -3.671
+            ],
+            "max": [
+              2.466,
+              16.73,
+              2.115
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 41.82,
+          "visibleTo": 104.56
+        },
+        {
+          "level": 2,
+          "file": "Spruce_09_LOD2.glb",
+          "node": null,
+          "triangles": 529,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.98,
+              -0.285,
+              -3.758
+            ],
+            "max": [
+              3.404,
+              17.067,
+              3.909
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 104.56,
+          "visibleTo": 261.4
+        },
+        {
+          "level": 3,
+          "file": "Spruce_09_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -3.262,
+              0,
+              -3.262
+            ],
+            "max": [
+              3.262,
+              16.73,
+              3.262
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 261.4,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 200,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Spruce 10",
+      "profile": null,
+      "catalogue": null,
+      "species": "spruce",
+      "variant": "J",
+      "recipe": "Spruce_10.noortree.json",
+      "seed": 596883,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -3.302,
+          -0.381,
+          -4.271
+        ],
+        "max": [
+          4.391,
+          18.269,
+          3.4
+        ],
+        "size": [
+          7.693,
+          18.649,
+          7.67
+        ]
+      },
+      "height": 18.270943599413588,
+      "heightMetres": 18.269,
+      "widthMetres": 7.693,
+      "texture": {
+        "size": 256,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Spruce_10_LOD0.glb",
+        "Spruce_10_LOD1.glb",
+        "Spruce_10_LOD2.glb",
+        "Spruce_10_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Spruce_10_LOD0.glb",
+          "node": null,
+          "triangles": 2037,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.302,
+              -0.381,
+              -4.271
+            ],
+            "max": [
+              4.391,
+              18.269,
+              3.4
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 45.67
+        },
+        {
+          "level": 1,
+          "file": "Spruce_10_LOD1.glb",
+          "node": null,
+          "triangles": 1034,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.483,
+              -0.381,
+              -4.129
+            ],
+            "max": [
+              4.109,
+              18.269,
+              3.892
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 45.67,
+          "visibleTo": 114.18
+        },
+        {
+          "level": 2,
+          "file": "Spruce_10_LOD2.glb",
+          "node": null,
+          "triangles": 529,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -4.121,
+              -0.38,
+              -3.89
+            ],
+            "max": [
+              4.085,
+              18.269,
+              3.321
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 114.18,
+          "visibleTo": 285.45
+        },
+        {
+          "level": 3,
+          "file": "Spruce_10_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -4.391,
+              0,
+              -4.391
+            ],
+            "max": [
+              4.391,
+              18.269,
+              4.391
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 285.45,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "normal",
+              "gltf": "normalTexture",
+              "colorSpace": "linear",
+              "channels": "tangent-space normal",
+              "convention": "OpenGL (green \u002BY), as glTF",
+              "size": 256,
+              "sampling": "linear"
+            },
+            {
+              "map": "occlusionRoughnessMetallic",
+              "gltf": "occlusionTexture and metallicRoughnessTexture",
+              "colorSpace": "linear",
+              "channels": "R occlusion, G roughness, B metallic",
+              "size": 256,
+              "sampling": "linear"
+            }
+          ]
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": true,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 246,
               "sampling": "linear"
             }
           ]
