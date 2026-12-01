@@ -65,6 +65,8 @@ public partial class Main : Node
                 if (Array.IndexOf(args, "--tp") >= 0 && n == 0) { float x = Arg("--tp", 0, 0), z = Arg("--tp", 1, 0); _game.Player.Teleport(new Vector3(x, G.World.GroundHeight(x, z) + 0.5f, z), _game.Player.Yaw); }
                 if (Array.IndexOf(args, "--look") >= 0) { _game.Player.Yaw = Arg("--look", 0, 0) * MathF.PI / 180; _game.Player.Pitch = Arg("--look", 1, 0) * MathF.PI / 180; }
                 if (Array.IndexOf(args, "--fp") >= 0) _game.Player.FirstPerson = true;
+                if (Array.IndexOf(args, "--equip") >= 0 && n == 0) _game.Player.SelectSlot("primary");
+                if (Array.IndexOf(args, "--aim") >= 0 && n == 0) Input.ActionPress("aim");
                 if (Array.IndexOf(args, "--walk") >= 0 && n == 0) { Input.ActionPress("move_forward"); Input.ActionPress("run"); }
                 if (Array.IndexOf(args, "--walk") >= 0 && n == 1) { Input.ActionRelease("move_forward"); Input.ActionRelease("run"); }
                 if (Array.IndexOf(args, "--openmap") >= 0 && n == 1) { Ui.OpenMap(); await ToSignal(GetTree().CreateTimer(8), SceneTreeTimer.SignalName.Timeout); }

@@ -33,7 +33,7 @@ public partial class Npc : Node3D, IShootable
         n.NpcName = Factions.Name(n._r, faction == "jackals");
         n.Rig = CharacterRig.Create(body);
         n.AddChild(n.Rig);
-        if (weapon != null && Db.Weapons.TryGetValue(weapon, out var w)) { n.Weapon = w; n._ammo = w.Mag; n._gun = WeaponModels.Make(weapon); n.Rig.Attach("Socket_RightHand_Weapon", n._gun); }
+        if (weapon != null && Db.Weapons.TryGetValue(weapon, out var w)) { n.Weapon = w; n._ammo = w.Mag; n._gun = WeaponModels.Make(weapon); n.Rig.Hold(n._gun, w.Model, w.Kind); }
         n.Hostile = Factions.HostileToPlayer(faction);
         n.Talk = Interactable.Make("npc", "Talk to " + n.NpcName, new Vector3(0.7f, 1.8f, 0.7f), new Vector3(0, 0.9f, 0));
         n.Talk.Data["id"] = id;
@@ -178,6 +178,7 @@ public partial class Npc : Node3D, IShootable
         var look = tp - me; _yaw = MathF.Atan2(look.X, look.Z);
         Rig.Upper("RifleAim");
         Rig.Aim.Pitch = MathF.Atan2(look.Y - 0.6f, new Vector2(look.X, look.Z).Length()); Rig.Aim.Weight = 1;
+        Rig.AimDir = (tp - (me + new Vector3(0, 1.45f, 0))).Normalized(); Rig.Raise = M.Approach(Rig.Raise, 1, dt * 4);
         if (Weapon != null && _reloadT <= 0 && _fireT <= 0 && d < (Weapon.Kind is "shotgun" ? 45 : Weapon.Kind is "pistol" or "smg" ? 60 : 160))
         {
             if (_ammo <= 0) { _reloadT = Weapon.Reload + 0.6f; Audio.Play3D("reload", me, -6); return; }
@@ -268,7 +269,7 @@ public partial class Npc : Node3D, IShootable
         };
         if (_speed > 0.25f && State == NState.Combat && _speed < 3.2f) clip = "Walk";
         Rig.Play(clip, _speed > 0.25f ? Math.Clamp(_speed / CharacterRig.ClipSpeed.GetValueOrDefault(clip, 1.5f), 0.6f, 1.6f) : 1);
-        if (State != NState.Combat) { Rig.Aim.Weight = M.Approach(Rig.Aim.Weight, 0, dt * 3); if (Weapon != null) Rig.Upper(Role is "bandit" or "guard" or "merc" ? "RifleReady" : null); }
+        if (State != NState.Combat) { Rig.Raise = M.Approach(Rig.Raise, 0, dt * 2); Rig.AimDir = GlobalBasis.Z; Rig.Aim.Weight = M.Approach(Rig.Aim.Weight, 0, dt * 3); if (Weapon != null) Rig.Upper(Role is "bandit" or "guard" or "merc" ? "RifleReady" : null); }
     }
     static float LerpAngle(float a, float b, float t) => a + M.WrapAngle(b - a) * t;
 
@@ -299,7 +300,7 @@ public partial class Npc : Node3D, IShootable
         // their weapon goes into the body's container
         var items = Loot.Open(Talk.Str("id"), Talk.Str("loot"));
         if (Weapon != null) { var ws = new ItemStack(Weapon.Id) { Cond = _r.Range(0.3f, 0.8f), AmmoType = Weapon.Ammo.FirstOrDefault() }; items.Add(ws); if (ws.AmmoType != null) Inv.AddTo(items, new ItemStack(ws.AmmoType, _r.Range(3, 15))); }
-        _gun?.QueueFree();
+        Rig.Hold(null, null, null); _gun = null;
         Died?.Invoke(this, killer);
     }
 }

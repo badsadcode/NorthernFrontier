@@ -25,6 +25,7 @@ public partial class SkySystem : Node3D
     public event Action<float> Lightning; // distance m
     float _cloudTime;
     public float Quality = 1;
+    Vector3 _sunApplied;
 
     public void Init()
     {
@@ -50,7 +51,7 @@ public partial class SkySystem : Node3D
         Sun = new DirectionalLight3D
         {
             ShadowEnabled = true, DirectionalShadowMode = DirectionalLight3D.ShadowMode.Parallel2Splits, DirectionalShadowMaxDistance = 140f,
-            ShadowBias = 0.04f, ShadowNormalBias = 1.6f, LightAngularDistance = 0.5f, Name = "Sun", DirectionalShadowBlendSplits = true
+            ShadowBias = 0.06f, ShadowNormalBias = 2.2f, LightAngularDistance = 0.5f, Name = "Sun", DirectionalShadowBlendSplits = true
         };
         AddChild(Sun);
         Moon = new DirectionalLight3D { ShadowEnabled = false, LightColor = new Color(0.55f, 0.62f, 0.8f), LightEnergy = 0.12f, Name = "Moon", SkyMode = DirectionalLight3D.SkyModeEnum.LightOnly };
@@ -147,7 +148,12 @@ public partial class SkySystem : Node3D
         _sky.SetShaderParameter("cloud_time", _cloudTime);
 
         Sun.Visible = SunDirection.Y > -0.05f;
-        if (Sun.Visible) Sun.LookAtFromPosition(Vector3.Zero, -SunDirection, MathF.Abs(SunDirection.Y) > 0.99f ? Vector3.Forward : Vector3.Up);
+        // move the shadow-casting sun in small steps: continuous tiny rotations make shadow edges shimmer
+        if (Sun.Visible && (_sunApplied.AngleTo(SunDirection) > 0.0045f || _sunApplied == Vector3.Zero))
+        {
+            _sunApplied = SunDirection;
+            Sun.LookAtFromPosition(Vector3.Zero, -SunDirection, MathF.Abs(SunDirection.Y) > 0.99f ? Vector3.Forward : Vector3.Up);
+        }
         Sun.LightColor = sunCol;
         Sun.LightEnergy = M.SmoothStep(-0.05f, 0.25f, en) * (1.15f - Now.Cloud * 0.6f - dark * 0.3f);
         Sun.ShadowEnabled = Quality > 0 && Sun.LightEnergy > 0.15f;

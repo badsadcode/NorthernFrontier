@@ -20,7 +20,7 @@ public partial class Player : CharacterBody3D, IShootable
     public float NoiseRadius, Visibility = 1f; // what animals/NPCs perceive
     public float ScentUntil;                   // game minute scent cover expires
     public string HeldId = "";                 // item id in hand
-    Node3D _held; WeaponDef _wd; float _cooldown, _cycle, _reloadT, _draw, _recoil, _sway, _breath = 1, _bob, _stepDist, _fallStart; bool _reloading, _wasAir;
+    Node3D _held; WeaponDef _wd; Vector2 _swayOff; float _cooldown, _cycle, _reloadT, _draw, _recoil, _sway, _breath = 1, _bob, _stepDist, _fallStart; bool _reloading, _wasAir;
     public float Draw => _draw; public bool Reloading => _reloading;
     public Interactable LookAt; public float LookDist;
     public Vector3 AimPoint; public float RangeToAim;
@@ -63,6 +63,7 @@ public partial class Player : CharacterBody3D, IShootable
     public void Teleport(Vector3 p, float yaw)
     {
         GlobalPosition = p; Velocity = Vector3.Zero; Yaw = yaw; _fallStart = p.Y;
+
     }
 
     // ------------------------------------------------------------------ input
@@ -133,7 +134,8 @@ public partial class Player : CharacterBody3D, IShootable
 
     public void RefreshHeld()
     {
-        _held?.QueueFree(); _held = null;
+        if (_held != null && _held == Rig.Held) Rig.Hold(null, null, null); else _held?.QueueFree();
+        _held = null;
         _wd = Db.Weapons.TryGetValue(HeldId ?? "", out var w) ? w : HeldId == "knife" ? Db.Weapons["knife_w"] : HeldId == "hatchet" ? Db.Weapons["hatchet_w"] : null;
         if (string.IsNullOrEmpty(HeldId) || HeldId is "binoculars" or "rangefinder" || Db.Item(HeldId)?.Tool == "caller") { Rig.Attach("Socket_RightHand_Weapon", null); return; }
         var n = WeaponModels.Make(HeldId);
@@ -145,16 +147,18 @@ public partial class Player : CharacterBody3D, IShootable
         else
         {
             bool tool = _wd == null || _wd.IsMelee;
-            Rig.Attach(tool ? "Socket_RightHand_Tool" : "Socket_RightHand_Weapon", n);
-            if (tool) n.Position = Vector3.Zero;
+            if (tool) { Rig.Attach("Socket_RightHand_Tool", n); n.Position = Vector3.Zero; }
+            else Rig.Hold(n, _wd.Model, _wd.Kind); // both hands on the gun via IK, using BadGun's grip/support/shoulder sockets
         }
         _held = n;
     }
 
     // ------------------------------------------------------------------ frame
-    public override void _PhysicsProcess(double delta)
+    // Movement runs at the display frame rate (not the 60 Hz physics tick) so the camera, body and held weapon move in
+    // lock-step. Ticking movement at 60 Hz while rendering at 144 Hz made aiming look twitchy.
+    void Move(double delta)
     {
-        float dt = (float)delta;
+        float dt = (float)Math.Min(delta, 0.05);
         var W = G.World;
         if (Dead) { Velocity = new Vector3(0, Velocity.Y - 9.8f * dt, 0); MoveAndSlide(); return; }
         if (InVehicle) return;
@@ -265,10 +269,10 @@ public partial class Player : CharacterBody3D, IShootable
 
     public override void _Process(double delta)
     {
+        if (IsPhysicsProcessing()) Move(delta);
         float dt = (float)delta;
         if (Dead) return;
         // camera rig
-        _yawN.Rotation = new Vector3(0, Yaw, 0);
         float sway = 0;
         if (Aiming && _wd != null && !_wd.IsMelee)
         {
@@ -277,9 +281,11 @@ public partial class Player : CharacterBody3D, IShootable
             _sway += dt * (hold ? 0.4f : 1.2f);
             float amp = (hold ? 0.0007f : 0.004f) * (1f - Skills.Level("shooting") * 0.05f) * (Crouching ? 0.6f : 1f) * (1 + (100 - G.State.P.Energy) / 100f) * (GameWorld.I?.Shivering == true ? 2.5f : 1f);
             if (Inv.Equipped("hands")?.Id == "gloves_shooting") amp *= 0.8f;
-            Yaw += MathF.Sin(_sway * 1.3f) * amp * dt * 6; sway = MathF.Cos(_sway * 0.9f) * amp * dt * 6;
+            // smooth figure-eight drift (an offset, not accumulated into the view)
+            _swayOff = new Vector2(MathF.Sin(_sway * 1.1f), MathF.Sin(_sway * 0.55f) * 0.6f) * amp * 0.6f;
         }
-        else _breath = M.Clamp01(_breath + dt / 4f);
+        else { _breath = M.Clamp01(_breath + dt / 4f); _swayOff = _swayOff.Lerp(Vector2.Zero, M.Clamp01(dt * 4)); }
+        _yawN.Rotation = new Vector3(0, Yaw + _swayOff.X, 0); sway = _swayOff.Y;
         _recoil = M.Approach(_recoil, 0, dt * 2.5f);
         _pitchN.Rotation = new Vector3(Pitch + _recoil * 0.06f + sway, 0, 0);
         bool fp = FirstPerson || Glassing || Framing || Scoped;
@@ -303,6 +309,13 @@ public partial class Player : CharacterBody3D, IShootable
         if (Aiming || fp || HeldId != "" && _wd != null && !_wd.IsMelee && Input.IsActionPressed("fire")) Facing = Facing.Slerp(camF, M.Clamp01(dt * 14)).Normalized();
         else if (mv.LengthSquared() > 0.05f) Facing = Facing.Slerp(mv.Normalized(), M.Clamp01(dt * 9)).Normalized();
         Rig.Rotation = new Vector3(0, MathF.Atan2(Facing.X, Facing.Z), 0);
+        if (Rig.Held != null)
+        {
+            var chestP = GlobalPosition + new Vector3(0, Crouching ? 1.0f : 1.4f, 0);
+            Rig.AimDir = (AimPoint - chestP).Normalized();
+            bool raised = Aiming || _wd != null && Input.IsActionPressed("fire") && !ControlsLocked || _cooldown > -0.4f && _cooldown < 60;
+            Rig.Raise = M.Approach(Rig.Raise, raised && !_reloading ? 1 : 0, dt * 5);
+        }
         Rig.Aim.Pitch = Pitch; Rig.Aim.Weight = M.Approach(Rig.Aim.Weight, Aiming && _wd != null && !_wd.IsMelee ? 1 : 0, dt * 5);
         AnimateBody();
         UpdateViewModel(dt);

@@ -141,6 +141,7 @@ public partial class CharacterRig : Node3D
     public override void _Process(double delta)
     {
         _upperW = M.Approach(_upperW, _upperTarget, (float)delta * 6f);
+        UpdateHold((float)delta);
         Tree?.Set("parameters/layer/blend_amount", _upperW);
     }
 
@@ -155,6 +156,89 @@ public partial class CharacterRig : Node3D
         if (item == null) return;
         item.Name = "Held" + item.Name;
         s.AddChild(item);
+    }
+
+    // ------------------------------------------------------------------ holding weapons (both hands, IK)
+    public Node3D Held; string _heldModel; string _heldKind;
+    /// <summary>World direction the weapon should point (aim), and 0..1 how raised it is (0 = carried at the ready).</summary>
+    public Vector3 AimDir = Vector3.Forward; public float Raise;
+    TwoBoneIK3D _ik; Node3D _tgtR, _tgtL, _poleR, _poleL;
+    int _bShoulderR = -2, _bShoulderL, _bChest;
+
+    /// <summary>Hold a BadGun weapon with both hands: butt in the right shoulder pocket (SOCKET_Shoulder), right hand on
+    /// the grip (origin), left hand on SOCKET_Hand_Support. Pistols are held out two-handed; bows in the left hand.</summary>
+    public void Hold(Node3D weapon, string model, string kind)
+    {
+        if (Held != null && IsInstanceValid(Held)) Held.QueueFree();
+        Held = weapon; _heldModel = model; _heldKind = kind;
+        if (weapon == null) { if (_ik != null) _ik.Active = false; return; }
+        AddChild(weapon);
+        weapon.TopLevel = true;
+        if (_ik == null)
+        {
+            _tgtR = new Node3D { Name = "IkR", TopLevel = true }; _tgtL = new Node3D { Name = "IkL", TopLevel = true };
+            _poleR = new Node3D { Name = "PoleR", TopLevel = true }; _poleL = new Node3D { Name = "PoleL", TopLevel = true };
+            AddChild(_tgtR); AddChild(_tgtL); AddChild(_poleR); AddChild(_poleL);
+            _ik = new TwoBoneIK3D { Name = "ArmsIK" };
+            Skel.AddChild(_ik);
+            _ik.SettingCount = 2;
+            _ik.SetRootBoneName(0, "RightUpperArm"); _ik.SetMiddleBoneName(0, "RightLowerArm"); _ik.SetEndBoneName(0, "RightHand");
+            _ik.SetRootBoneName(1, "LeftUpperArm"); _ik.SetMiddleBoneName(1, "LeftLowerArm"); _ik.SetEndBoneName(1, "LeftHand");
+            _ik.SetTargetNode(0, _ik.GetPathTo(_tgtR)); _ik.SetTargetNode(1, _ik.GetPathTo(_tgtL));
+            _ik.SetPoleNode(0, _ik.GetPathTo(_poleR)); _ik.SetPoleNode(1, _ik.GetPathTo(_poleL));
+        }
+        _ik.Active = true;
+    }
+
+    Vector3 BoneWorld(int b) => Skel.GlobalTransform * Skel.GetBoneGlobalPose(b).Origin;
+
+    void UpdateHold(float dt)
+    {
+        if (Held == null || !IsInstanceValid(Held) || !Visible) return;
+        if (_bShoulderR == -2) { _bShoulderR = Skel.FindBone("RightUpperArm"); _bShoulderL = Skel.FindBone("LeftUpperArm"); _bChest = Skel.FindBone("UpperChest"); }
+        if (_bShoulderR < 0) return;
+        var gb = GlobalBasis.Orthonormalized();
+        var fwd = gb.Z; var right = -gb.X; var up = Vector3.Up;   // BadCharacters face +Z, their left is +X
+        var shR = BoneWorld(_bShoulderR); var shL = BoneWorld(_bShoulderL); var chest = BoneWorld(_bChest);
+        var aim = AimDir.LengthSquared() > 0.01f ? AimDir.Normalized() : fwd;
+        Basis wb; Vector3 origin;
+        if (_heldKind == "bow")
+        {
+            // bow held out in the left hand, string hand drawn back to the right cheek
+            var dir = fwd.Lerp(aim, Raise).Normalized();
+            if (Raise < 0.5f) dir = (dir - up * 0.6f).Normalized();
+            wb = Basis.LookingAt(-dir, up); // weapon +Z = dir
+            origin = shL + dir * (0.35f + 0.25f * Raise) - up * (0.05f + 0.25f * (1 - Raise));
+            _tgtL.GlobalPosition = origin; _tgtR.GlobalPosition = Raise > 0.5f ? shR + dir * 0.08f + up * 0.12f : origin + dir * 0.05f - right * 0.05f;
+        }
+        else
+        {
+            bool pistol = _heldKind is "pistol";
+            var ready = (fwd - up * (pistol ? 1.1f : 0.45f) - right * (pistol ? 0f : 0.2f)).Normalized();
+            var dir = ready.Lerp(aim, M.SmoothStep(0, 1, Raise)).Normalized();
+            wb = Basis.LookingAt(-dir, up);
+            // roll a rifle carried at the ready a little so it lies across the body
+            if (!pistol) wb = wb.Rotated(dir, -0.35f * (1 - Raise));
+            if (pistol)
+            {
+                var gripAt = chest.Lerp(shR, 0.35f) + dir * (0.32f + 0.18f * Raise) - up * 0.06f;
+                origin = gripAt;
+            }
+            else
+            {
+                var shoulderLocal = WeaponModels.Socket(_heldModel, "SOCKET_Shoulder") ?? new Vector3(0, 0, -0.3f);
+                // butt stays near the shoulder; at low ready it drops a little and the muzzle points at the ground ahead
+                var pocket = shR + fwd * (0.06f + 0.06f * (1 - Raise)) - right * 0.07f - up * (0.04f + 0.14f * (1 - Raise));
+                origin = pocket - wb * shoulderLocal;
+            }
+            var support = WeaponModels.Socket(_heldModel, "SOCKET_Hand_Support") ?? new Vector3(0, 0.02f, pistol ? 0.01f : 0.4f);
+            _tgtR.GlobalPosition = origin;
+            _tgtL.GlobalPosition = origin + wb * (pistol ? support + new Vector3(0.025f, -0.02f, 0.01f) : support);
+        }
+        Held.GlobalTransform = new Transform3D(wb, origin);
+        // elbows down and out
+        _poleR.GlobalPosition = shR + right * 0.5f - up * 0.6f;
+        _poleL.GlobalPosition = shL - right * 0.5f - up * 0.6f;
     }
 
     public void SetActive(bool on)

@@ -42,14 +42,15 @@ public partial class RoadSystem : Node3D
         {
             if (r.Bridge[i] && r.Bridge[i + 1]) continue;
             var a = P(r, i); var b = P(r, i + 1); var sa = Side(r, i); var sb = Side(r, i + 1);
+            // settlements paint their own ground; overlapping strips there looked like broken pieces
+            var town = w.NearestSettlement(a.X, a.Z, out float td); if (td < town.Radius * 0.85f) continue;
             // follow the actual ground so the strip never floats or sinks
             Vector3 G2(Vector3 p) => new(p.X, w.GroundHeight(p.X, p.Z) + 0.06f, p.Z);
             int lanes = 4;
             for (int l = 0; l < lanes; l++)
             {
                 float u0 = -half + l * (2 * half / lanes), u1 = u0 + 2 * half / lanes;
-                var c = (l == 1 || l == 2) && r.Kind == RoadKind.Road ? road : (l == 0 || l == 3) ? rut.Lightened(0.05f) : rut;
-                if (r.Kind == RoadKind.Track) c = l is 0 or 3 ? rut : road.Lightened(0.08f);
+                var c = l is 0 or 3 ? road.Darkened(0.06f) : road;
                 k.Quad(G2(a + sa * u1), G2(b + sb * u1), G2(b + sb * u0), G2(a + sa * u0), c);
             }
         }

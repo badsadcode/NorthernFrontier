@@ -9,6 +9,9 @@ namespace NF;
 public static class WeaponModels
 {
     static Dictionary<string, (Vector3 ads, Vector3 muzzle)> _meta;
+    static readonly Dictionary<string, Dictionary<string, Vector3>> _sockets = new();
+    /// <summary>Any BadGun socket position (weapon space, grip origin): SOCKET_Shoulder, SOCKET_Hand_Support, SOCKET_ADS…</summary>
+    public static Vector3? Socket(string model, string name) { LoadMeta(); return _sockets.TryGetValue(model ?? "", out var d) && d.TryGetValue(name, out var v) ? v : null; }
     static readonly Dictionary<string, PackedScene> _scenes = new();
     static StandardMaterial3D _toolMat;
 
@@ -27,6 +30,8 @@ public static class WeaponModels
                 var n = s.GetProperty("name").GetString(); var p = s.GetProperty("position");
                 var v = new Vector3(p[0].GetSingle(), p[1].GetSingle(), p[2].GetSingle());
                 if (n == "SOCKET_ADS") ads = v; else if (n == "SOCKET_Muzzle") muz = v;
+                if (!_sockets.TryGetValue(w.Name, out var sd)) _sockets[w.Name] = sd = new();
+                sd[n] = v;
             }
             _meta[w.Name] = (ads, muz);
         }
