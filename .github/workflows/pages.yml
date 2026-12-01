@@ -5,7 +5,7 @@ name: Deploy devlog to Pages
 
 on:
   push:
-    branches: [main, "claude/wizardly-brown-4bd3x8"]
+    branches: [main]
     paths: ["site/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
