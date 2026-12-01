@@ -40,7 +40,8 @@ public static partial class Ui
         var st = G.State;
         var (s, v) = Panel(n.NpcName, new Vector2(720, 480));
         var f = Factions.Get(n.Faction);
-        v.AddChild(L($"{f.Name}{(n.Service != null ? " · " + People.ServiceName(n.Service) : n.Role == "hunter" ? " · hunter" : n.Role == "guard" ? " · militia" : "")}", 14, Faded));
+        var infoLabel = L($"{f.Name}{(n.Service != null ? " · " + People.ServiceName(n.Service) : n.Role == "hunter" ? " · hunter" : n.Role == "guard" ? " · militia" : "")}", 14, Faded);
+        v.AddChild(infoLabel);
         var text = Rich("", 200); v.AddChild(text);
         var opts = new VBoxContainer(); v.AddChild(opts);
         void Say(string t) { text.Text = t; Audio.Play3D("radio_voice", n.GlobalPosition, -18, 1.3f); }
@@ -55,7 +56,26 @@ public static partial class Ui
             "lost" => "\"Thank God… I thought nobody would come.\"",
             _ => r.Pick(new[] { "\"Good day.\"", "\"Cold, isn't it? It's always cold.\"", "\"You're the new hunter, aren't you? Everyone's talking.\"" }),
         };
+        var reg = Regulars.Of(n);
+        if (reg != null)
+        {
+            greet = Regulars.Greet(reg);
+            infoLabel.Text = $"{reg.Title} · friendship {Regulars.Friendship(reg.Id):0}";
+        }
         Say(greet);
+        if (reg != null)
+        {
+            var step = Regulars.Current(reg);
+            if (step != null)
+            {
+                bool ready = step.Ready();
+                O(ready ? "\u2605 I've done what you asked." : "\u2605 Is there anything I can do for you?", () =>
+                {
+                    if (step.Ready()) { var done = Regulars.Complete(reg); Say(done); Close(s); ShowDoc(reg.Name, done); }
+                    else Say(step.Ask);
+                });
+            }
+        }
         var contract = n.Contract != null ? st.Contracts.FirstOrDefault(c => c.Id == n.Contract) : null;
         if (contract != null && n.Role == "lost" && contract.Progress == 0)
         {

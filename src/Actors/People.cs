@@ -84,6 +84,7 @@ public partial class People : Node3D
                 n.Rotation = new Vector3(0, m.GlobalRotation.Y, 0);
                 if (n.Service != null) n.Talk.Prompt = $"Talk to {n.NpcName} ({ServiceName(n.Service)})";
             }
+            Regulars.Populate(s, root, _byKey.GetValueOrDefault(key) ?? new List<Npc>(), this, key);
         }
         else if (poi != null)
         {

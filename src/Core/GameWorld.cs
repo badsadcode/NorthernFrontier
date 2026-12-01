@@ -12,7 +12,7 @@ namespace NF;
 public partial class GameWorld : Node3D
 {
     public static GameWorld I;
-    public SkySystem Sky; public TerrainSystem Terrain; public WaterSystem Water; public RoadSystem Roads; public StructureStreamer Structures;
+    public GrassField Grass; public SkySystem Sky; public TerrainSystem Terrain; public WaterSystem Water; public RoadSystem Roads; public StructureStreamer Structures;
     public Ballistics Ballistics; public Tracks Tracks; public Wildlife Wildlife; public People People; public Fishing Fishing; public Player Player;
     public Hud Hud; public Camping Camping; public Dog Dog; public Vehicles Vehicles; public Encounters Encounters;
     public float GameMinutesPerSecond = 0.4f;
@@ -36,6 +36,7 @@ public partial class GameWorld : Node3D
         Terrain = Add(new TerrainSystem { Name = "Terrain" }); Terrain.Init(w);
         Water = Add(new WaterSystem { Name = "Water" }); Water.Init(w);
         Roads = Add(new RoadSystem { Name = "Roads" }); Roads.Build(w);
+        Grass = Add(new GrassField { Name = "Grass", Density = Settings.Quality == 0 ? 0.4f : Settings.Quality == 2 ? 1.3f : 0.85f });
         Ballistics = Add(new Ballistics { Name = "Ballistics" });
         Tracks = Add(new Tracks { Name = "Tracks" });
         Structures = Add(new StructureStreamer { Name = "Structures" });
@@ -148,6 +149,7 @@ public partial class GameWorld : Node3D
         tm.SetShaderParameter("wetness", G.State.Weather.Wet * (1 - SnowCover));
         tm.SetShaderParameter("snow_line", Sky.Season == Season.Summer ? 640f : Sky.Season == Season.Spring ? 480f : 420f);
         Foliage.SetSeason(SnowCover, Climate.LeafTint(yf), Climate.LeafCut(yf), 0.15f + Sky.Now.Wind * 0.9f);
+        Grass?.SetSeason(SnowCover, Climate.GrassTint(yf), 0, 0.2f + Sky.Now.Wind * 0.9f);
         Water.SetIce(IceCover);
         Water.SetSky(Sky.HorizonColor);
         Tracks.SetSnow(SnowCover);

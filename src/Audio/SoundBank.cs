@@ -207,6 +207,21 @@ public static class SoundBank
             for (int i = 0; i < b.Length; i++) { float t = T(i), n = Noise(r) * MathF.Exp(-t / 0.004f); b[i] = bp.P(n) * 6 * 1 + bp2.P(n) * 3; }
             return b;
         });
+        // a dry twig breaking under a hoof somewhere nearby: two or three sharp cracks
+        D("twig_snap", 4, 0.55f, (r, v) =>
+        {
+            var b = Buf(0.22f); var bp = Biquad.BP(1800 + v * 260, 4); var hp = Biquad.BP(3400, 3);
+            int cracks = 2 + v % 2; var at = new float[cracks]; for (int c = 0; c < cracks; c++) at[c] = c * (0.03f + r.F() * 0.04f);
+            for (int i = 0; i < b.Length; i++) { float t = T(i), n = 0; foreach (var a in at) if (t >= a) n += Noise(r) * MathF.Exp(-(t - a) / 0.0035f); b[i] = bp.P(n) * 5 + hp.P(n) * 2; }
+            return b;
+        });
+        // something large pushing through undergrowth
+        D("brush_rustle", 3, 0.35f, (r, v) =>
+        {
+            var b = Buf(0.9f); var bp = Biquad.BP(2200 + v * 300, 1.2f);
+            for (int i = 0; i < b.Length; i++) { float t = T(i); float env = MathF.Sin(MathF.PI * t / 0.9f) * (0.6f + 0.4f * MathF.Sin(t * 37 + v)); b[i] = bp.P(Noise(r)) * env * (r.F() < 0.3f ? 1.4f : 0.7f); }
+            return b;
+        });
         D("impact_dirt", 3, 0.55f, (r, v) =>
         {
             var b = Buf(0.25f); var lp = Biquad.LP(1400);

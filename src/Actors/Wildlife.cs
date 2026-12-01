@@ -46,6 +46,8 @@ public partial class Wildlife : Node3D
             float v = G.State.HuntPressure[k] - 0.14f * days;
             if (v <= 0) G.State.HuntPressure.Remove(k); else G.State.HuntPressure[k] = v;
         }
+        // unattended carcasses get picked over by scavengers
+        foreach (var c in G.State.Carcasses) if (G.State.Minutes - c.Died > 720) c.MeatLeft *= MathF.Pow(0.6f, days);
         // old carcasses rot away
         G.State.Carcasses.RemoveAll(c => G.State.Minutes - c.Died > 3 * 1440);
     }
@@ -89,7 +91,9 @@ public partial class Wildlife : Node3D
             else if (d > 560 && have) { e.node.QueueFree(); _carcass.Remove(c.Id); }
         }
         _spawnT -= dt;
-        if (_spawnT <= 0) { _spawnT = 1.6f; TrySpawn(pp); }
+        if (_spawnT <= 0) { _spawnT = 1.6f; TrySpawn(pp); NightHowls(pp); }
+        _ravenT -= dt; if (_ravenT <= 0) { _ravenT = 3; Ravens(pp); }
+        _scavT -= dt; if (_scavT <= 0) { _scavT = 20; Scavengers(pp); }
     }
 
     int Groups() => Animals.Where(a => a.Alive).Select(a => a.Group).Distinct().Count();
@@ -103,6 +107,12 @@ public partial class Wildlife : Node3D
         {
             float ang = r.Range(0, MathF.Tau), dist = r.Range(170, 470);
             float x = pp.X + MathF.Cos(ang) * dist, z = pp.Z + MathF.Sin(ang) * dist;
+            bool howlSpot = false;
+            if (LastHowl.HasValue && G.State.Minutes - _howlAt < 360 && r.Chance(0.35f))
+            {
+                var h = LastHowl.Value; float hd = new Vector2(h.X - pp.X, h.Z - pp.Z).Length();
+                if (hd < 470 && hd > 150 && !Animals.Any(a => a.Def.Id == "wolf" && a.Alive)) { x = h.X; z = h.Z; howlSpot = true; }
+            }
             if (!W.InBounds(x, z, 500)) continue;
             var town = W.NearestSettlement(x, z, out float td);
             if (td < town.Radius + 160) continue;
@@ -120,7 +130,7 @@ public partial class Wildlife : Node3D
             // winter visitors: reindeer drift into the taiga
             if (GameWorld.I.Sky.Season == Season.Winter && reg.Id is RegionId.SouthernTaiga or RegionId.LakeSeverny) choices.Add(("reindeer", 2f));
             if (choices.Count == 0) continue;
-            var sp = Db.Animals[r.Weighted(choices)];
+            var sp = Db.Animals[howlSpot ? "wolf" : r.Weighted(choices)];
             if (sp.Habitat == "water" || sp.Swim && sp.Fly)
             {
                 var wp = NearestWater(new Vector3(x, 0, z), 160);
@@ -251,9 +261,10 @@ public partial class Wildlife : Node3D
         {
             if (!a.Alive || Array.IndexOf(species, a.Def.Id) < 0) continue;
             float d = a.GlobalPosition.DistanceTo(pos);
-            if (d < 650 && a.Alertness < 0.6f && r.Chance(0.75f)) { a.Lure(pos); any = true; }
+            float range = a.Rutting ? 950 : 650;
+            if (d < range && a.Alertness < (a.Rutting ? 0.8f : 0.6f) && r.Chance(a.Rutting ? 0.95f : 0.75f)) { a.Lure(pos); any = true; }
         }
-        if (!any && r.Chance(0.45f + Skills.Level("hunting") * 0.03f))
+        if (!any && r.Chance((Animal.Rut ? 0.65f : 0.45f) + Skills.Level("hunting") * 0.03f))
         {
             var reg = RegionInfo.Get(G.World.RegionAt(pos.X, pos.Z));
             var ok = species.Where(s => reg.Animals.Any(e => e.StartsWith(s + ":")) && Db.Animals.ContainsKey(s) && SeasonFactor(s) > 0.1f).ToList();
@@ -269,6 +280,78 @@ public partial class Wildlife : Node3D
                 break;
             }
         }
+    }
+
+    // ------------------------------------------------------------------ voices across the valleys
+    public Vector3? LastHowl; double _howlAt, _chorusCd;
+    /// <summary>Another pack answers from far away. Their direction is real: the next wolves you meet come from there.</summary>
+    public void WolfChorus(Vector3 from)
+    {
+        var st = G.State; if (st.Minutes < _chorusCd) return;
+        _chorusCd = st.Minutes + 30;
+        var r = new Rng((uint)(st.Minutes * 3));
+        float a = r.Range(0, MathF.Tau), d = r.Range(900, 1600);
+        var p = new Vector3(from.X + MathF.Cos(a) * d, 0, from.Z + MathF.Sin(a) * d);
+        if (!G.World.InBounds(p.X, p.Z, 500)) return;
+        p.Y = G.World.GroundHeight(p.X, p.Z) + 2;
+        LastHowl = p; _howlAt = st.Minutes;
+        GetTree().CreateTimer(r.Range(3f, 7f)).Timeout += () => { Audio.Play3D("call_wolf_howl", p, 6, r.Range(0.9f, 1.05f), 2600); };
+    }
+    /// <summary>Night ambience: packs howl from where they actually are (approximately).</summary>
+    void NightHowls(Vector3 pp)
+    {
+        var st = G.State; var sky = GameWorld.I.Sky;
+        if (sky.Night < 0.6f || st.Minutes < _chorusCd) return;
+        var reg = RegionInfo.Get(G.World.RegionAt(pp.X, pp.Z));
+        if (!reg.Animals.Any(e => e.StartsWith("wolf:"))) return;
+        var r = new Rng((uint)(st.Minutes * 7));
+        if (!r.Chance(0.02f)) return;
+        float a = r.Range(0, MathF.Tau), d = r.Range(700, 1400);
+        var p = new Vector3(pp.X + MathF.Cos(a) * d, 0, pp.Z + MathF.Sin(a) * d);
+        p.Y = G.World.GroundHeight(p.X, p.Z) + 2;
+        Audio.Play3D("call_wolf_howl", p, 6, 1, 2600);
+        WolfChorus(p);
+        LastHowl = p; _howlAt = st.Minutes;
+    }
+
+    // scavengers find what you leave behind
+    double _scavT;
+    void Scavengers(Vector3 pp)
+    {
+        var st = G.State; var r = new Rng((uint)(st.Minutes * 11));
+        foreach (var (c, node) in _carcass.Values.ToList())
+        {
+            if (node == null || !IsInstanceValid(node) || c.MeatLeft < 4) continue;
+            double age = st.Minutes - c.Died;
+            if (age < 150 || st.Cooldowns.GetValueOrDefault("scav:" + c.Id) > st.Minutes) continue;
+            float d = new Vector2(c.X - pp.X, c.Z - pp.Z).Length();
+            if (d < 120 || d > 450) continue; // they come while you're away, not in front of you
+            st.Cooldowns["scav:" + c.Id] = st.Minutes + 240;
+            if (!r.Chance(0.45f)) continue;
+            bool night = GameWorld.I.Sky.Night > 0.5f; var season = GameWorld.I.Sky.Season;
+            string sp = season != Season.Winter && (Animal.HungryBears ? r.Chance(0.5f) : r.Chance(0.2f)) ? "bear" : night || season == Season.Winter ? "wolf" : r.Chance(0.6f) ? "fox" : "wolf";
+            if (!RegionInfo.Get(G.World.RegionAt(c.X, c.Z)).Animals.Any(e => e.StartsWith(sp + ":")) && sp != "fox") sp = "fox";
+            var at = new Vector3(c.X + r.Range(-25, 25), 0, c.Z + r.Range(-25, 25)); at.Y = G.World.GroundHeight(at.X, at.Z);
+            foreach (var a in SpawnGroup(Db.Animals[sp], at, r, false, sp == "wolf" ? r.Range(2, 4) : 1))
+            {
+                a.State = AState.Feed; a.Feeding = c; a.StateT = 400; a.Goal = new Vector3(c.X + r.Range(-1.5f, 1.5f), c.Y, c.Z + r.Range(-1.5f, 1.5f));
+                for (int i = 0; i < 6; i++) Tracks.I?.Add(at.Lerp(a.Goal, i / 6f), sp == "bear" ? TrackKind.Paw : TrackKind.Paw, a.Goal - at, sp == "bear" ? 0.32f : 0.14f, sp, false, 20);
+            }
+        }
+    }
+
+    // ravens circle carcasses that have lain a while: a sign you can see from far away
+    readonly Dictionary<string, Node3D> _ravens = new();
+    double _ravenT;
+    void Ravens(Vector3 pp)
+    {
+        foreach (var (id, e) in _carcass)
+        {
+            var c = e.st; bool want = e.node != null && IsInstanceValid(e.node) && G.State.Minutes - c.Died > 45 && c.MeatLeft > 3 && GameWorld.I.Sky.Daylight > 0.3f;
+            if (want && !_ravens.ContainsKey(id)) { var n = RavenFlock.Make(); AddChild(n); n.GlobalPosition = new Vector3(c.X, c.Y + 28, c.Z); _ravens[id] = n; }
+            else if (!want && _ravens.TryGetValue(id, out var old)) { if (IsInstanceValid(old)) old.QueueFree(); _ravens.Remove(id); }
+        }
+        foreach (var k in _ravens.Keys.ToList()) if (!_carcass.ContainsKey(k)) { if (IsInstanceValid(_ravens[k])) _ravens[k].QueueFree(); _ravens.Remove(k); }
     }
 
     // ------------------------------------------------------------------ death & carcasses
@@ -321,6 +404,7 @@ public partial class Wildlife : Node3D
         AddCarcassInteract(a, c);
     }
 
+    public IEnumerable<(CarcassState st, Animal node)> LoadedCarcasses => _carcass.Values;
     public CarcassState Carcass(string id) => G.State.Carcasses.FirstOrDefault(c => c.Id == id);
 
     public static string Medal(float score) => score >= 105 ? "Diamond" : score >= 90 ? "Gold" : score >= 75 ? "Silver" : score >= 55 ? "Bronze" : "";
@@ -399,5 +483,35 @@ public partial class Wildlife : Node3D
                 }
         }
         return "";
+    }
+}
+
+/// <summary>A few black birds wheeling in the sky, cawing now and then.</summary>
+public partial class RavenFlock : Node3D
+{
+    float _t, _callT = 2; Node3D[] _birds;
+    public static RavenFlock Make()
+    {
+        var f = new RavenFlock { Name = "Ravens" };
+        var k = new MeshKit(); var c = new Color("#141414");
+        k.Tri(new Vector3(0, 0, 0.25f), new Vector3(-0.55f, 0.05f, -0.05f), new Vector3(0, 0, -0.15f), c);
+        k.Tri(new Vector3(0, 0, 0.25f), new Vector3(0, 0, -0.15f), new Vector3(0.55f, 0.05f, -0.05f), c);
+        k.Box(new Vector3(0, -0.02f, 0), new Vector3(0.1f, 0.08f, 0.45f), c);
+        var mesh = k.ToMesh(null, new StandardMaterial3D { VertexColorUseAsAlbedo = true, CullMode = BaseMaterial3D.CullModeEnum.Disabled });
+        f._birds = new Node3D[4];
+        for (int i = 0; i < 4; i++) { var b = new MeshInstance3D { Mesh = mesh, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off }; f.AddChild(b); f._birds[i] = b; }
+        return f;
+    }
+    public override void _Process(double delta)
+    {
+        _t += (float)delta;
+        for (int i = 0; i < _birds.Length; i++)
+        {
+            float a = _t * (0.35f + i * 0.05f) + i * 1.6f, r = 9 + i * 3.5f;
+            _birds[i].Position = new Vector3(MathF.Cos(a) * r, MathF.Sin(_t * 0.7f + i) * 2 + i * 1.5f, MathF.Sin(a) * r);
+            _birds[i].Rotation = new Vector3(0, -a, 0.35f + MathF.Sin(_t * 6 + i) * 0.15f);
+        }
+        _callT -= (float)delta;
+        if (_callT <= 0) { _callT = 4 + (float)GD.RandRange(0, 8); Audio.Play3D("crow", GlobalPosition, 2, 0.9f + (float)GD.RandRange(0, 0.2), 700); }
     }
 }

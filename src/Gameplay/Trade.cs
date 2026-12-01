@@ -180,7 +180,7 @@ public static partial class Ui
             foot.AddChild(Spacer());
             if (svc == "doctor")
             {
-                int cost = (int)((100 - P.Health) * 12 + P.Injury * 900 + P.Bleeding * 300);
+                int cost = (int)(((100 - P.Health) * 12 + P.Injury * 900 + P.Bleeding * 300) * (G.State.Flags.Contains("irina_discount") ? 0.5f : 1f));
                 foot.AddChild(Btn(cost > 0 ? $"Treatment ({Money(cost)})" : "You're healthy", () => { if (cost <= 0 || P.Money < cost) return; P.Money -= cost; P.Health = 100; P.Injury = 0; P.Bleeding = 0; GameWorld.I.PassTime(60); Audio.Play("cash", -6); GameWorld.I.Notify("The doctor patches you up.", false); refresh(); }, 200));
             }
             if (svc == "tavern") foot.AddChild(Btn("Listen to gossip", () => { var n = People.I.Npcs.FirstOrDefault(x => x.Settlement == sid) ?? People.I.Npcs.FirstOrDefault(); ShowDoc("Tavern talk", n != null ? People.I.Rumour(n) : "Nobody's talking tonight."); }, 180));

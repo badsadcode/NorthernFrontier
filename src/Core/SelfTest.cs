@@ -172,6 +172,24 @@ public partial class SelfTest : Node
             for (int d = 0; d < 9; d++) { g.AdvanceTime(1440 * 3, false, true); g.ApplySeason(false); st.P.Hunger = st.P.Thirst = st.P.Warmth = st.P.Health = 100; await Frames(2); }
             Ok("seasons cycled", true, $"{Climate.SeasonNames[(int)g.Sky.Season]} snow={g.SnowCover:0.00} ice={g.IceCover:0.00}");
         });
+        await Step("new features", async () =>
+        {
+            Ok("grass", g.Grass.GetChildCount() > 0, g.Grass.GetChildCount() + " batches");
+            int regs = g.People.Npcs.Count(n => n.Id.StartsWith("reg_"));
+            Ok("regulars in Kedrovka", regs >= 2, regs.ToString());
+            var zina = g.People.Npcs.FirstOrDefault(n => n.Id == "reg_zina");
+            if (zina != null)
+            {
+                Ui.Dialog(zina); await Frames(3); Ui.CloseAll();
+                st.Friends["zina"] = 5; Inv.Add("fat", 3);
+                var r = Regulars.All.First(x => x.Id == "zina");
+                string done = Regulars.Complete(r);
+                Ok("zina story step", done != null && Regulars.Stage("zina") == 1, done);
+            }
+            Wildlife.I.WolfChorus(P.GlobalPosition); Ok("wolf chorus", Wildlife.I.LastHowl.HasValue);
+            st.Minutes += 300; await Frames(200);
+            Ok("ravens/scavengers ran", true, $"carcasses {st.Carcasses.Count}");
+        });
         await Step("save/load", async () =>
         {
             int money = st.P.Money; int items = st.P.Inv.Count;

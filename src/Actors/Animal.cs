@@ -21,7 +21,7 @@ public partial class Animal : Node3D, IShootable
     public Animal Prey; public float AttackCd;
     Node3D _model; AnimationPlayer _anim; string _clip = "";
     Dictionary<string, float> _clipSpeed;
-    float _senseT, _trackT, _soundT, _yaw, _height, _length;
+    float _senseT, _trackT, _soundT, _snapT = 3, _yaw, _height, _length;
     public Vector3 Vel;
     Rng _r;
     static readonly Dictionary<string, PackedScene> _scenes = new();
@@ -136,6 +136,10 @@ public partial class Animal : Node3D, IShootable
         bool active = IsActiveHour(hour);
         switch (State)
         {
+            case AState.Feed when Feeding != null:
+                if (GlobalPosition.DistanceTo(new Vector3(Feeding.X, Feeding.Y, Feeding.Z)) < 3.5f) Feeding.MeatLeft = MathF.Max(0, Feeding.MeatLeft - dt * Def.Class * 0.004f);
+                if (StateT <= 0 || Feeding.MeatLeft <= 0.5f) { Feeding = null; PickIdle(active, w); }
+                break;
             case AState.Graze: case AState.Wander: case AState.Rest: case AState.Drink: case AState.Feed:
                 if (Leader != null && Leader.Alive && Leader.State == AState.Flee) { Flee(Leader.Threat, w); break; }
                 if (StateT <= 0) PickIdle(active, w);
@@ -174,6 +178,11 @@ public partial class Animal : Node3D, IShootable
         }
         Move(dt, W, P, dist);
     }
+
+    public static bool Rut => GameWorld.I != null && GameWorld.I.Sky.YearF is > 1.1f and < 1.75f;
+    public bool Rutting => Rut && Male && Def.Id is "reddeer" or "moose" or "reindeer" or "roedeer";
+    public static bool HungryBears => GameWorld.I != null && GameWorld.I.Sky.YearF is > 3.0f and < 3.45f or > 1.0f and < 1.9f;
+    public CarcassState Feeding;
 
     bool IsActiveHour(float h) => Def.Active switch
     {
@@ -218,13 +227,14 @@ public partial class Animal : Node3D, IShootable
             if (prey != null) { Prey = prey; State = AState.Hunt; StateT = 40; }
         }
         // the occasional call
-        if (_r.Chance(Def.Id is "wolf" ? (active ? 0.12f : 0.05f) : 0.06f) && Player.I != null && GlobalPosition.DistanceTo(Player.I.GlobalPosition) < 900) Call();
+        if (_r.Chance(Def.Id is "wolf" ? (active ? 0.12f : 0.05f) : Rutting ? 0.35f : 0.06f) && Player.I != null && GlobalPosition.DistanceTo(Player.I.GlobalPosition) < 900) Call();
     }
 
     public void Call()
     {
         string id = Def.Id switch { "wolf" => "call_wolf_howl", "moose" => "call_moose", "reddeer" => "call_reddeer", "roedeer" => "call_roedeer", "reindeer" => "call_reindeer", "boar" => "call_boar", "bear" => "call_bear", "fox" => "call_fox", "lynx" => "call_lynx", "beaver" => "call_beaver_slap", "duck" => "call_duck", "goose" => "call_goose", "grouse" => "call_grouse", "capercaillie" => "call_capercaillie", _ => null };
         if (id != null) Audio.Play3D(id, GlobalPosition + Vector3.Up, Legendary ? 3 : 0, Legendary ? 0.85f : 1f, 900);
+        if (Def.Id == "wolf") Wildlife.I?.WolfChorus(GlobalPosition);
     }
 
     void Sense(Wildlife w, Player P, float dist)
@@ -251,10 +261,13 @@ public partial class Animal : Node3D, IShootable
         }
         else if (dist < Def.Smell * 0.15f) stim += 0.3f;
         if (stim <= 0) return;
+        if (Rutting) stim *= 0.65f;
+        if (Def.Id == "bear" && Feeding != null) stim *= 1.5f;
         Alertness = MathF.Min(1, Alertness + stim);
         Threat = pp;
         // reactions by temperament
         bool wounded = Hp < MaxHp * 0.6f;
+        if (Def.Id == "bear" && (HungryBears || Feeding != null)) aggro *= Feeding != null ? 2.2f : 1.4f;
         if (Def.Temper == "aggressive" && Def.Id == "bear" && (dist < 28 * aggro && (wounded || Alertness > 0.9f) || dist < 10) && _r.Chance(0.6f * aggro)) { Charge(); return; }
         if (Def.Temper == "aggressive" && Def.Id == "wolf" && w.PackSize(this) >= 3 && G.State.HourF is > 21 or < 5 && Climate.SeasonOf(GameWorld.I.Sky.YearF) == Season.Winter && _r.Chance(0.25f * aggro)) { Charge(); return; }
         if (Def.Id == "wolf" && wounded && dist < 12 && _r.Chance(0.5f * aggro)) { Charge(); return; }
@@ -277,7 +290,7 @@ public partial class Animal : Node3D, IShootable
     public void Flee(Vector3 from, Wildlife w)
     {
         if (State == AState.Dead || State == AState.Charge && Def.Temper == "aggressive" && Hp > MaxHp * 0.4f) return;
-        Threat = from;
+        Threat = from; Feeding = null;
         if (Bird && !Def.Swim || Bird && _r.Chance(0.8f)) { State = AState.Fly; StateT = 9; Audio.Play3D("wingflap", GlobalPosition, 0); var d = (GlobalPosition - from); d.Y = 0; Goal = GlobalPosition + d.Normalized() * 400 + new Vector3(0, 60, 0); return; }
         if (State != AState.Flee && _r.Chance(0.4f)) Call();
         State = AState.Flee; StateT = _r.Range(12, 25);
@@ -292,6 +305,7 @@ public partial class Animal : Node3D, IShootable
     public void Lure(Vector3 to)
     {
         if (State is AState.Flee or AState.Charge or AState.Dead or AState.Fly) return;
+        if (Rutting) Alertness *= 0.5f;
         State = AState.Investigate; Goal = to + new Vector3(_r.Range(-25, 25), 0, _r.Range(-25, 25)); StateT = 70;
         if (_r.Chance(0.6f)) Call();
     }
@@ -375,6 +389,18 @@ public partial class Animal : Node3D, IShootable
             {
                 _trackT = MathF.Max(0.8f, _length * 0.9f);
                 Tracks.I?.Add(pos, Def.Track == "paw" ? TrackKind.Paw : TrackKind.Hoof, Vel, Math.Clamp(Def.Class * 0.07f + 0.05f, 0.08f, 0.36f), Def.Id, Speed > Def.Walk * 2);
+            }
+        }
+        // the forest gives them away: twigs snap, brush rustles (you hear them before you see them)
+        if (!Bird && Speed > 0.25f && dist is > 15 and < 110 && Def.Class >= 2)
+        {
+            _snapT -= dt;
+            if (_snapT <= 0)
+            {
+                bool running = Speed > Def.Walk * 2;
+                _snapT = running ? _r.Range(0.6f, 1.6f) : _r.Range(4f, 12f) / MathF.Max(0.3f, Def.Class * 0.4f);
+                float f = Foliage.ForestDensity(G.World, pos.X, pos.Z);
+                if (f > 0.15f || running) Audio.Play3D(running && _r.Chance(0.5f) ? "brush_rustle" : "twig_snap", pos + Vector3.Up * 0.3f, -8 + Def.Class * 2, _r.Range(0.85f, 1.15f), 140);
             }
         }
         // hoofbeats when running nearby

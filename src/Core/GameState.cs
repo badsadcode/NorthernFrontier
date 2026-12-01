@@ -156,7 +156,10 @@ public class GameState
     public List<CarcassState> Carcasses = new();
     public List<VehicleState> Vehicles = new();
     public Dictionary<string, int> Stats = new();
-    public HashSet<int> Photos = new();                    // POIs / species photographed (hashes)
+    public HashSet<int> Photos = new();
+    public Dictionary<string, float> Friends = new();      // regular id -> friendship
+    public Dictionary<string, int> Story = new();          // regular id -> story stage
+    public Dictionary<string, double> LastTalk = new();    // regular id -> game minute                    // POIs / species photographed (hashes)
 
     public int Day => (int)(Minutes / 1440) + 1;
     public float HourF => (float)(Minutes % 1440 / 60.0);

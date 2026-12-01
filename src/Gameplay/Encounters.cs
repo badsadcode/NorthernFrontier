@@ -36,6 +36,7 @@ public partial class Encounters : Node3D
             new("hunting_party", 1.0f, () => !Night(), HuntingParty, 10),
             new("robbery", 0.7f, () => Bandity() > 0.2f && G.State.P.Money > 300, Robbery, 24),
             new("fisherman", 0.7f, () => WaterNear(300) && !Night(), StrandedFisherman, 18),
+            new("rival", 0.7f, () => G.State.LastTalk.ContainsKey("arkady") && !Night(), RivalHunter, 30),
             new("migration", 0.6f, () => GameWorld.I.Sky.Season is Season.Autumn or Season.Spring, Migration, 24),
         };
     }
@@ -266,6 +267,16 @@ public partial class Encounters : Node3D
         n.State = NState.Wounded; n.Talk.Prompt = $"Help {n.NpcName}";
         RescueOnTalk(n, 900, "\"Boat sprang a leak and I lost everything. Haven't eaten in two days.\"");
         GameWorld.I.Notify("You hear someone calling from the shore.", false);
+        return true;
+    }
+    bool RivalHunter(Vector3 p, Rng r)
+    {
+        if (People.I.Npcs.Any(n => n.Id == "reg_arkady")) return false;
+        var at = Around(p, r, 70, 110);
+        var n = People.I.Spawn("reg_arkady", "wanderers", "hunter", at, 303, "hunters", "sporter");
+        n.NpcName = "Arkady \"the Fox\" Volkov"; n.Talk.Prompt = "Talk to Arkady (rival hunter)";
+        n.State = NState.Wander; n.Goal = p; n.StateT = 40;
+        GameWorld.I.Notify("Someone's whistling a tune through the trees. You know that tune. Arkady.", false);
         return true;
     }
     bool Migration(Vector3 p, Rng r)
