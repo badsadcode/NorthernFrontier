@@ -160,6 +160,8 @@ public class GameState
     public Dictionary<string, int> Stats = new();
     public HashSet<int> Photos = new();
     public List<MapPin> Pins = new();
+    public byte[] Explored = new byte[128 * 128 / 8];      // fog of war: 128 m cells you've seen
+    public List<float> Trail = new();                      // breadcrumbs: x, z, day (triplets)
     public Dictionary<string, float> Friends = new();      // regular id -> friendship
     public Dictionary<string, int> Story = new();          // regular id -> story stage
     public Dictionary<string, double> LastTalk = new();    // regular id -> game minute                    // POIs / species photographed (hashes)

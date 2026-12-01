@@ -181,6 +181,8 @@ public static partial class Ui
         Check(gm, "Pause while menus are open (inventory, map, journal…)", Settings.PauseInMenus, b => Settings.PauseInMenus = b);
         Check(gm, "Pause when the window loses focus", Settings.PauseOnFocusLoss, b => Settings.PauseOnFocusLoss = b);
         Check(gm, "Show tips", Settings.ShowHints, b => Settings.ShowHints = b);
+        Check(gm, "Fog of war on the map (unexplored areas stay blank)", Settings.FogOfWar, b => Settings.FogOfWar = b);
+        Opt(gm, "Path trail on the map", new[] { "Off", "Today's walk", "Last 7 days" }, Settings.TrailMode, i => Settings.TrailMode = i);
         Opt(gm, "Compass strip on screen", new[] { "Always (if you carry a compass)", "Only while holding the compass (N)", "Never — use the real one" }, Settings.HudCompass, i => Settings.HudCompass = i);
         if (G.State != null)
         {

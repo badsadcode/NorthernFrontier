@@ -2380,5 +2380,14 @@
 "Food": 25,
 "Energy": 6,
 "Spoil": 0
+},
+{
+"Id": "survey_map",
+"Name": "Regional survey map",
+"Cat": "tool",
+"Weight": 0.1,
+"Value": 650,
+"Stack": 5,
+"Desc": "An old Soviet survey sheet of this region. Read it to fill in the region on your map, landmarks included."
 }
 ]

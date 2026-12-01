@@ -37,6 +37,8 @@ public partial class GameWorld : Node3D
         Water = Add(new WaterSystem { Name = "Water" }); Water.Init(w);
         Roads = Add(new RoadSystem { Name = "Roads" }); Roads.Build(w);
         Add(new Forage { Name = "Forage" });
+        Add(new Exploration { Name = "Exploration" });
+        if (isNew) foreach (var s0 in w.Settlements.Take(1)) Exploration.Reveal(s0.X, s0.Z, 900);
         Grass = Add(new GrassField { Name = "Grass", Density = Settings.Quality == 0 ? 0.4f : Settings.Quality == 2 ? 1.3f : 0.85f });
         Ballistics = Add(new Ballistics { Name = "Ballistics" });
         Tracks = Add(new Tracks { Name = "Tracks" });

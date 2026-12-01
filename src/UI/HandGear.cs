@@ -136,6 +136,29 @@ public partial class HandMap : Node3D
         img.BlitRect(_base, new Rect2I(ox, oy, win, win), Vector2I.Zero);
         Vector2 W2P(float x, float z) => new((x - me.X) * pxPerM + win / 2f, (z - me.Y) * pxPerM + win / 2f);
         var st = G.State; var w = G.World;
+        if (Settings.FogOfWar)
+        {
+            // blank paper where you haven't been (per 128 m cell, cheap)
+            var paper = new Color("#d9cfb2");
+            float m0x = me.X - win / 2f / pxPerM, m0z = me.Y - win / 2f / pxPerM;
+            int ci0 = (int)MathF.Floor(m0x / Exploration.CellM), cj0 = (int)MathF.Floor(m0z / Exploration.CellM);
+            int cells = (int)MathF.Ceiling(win / pxPerM / Exploration.CellM) + 1;
+            for (int cj = cj0; cj <= cj0 + cells; cj++) for (int ci = ci0; ci <= ci0 + cells; ci++)
+            {
+                if (Exploration.Seen(ci, cj)) continue;
+                var a = W2P(ci * Exploration.CellM, cj * Exploration.CellM);
+                int x0 = Math.Max(0, (int)a.X), y0 = Math.Max(0, (int)a.Y), sz = (int)MathF.Ceiling(Exploration.CellM * pxPerM) + 1;
+                int x1 = Math.Min(win, (int)a.X + sz), y1 = Math.Min(win, (int)a.Y + sz);
+                if (x1 > x0 && y1 > y0)
+                    for (int yy = y0; yy < y1; yy++) for (int xx = x0; xx < x1; xx++) img.SetPixel(xx, yy, img.GetPixel(xx, yy).Lerp(paper, 0.72f));
+            }
+        }
+        foreach (var (a, b) in Exploration.TrailSegments())
+        {
+            var pa = W2P(a.X, a.Y); var pb = W2P(b.X, b.Y);
+            if (MathF.Max(pa.X, pb.X) < 0 || MathF.Min(pa.X, pb.X) > win || MathF.Max(pa.Y, pb.Y) < 0 || MathF.Min(pa.Y, pb.Y) > win) continue;
+            for (float u = 0; u <= 1; u += 0.34f) Px2(img, M.Lerp(pa.X, pb.X, u), M.Lerp(pa.Y, pb.Y, u), new Color("#a0301c"));
+        }
         foreach (var s in w.Settlements) { var q = W2P(s.X, s.Z); MapRender.Dot(img, q.X, q.Y, 5, new Color("#8e3b22")); }
         foreach (var poi in w.Pois) if (st.Known.Contains(poi.Id)) { var q = W2P(poi.X, poi.Z); MapRender.Dot(img, q.X, q.Y, 3, poi.Bandits ? new Color("#9a2a1a") : new Color("#2c2318")); }
         foreach (var c in st.Camps) { var q = W2P(c.X, c.Z); MapRender.Dot(img, q.X, q.Y, 3, new Color("#4d5a31")); }

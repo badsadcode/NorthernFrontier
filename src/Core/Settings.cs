@@ -6,8 +6,8 @@ namespace NF;
 /// <summary>Player settings persisted in user://settings.cfg.</summary>
 public static class Settings
 {
-    public static int HudCompass = 0, Quality = 1, FpsLimit = 60, WindowMode = 0, TimeSpeed = 1, AutosaveMinutes = 10;
-    public static bool VSync = true, InvertY, PauseInMenus = true, PauseOnFocusLoss = true, MusicOn = true, ShowHints = true;
+    public static int TrailMode = 1, HudCompass = 0, Quality = 1, FpsLimit = 60, WindowMode = 0, TimeSpeed = 1, AutosaveMinutes = 10;
+    public static bool FogOfWar = true, VSync = true, InvertY, PauseInMenus = true, PauseOnFocusLoss = true, MusicOn = true, ShowHints = true;
     public static float Fov = 72, MouseSens = 1f, RenderScale = 1f;
     public static float VolMaster = 0.85f, VolMusic = 0.5f, VolSfx = 0.9f, VolAmb = 0.8f, VolUi = 0.7f;
     public static readonly float[] TimeSpeeds = { 0.2f, 0.4f, 0.8f, 1.6f };
@@ -26,6 +26,7 @@ public static class Settings
         PauseInMenus = (bool)c.GetValue("game", "pause_menus", PauseInMenus); PauseOnFocusLoss = (bool)c.GetValue("game", "pause_focus", PauseOnFocusLoss);
         AutosaveMinutes = (int)c.GetValue("game", "autosave", AutosaveMinutes); TimeSpeed = (int)c.GetValue("game", "time", TimeSpeed); ShowHints = (bool)c.GetValue("game", "hints", ShowHints);
         HudCompass = (int)c.GetValue("game", "hud_compass", HudCompass);
+        TrailMode = (int)c.GetValue("game", "trail", TrailMode); FogOfWar = (bool)c.GetValue("game", "fog", FogOfWar);
         ApplyGlobal();
     }
     public static void Save()
@@ -34,7 +35,7 @@ public static class Settings
         c.SetValue("gfx", "quality", Quality); c.SetValue("gfx", "fps", FpsLimit); c.SetValue("gfx", "window", WindowMode); c.SetValue("gfx", "vsync", VSync); c.SetValue("gfx", "fov", Fov); c.SetValue("gfx", "scale", RenderScale);
         c.SetValue("input", "sens", MouseSens); c.SetValue("input", "invert", InvertY);
         c.SetValue("audio", "master", VolMaster); c.SetValue("audio", "music", VolMusic); c.SetValue("audio", "sfx", VolSfx); c.SetValue("audio", "amb", VolAmb); c.SetValue("audio", "ui", VolUi); c.SetValue("audio", "music_on", MusicOn);
-        c.SetValue("game", "pause_menus", PauseInMenus); c.SetValue("game", "pause_focus", PauseOnFocusLoss); c.SetValue("game", "autosave", AutosaveMinutes); c.SetValue("game", "time", TimeSpeed); c.SetValue("game", "hints", ShowHints); c.SetValue("game", "hud_compass", HudCompass);
+        c.SetValue("game", "pause_menus", PauseInMenus); c.SetValue("game", "pause_focus", PauseOnFocusLoss); c.SetValue("game", "autosave", AutosaveMinutes); c.SetValue("game", "time", TimeSpeed); c.SetValue("game", "hints", ShowHints); c.SetValue("game", "hud_compass", HudCompass); c.SetValue("game", "trail", TrailMode); c.SetValue("game", "fog", FogOfWar);
         c.Save(Path);
     }
 

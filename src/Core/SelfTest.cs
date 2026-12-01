@@ -198,6 +198,8 @@ public partial class SelfTest : Node
             Ok("forage spots (summer)", true, spots.ToString());
             var spot = g.GetNode("Forage").FindChildren("*", "StaticBody3D", true, false).OfType<Interactable>().FirstOrDefault();
             if (spot != null) { int before = st.P.Inv.Sum(x => x.Count); Forage.Pick(spot); Ok("forage pick", st.P.Inv.Sum(x => x.Count) > before); }
+            Ok("fog of war revealed", Exploration.Fraction() > 0, $"{Exploration.Fraction() * 100:0.0}%");
+            Ok("trail crumbs", st.Trail.Count >= 6, (st.Trail.Count / 3).ToString());
             Wildlife.I.WolfChorus(P.GlobalPosition); Ok("wolf chorus", Wildlife.I.LastHowl.HasValue);
             st.Minutes += 300; await Frames(200);
             Ok("ravens/scavengers ran", true, $"carcasses {st.Carcasses.Count}");
@@ -207,7 +209,7 @@ public partial class SelfTest : Node
             int money = st.P.Money; int items = st.P.Inv.Count;
             SaveSystem.Save("selftest");
             var back = SaveSystem.Load("selftest");
-            Ok("save roundtrip", back != null && back.P.Money == money && back.P.Inv.Count == items && back.Carcasses.Count == st.Carcasses.Count, $"{back?.P.Money} {back?.P.Inv.Count}");
+            Ok("save roundtrip", back != null && back.P.Money == money && back.P.Inv.Count == items && back.Carcasses.Count == st.Carcasses.Count && back.Explored.SequenceEqual(st.Explored) && back.Trail.Count == st.Trail.Count, $"{back?.P.Money} {back?.P.Inv.Count}");
             SaveSystem.Delete("selftest");
             await Frames(1);
         });

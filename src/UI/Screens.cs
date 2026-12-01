@@ -95,7 +95,15 @@ public static partial class Ui
                     if (sel.Id == "batteries") A("Change flashlight batteries", () => { G.State.Flags.Remove("torch_dead"); sel.Count--; if (sel.Count <= 0) { P.Inv.Remove(sel); sel = null; } });
                     if (d?.Tool is "binoculars" or "rangefinder" or "camera" or "rod" or "caller") A("Hold in hands", () => { Player.I.SelectTool(sel.Id); });
                     if (d?.Tool is "tent" or "stove" or "lantern" or "crate" or "stand" or "snare" or "trap") A("Set up here", () => { GameWorld.I.Camping.Place(sel); sel = null; Close(s); });
-                    if (sel.Id == "cache_map") A("Read", () => { var poi = G.World.Pois.Where(pp => pp.Kind == PoiKind.SupplyCache && !G.State.Known.Contains(pp.Id)).OrderBy(pp => Hash.U(pp.Id, 3)).FirstOrDefault(); if (poi != null) { G.State.Known.Add(poi.Id); ShowDoc("Hand-drawn map", $"Crude pencil marks, a river, a ridge and an X.\n\nMarked on your map: {poi.Name} in {RegionInfo.Get(poi.Region).Name}."); } else ShowDoc("Hand-drawn map", "You already know every spot it shows."); sel.Count--; if (sel.Count <= 0) { P.Inv.Remove(sel); sel = null; } });
+                    if (sel.Id == "survey_map") A("Read", () =>
+                    {
+                        var pp = Player.I.GlobalPosition; var reg = G.World.RegionAt(pp.X, pp.Z);
+                        Exploration.RevealRegion(reg);
+                        int n = 0; foreach (var poi in G.World.Pois.Where(x => x.Region == reg && (x.Landmark || x.Kind is PoiKind.AbandonedVillage or PoiKind.Mine or PoiKind.RailwayStation))) if (G.State.Known.Add(poi.Id)) n++;
+                        sel.Count--; if (sel.Count <= 0) { P.Inv.Remove(sel); sel = null; }
+                        ShowDoc("Regional survey map", $"A faded 1970s survey sheet of {RegionInfo.Get(reg).Name}. You copy it onto your own map.\n\nRegion revealed; {n} landmarks and old sites marked.");
+                    });
+                    if (sel?.Id == "cache_map") A("Read", () => { var poi = G.World.Pois.Where(pp => pp.Kind == PoiKind.SupplyCache && !G.State.Known.Contains(pp.Id)).OrderBy(pp => Hash.U(pp.Id, 3)).FirstOrDefault(); if (poi != null) { G.State.Known.Add(poi.Id); ShowDoc("Hand-drawn map", $"Crude pencil marks, a river, a ridge and an X.\n\nMarked on your map: {poi.Name} in {RegionInfo.Get(poi.Region).Name}."); } else ShowDoc("Hand-drawn map", "You already know every spot it shows."); sel.Count--; if (sel.Count <= 0) { P.Inv.Remove(sel); sel = null; } });
                     if (w != null && sel.Ammo > 0) A("Unload", () => { Inv.Add(sel.AmmoType, sel.Ammo); sel.Ammo = 0; });
                     A("Drop", () => { DropItem(sel); sel = null; });
                 }

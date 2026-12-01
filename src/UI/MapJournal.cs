@@ -23,7 +23,8 @@ public partial class MapScreen : Control
         if (_tex == null && _render != null && _render.IsCompleted) _tex = ImageTexture.CreateFromImage(_render.Result);
         return _tex;
     }
-    public override void _Ready() { MouseFilter = MouseFilterEnum.Stop; var p = Player.I.GlobalPosition; _zoom = 2.2f; CenterOn(new Vector2(p.X, p.Z)); }
+    public override void _Ready() { MouseFilter = MouseFilterEnum.Stop; _zoom = 2.2f; }
+    bool _centered;
     float MapSize => MathF.Min(Size.X, Size.Y) * _zoom;
     Vector2 W2S(float x, float z) => _pan + new Vector2(x, z) / WorldMap.Size * MapSize;
     Vector2 S2W(Vector2 s) => (s - _pan) / MapSize * WorldMap.Size;
@@ -52,7 +53,7 @@ public partial class MapScreen : Control
         }
         if (e is InputEventMouseMotion mm) { if (_drag) { _pan += mm.Relative; } _hover = mm.Position; QueueRedraw(); }
     }
-    Vector2 _pressAt;
+    Vector2 _pressAt; ImageTexture _fog; int _fogVer = -1;
     void Clicked(Vector2 at)
     {
         var hit = G.State.Pins.FirstOrDefault(p => W2S(p.X, p.Z).DistanceTo(at) < 10);
@@ -64,11 +65,29 @@ public partial class MapScreen : Control
     public override void _Process(double delta) { if (_tex == null) QueueRedraw(); }
     public override void _Draw()
     {
+        if (!_centered && Size.X > 10) { var pp0 = Player.I.GlobalPosition; CenterOn(new Vector2(pp0.X, pp0.Z)); _centered = true; }
         var t = Tex(); var font = ThemeDB.FallbackFont;
         DrawRect(new Rect2(Vector2.Zero, Size), new Color("#cfc4a4"));
         if (t == null) { DrawString(font, Size / 2 - new Vector2(80, 0), "Drawing the map…", HorizontalAlignment.Left, -1, 20, Ui.Ink); return; }
         DrawTextureRect(t, new Rect2(_pan, new Vector2(MapSize, MapSize)), false);
         var st = G.State; var w = G.World;
+        if (Settings.FogOfWar)
+        {
+            if (_fog == null || _fogVer != Exploration.Version)
+            {
+                var img = Image.CreateEmpty(Exploration.Grid, Exploration.Grid, false, Image.Format.Rgba8);
+                var paper = new Color("#d9cfb2");
+                for (int j = 0; j < Exploration.Grid; j++) for (int i = 0; i < Exploration.Grid; i++) img.SetPixel(i, j, Exploration.Seen(i, j) ? new Color(0, 0, 0, 0) : new Color(paper.R, paper.G, paper.B, 0.72f));
+                if (_fog == null) _fog = ImageTexture.CreateFromImage(img); else _fog.Update(img);
+                _fogVer = Exploration.Version;
+            }
+            DrawTextureRect(_fog, new Rect2(_pan, new Vector2(MapSize, MapSize)), false);
+        }
+        foreach (var (a, b) in Exploration.TrailSegments())
+        {
+            var sa = W2S(a.X, a.Y); var sb = W2S(b.X, b.Y);
+            DrawLine(sa, sb, new Color(0.69f, 0.16f, 0.1f, 0.75f), 2);
+        }
         var ink = new Color("#2c2318"); string hoverText = null;
         // grid (km)
         for (int k = 1; k < 16; k++) { var a = W2S(k * 1024, 0); var b = W2S(k * 1024, WorldMap.Size); DrawLine(a, b, new Color(0.3f, 0.25f, 0.2f, 0.12f)); a = W2S(0, k * 1024); b = W2S(WorldMap.Size, k * 1024); DrawLine(a, b, new Color(0.3f, 0.25f, 0.2f, 0.12f)); }
@@ -116,7 +135,7 @@ public partial class MapScreen : Control
         float yaw = Player.I.Yaw; var f = new Vector2(-MathF.Sin(yaw), -MathF.Cos(yaw)); var rr = new Vector2(-f.Y, f.X);
         DrawColoredPolygon(new[] { ps + f * 11, ps - f * 6 + rr * 7, ps - f * 3, ps - f * 6 - rr * 7 }, new Color("#b02a1a"));
         // legend
-        DrawString(font, new Vector2(12, Size.Y - 14), "Wheel: zoom · Drag: pan · Click: drop a pin · Right click: waypoint · Squares: settlements · Dots: places you know · Diamonds: your pins", HorizontalAlignment.Left, -1, 14, ink);
+        DrawString(font, new Vector2(12, Size.Y - 14), $"Explored {Exploration.Fraction() * 100:0}% · " + "Wheel: zoom · Drag: pan · Click: drop a pin · Right click: waypoint · Squares: settlements · Dots: places you know · Diamonds: your pins", HorizontalAlignment.Left, -1, 14, ink);
         if (hoverText != null) { var box = new Rect2(_hover + new Vector2(14, 10), new Vector2(380, 54)); DrawRect(box, new Color("#f2ead2")); DrawRect(box, ink, false, 1); DrawMultilineString(font, box.Position + new Vector2(6, 18), hoverText, HorizontalAlignment.Left, 370, 14, -1, ink); }
     }
 }
