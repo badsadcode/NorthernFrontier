@@ -1,0 +1,628 @@
+[
+{
+"Id": "g_cabin1",
+"Title": "Hunting journal, torn",
+"Text": "14 Sept. Two roe at the forest edge before dawn, both shy. Wind wrong all morning. Moved the stand behind the birches — it sees the whole clearing now. If anyone reads this: the stand's still there, east of here, past the dead larch.",
+"Kinds": [
+"HuntingCabin",
+"TrapperCamp"
+],
+"Reveal": "HuntingStand",
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_cabin2",
+"Title": "Note on the table",
+"Text": "Gone to Kedrovka for salt and cartridges. Back by Sunday. Don't touch the pelmeni. — F.",
+"Kinds": [
+"HuntingCabin",
+"Homestead"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_cabin3",
+"Title": "Ledger of pelts",
+"Text": "Fox x4 (one bad), hare x11, lynx x1 (!!). Polyarny pays best for fox. Kedrovka for everything else. Never sell lynx to the Ozyorsk man, he's a thief with a nice smile.",
+"Kinds": [
+"HuntingCabin",
+"TrapperCamp"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_cabin4",
+"Title": "Postcard",
+"Text": "Greetings from the Black Sea! Grandad, it is so warm here the cat sleeps on the balcony. Are the wolves still singing at your place? We miss you. — Lena",
+"Kinds": [
+"HuntingCabin",
+"Homestead",
+"AbandonedVillage"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_cabin5",
+"Title": "Recipe for smoked grayling",
+"Text": "Gut, salt overnight, rinse. Alder chips only — never pine, it tastes like turpentine. Six hours of cold smoke. Hang high: the bears know the smell better than you do.",
+"Kinds": [
+"FishingHut",
+"HuntingCabin",
+"TrapperCamp"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_cabin6",
+"Title": "Bear warning",
+"Text": "THE BIG ONE IS BACK. Tore the meat shed open twice. If you come up here: carry the slug shells, make noise on the trail, and don't sleep with fish in the cabin.",
+"Kinds": [
+"HuntingCabin",
+"MountainShelter",
+"TrapperCamp"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_fish1",
+"Title": "Fishing notes",
+"Text": "Pike hit spinners in the reeds at dusk. Grayling rise to flies where the river runs fast and shallow. Char only in the cold lakes up north. Taimen? My grandfather swore one took a duckling off the surface. I believe him.",
+"Kinds": [
+"FishingHut"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_fish2",
+"Title": "Ice fishing diary",
+"Text": "Auger blade dull again. Hole froze over twice while I drank tea. Six perch, one pike. A fox watched me the whole afternoon, waiting for the guts. Honest work, both of us.",
+"Kinds": [
+"FishingHut"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_tower1",
+"Title": "Fire lookout log",
+"Text": "Smoke sighted NE, 0740, maybe a camp. Cleared by noon. Elk crossing the logging road at 1830 — big bull, at least fourteen points. Radio still dead.",
+"Kinds": [
+"FirewatchTower",
+"ObservationTower"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_tower2",
+"Title": "Scratched into the railing",
+"Text": "FROM HERE YOU CAN SEE THE LAKE IF THE FOG LIFTS. IT NEVER LIFTS. — V.T. 1987",
+"Kinds": [
+"FirewatchTower",
+"ObservationTower",
+"RadioTower"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_rail1",
+"Title": "Station timetable",
+"Text": "Train No. 47: Razyezd → the coast, Tuesdays and Fridays. (Someone has crossed out every line and written: 'NOT SINCE 1996'.)",
+"Kinds": [
+"RailwayStation",
+"AbandonedTrain"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_rail2",
+"Title": "Conductor's note",
+"Text": "Wagon 6: unaccompanied cargo, sealed, Cooperative stamp. Do not unload at stations without the inspector. (The seal on the floor is broken.)",
+"Kinds": [
+"AbandonedTrain",
+"RailwayStation"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_mil1",
+"Title": "Duty roster",
+"Text": "Post 3 — Sergeant Lebedev. Note: Lebedev again found asleep at post, again 'checking the perimeter for bears'. Recommend transfer to the kitchen. The bears recommend the kitchen too.",
+"Kinds": [
+"MilitaryBase",
+"Bunker"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_mil2",
+"Title": "Inventory sheet",
+"Text": "Gas masks: 140 (should be 200). Blankets: 80 (should be 120). Vodka: 0 (should be 0, but explain the empty crates in hangar 2).",
+"Kinds": [
+"MilitaryBase",
+"Bunker"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_fac1",
+"Title": "Workers' newspaper",
+"Text": "PLAN EXCEEDED BY 112%! Comrade Ivanova's brigade sets a new record in plywood. Next month's target: 130%. (Someone has added in pencil: 'and then what?')",
+"Kinds": [
+"Factory",
+"AbandonedVillage"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_fac2",
+"Title": "Shift foreman's memo",
+"Text": "Boiler 2 is leaking again. If you value your eyebrows, do not stand near it. Repair crew 'expected next week' since March.",
+"Kinds": [
+"Factory",
+"FuelDepot"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_vil1",
+"Title": "Letter from a daughter",
+"Text": "Mama, the flat in Novosibirsk is small but warm. Please come before winter. The village is empty now, you said so yourself. Bring the icon. Leave the goat. Love, Masha.",
+"Kinds": [
+"AbandonedVillage",
+"Homestead",
+"Cemetery"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_vil2",
+"Title": "School exercise book",
+"Text": "'My Village' by Kolya, class 3. In my village there are 40 houses, a shop, a club and a tractor that does not work. My papa hunts. When I grow up I will drive the tractor and make it work.",
+"Kinds": [
+"AbandonedVillage"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_vil3",
+"Title": "Club poster",
+"Text": "DANCE! Saturday 20:00. Live music: the Logging Camp Accordion Trio. Bring your own chair.",
+"Kinds": [
+"AbandonedVillage",
+"Ruin"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_wx1",
+"Title": "Weather station log",
+"Text": "-41°C at 0600. Wind NW 18 m/s. Instruments iced. Barometer falling fast — blizzard by evening. Restocked the shelter on the pass with firewood.",
+"Kinds": [
+"WeatherStation",
+"ResearchStation"
+],
+"Reveal": "MountainShelter",
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_wx2",
+"Title": "Aurora notes",
+"Text": "Third clear night in a row. Green curtains overhead from 2300 to 0200, a red edge at the top I have never seen before. Didn't sleep. Didn't want to.",
+"Kinds": [
+"WeatherStation",
+"ResearchStation",
+"RadioTower"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_band1",
+"Title": "Jackal's note",
+"Text": "Boss says no more robbing hunters near Kedrovka, the militia's watching the road. Black Pine is ours. Anyone else in Black Pine pays the toll.",
+"Kinds": [
+"BanditHideout"
+],
+"Reveal": "BanditHideout",
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_band2",
+"Title": "Card game tally",
+"Text": "Sasha owes 4000. Sasha owes 6000. Sasha owes everything. Sasha has left (with the truck).",
+"Kinds": [
+"BanditHideout",
+"WreckedVehicle"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_wreck1",
+"Title": "Driver's logbook",
+"Text": "Fuel for Lesnoy, 400 L. Road washed out near the river again. Took the old track instead. If this truck gets stuck I'm walking to Ozyorsk and quitting.",
+"Kinds": [
+"WreckedVehicle"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_wreck2",
+"Title": "Child's drawing",
+"Text": "A green truck, a big brown bear, and a stick figure waving. Written underneath: 'Papa's work'.",
+"Kinds": [
+"WreckedVehicle",
+"Homestead"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_mine1",
+"Title": "Mine safety board",
+"Text": "DAYS WITHOUT ACCIDENT: 0 (the zero is painted, not chalked).",
+"Kinds": [
+"Mine"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_cache1",
+"Title": "Rough map",
+"Text": "A circle drawn around a rock shaped like a bear's head, near a hunting stand. 'Under the flat stone, the good stuff. Tell nobody, Grisha.'",
+"Kinds": [
+"HuntingCabin",
+"TrapperCamp",
+"BanditHideout",
+"AbandonedVillage"
+],
+"Reveal": "SupplyCache",
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_cache2",
+"Title": "Smuggler's scrap",
+"Text": "Second drop: the old stump by the hunting stand, three hundred steps from the track. Knock twice. (It's a stump. Don't knock.)",
+"Kinds": [
+"BanditHideout",
+"WreckedVehicle",
+"FuelDepot"
+],
+"Reveal": "SupplyCache",
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_cave1",
+"Title": "Charcoal drawing on rock",
+"Text": "Little figures with spears around a big shape with horns. Someone, very long ago, has been here hungry too.",
+"Kinds": [
+"Cave"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_cem1",
+"Title": "Grave inscription",
+"Text": "Here lies Pyotr Ilyich Gromov, hunter. He fed the village through three hard winters. 'The forest was his church.'",
+"Kinds": [
+"Cemetery"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_home1",
+"Title": "Homesteader's plan",
+"Text": "Fix the roof before snow. New stove (Ozyorsk, 3000?). Fence for the goats. Dig the cellar deeper. Teach Vanya to shoot. Marry Dasha (ask her first).",
+"Kinds": [
+"Homestead"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_radio1",
+"Title": "Radio operator's pad",
+"Text": "...repeat, repeat: road to Perevalnoye blocked by slide at km 14. Highland folk going round by the old pass. Over.",
+"Kinds": [
+"RadioTower",
+"WeatherStation"
+],
+"Reveal": "WeatherStation",
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_log1",
+"Title": "Logging contract",
+"Text": "Northern Timber Company — quota for sector 7: 12,000 m³. Do not cut the cedars along the river; the Association will skin us alive. (Signed, illegibly.)",
+"Kinds": [
+"LoggingCamp"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "g_log2",
+"Title": "Accident report",
+"Text": "Skidder rolled on the slope. Driver unhurt, says the brakes 'just quit'. Mechanic says the driver 'just quit' being sober.",
+"Kinds": [
+"LoggingCamp"
+],
+"Reveal": null,
+"Mystery": null,
+"Stage": 0,
+"Final": false
+},
+{
+"Id": "m_zarya1",
+"Title": "Pavel's journal (Zarya)",
+"Text": "The mine paid us in promises for two years. In the last spring they brought the payroll up from Ozyorsk — real money, a strongbox — and then the shaft flooded the same week. Foreman Gusev took the box down himself. Nobody saw it come back up. I've been thinking about that box for twenty years.",
+"Kinds": [
+"HuntingCabin",
+"MountainShelter"
+],
+"Reveal": "Mine",
+"Mystery": "zarya",
+"Stage": 1,
+"Final": false
+},
+{
+"Id": "m_zarya2",
+"Title": "Foreman Gusev's note",
+"Text": "If you are reading this you got further than the inspectors. The box is not here. I couldn't leave it in water. I carried it out at night to the old army bunker below the ridge — the one we were told didn't exist. God forgive me, the men never got paid.",
+"Kinds": [
+"Mine"
+],
+"Reveal": "Bunker",
+"Mystery": "zarya",
+"Stage": 2,
+"Final": false
+},
+{
+"Id": "m_zarya3",
+"Title": "Strongbox",
+"Text": "A rusted strongbox wrapped in an oilcloth. Tied to it: 'For the families of shift 3.' The money inside is decades out of circulation — but the gold isn't.",
+"Kinds": [
+"Bunker"
+],
+"Reveal": null,
+"Mystery": "zarya",
+"Stage": 3,
+"Final": true
+},
+{
+"Id": "m_vostok1",
+"Title": "Radio log — last transmission",
+"Text": "...Vostok here, all four of us fine, readings off the scale again tonight. Dr. Arkhipova insists on moving the instruments to the permafrost station. We go at first light. If you don't hear from us, it's the batteries. Vostok out.",
+"Kinds": [
+"RadioTower"
+],
+"Reveal": "WeatherStation",
+"Mystery": "vostok",
+"Stage": 1,
+"Final": false
+},
+{
+"Id": "m_vostok2",
+"Title": "Dr. Arkhipova's diary",
+"Text": "The magnetometer goes mad whenever the aurora turns red. Not a fault — the whole territory hums. We're taking everything to the research station. Whoever finds this: the spare kit is in the crate there. Use it. Stay warm.",
+"Kinds": [
+"WeatherStation"
+],
+"Reveal": "ResearchStation",
+"Mystery": "vostok",
+"Stage": 2,
+"Final": false
+},
+{
+"Id": "m_vostok3",
+"Title": "Final report, unsent",
+"Text": "Conclusion: nothing supernatural. Just the sky, and us, very small under it. We're walking out to Perevalnoye. Leaving our cold-weather kit and the station rifle for whoever comes next. — A.A.",
+"Kinds": [
+"ResearchStation"
+],
+"Reveal": null,
+"Mystery": "vostok",
+"Stage": 3,
+"Final": true
+},
+{
+"Id": "m_ledger1",
+"Title": "Jackals' ledger",
+"Text": "Cooperative payroll, Ozyorsk–Polyarny convoy: TAKEN. Hidden in wagon 6 of the stuck train by the line. Do not tell the boss how much.",
+"Kinds": [
+"BanditHideout"
+],
+"Reveal": "AbandonedTrain",
+"Mystery": "ledger",
+"Stage": 1,
+"Final": false
+},
+{
+"Id": "m_ledger2",
+"Title": "Note in wagon 6",
+"Text": "Moved it. Militia sniffing around the train. Fuel depot by the road — in the dry tank, under the tarp. — K.",
+"Kinds": [
+"AbandonedTrain"
+],
+"Reveal": "FuelDepot",
+"Mystery": "ledger",
+"Stage": 2,
+"Final": false
+},
+{
+"Id": "m_ledger3",
+"Title": "The stolen payroll",
+"Text": "A canvas sack with the Cooperative's seal. Inside: bundles of rubles and a list of every village that went without pay that winter. Someone in Ozyorsk would be very glad to see this.",
+"Kinds": [
+"FuelDepot"
+],
+"Reveal": null,
+"Mystery": "ledger",
+"Stage": 3,
+"Final": true
+},
+{
+"Id": "m_anfisa1",
+"Title": "Anfisa's letter",
+"Text": "My dear Grigory, I watched your boat from the hill until it was a dot. The ice is coming early. Promise me you will fish from the hut and not go out on the black water. I'll wait at our place by the birches. — Your Anfisa",
+"Kinds": [
+"Homestead"
+],
+"Reveal": "FishingHut",
+"Mystery": "anfisa",
+"Stage": 1,
+"Final": false
+},
+{
+"Id": "m_anfisa2",
+"Title": "Grigory's last note",
+"Text": "Anfisa — the hut is warm, the fish are biting, I'm a lucky man. One more night. If the weather turns I'll walk home by the cemetery road. Kiss the dog for me.",
+"Kinds": [
+"FishingHut"
+],
+"Reveal": "Cemetery",
+"Mystery": "anfisa",
+"Stage": 2,
+"Final": false
+},
+{
+"Id": "m_anfisa3",
+"Title": "Two names on one stone",
+"Text": "Grigory and Anfisa Sorokin. Below, carved later in a shaky hand: 'She waited forty years and then she didn't have to.' Someone has left a ring on the stone.",
+"Kinds": [
+"Cemetery"
+],
+"Reveal": null,
+"Mystery": "anfisa",
+"Stage": 3,
+"Final": true
+},
+{
+"Id": "m_stag1",
+"Title": "Old hunter's journal",
+"Text": "The Royal Stag again — I'd know those antlers anywhere, twenty points if it's one. He comes down to the lakes at the very first light, always from the north, always into the wind. I'm too old to chase him now.",
+"Kinds": [
+"HuntingCabin",
+"ObservationTower"
+],
+"Reveal": null,
+"Mystery": "stag",
+"Stage": 1,
+"Final": true
+},
+{
+"Id": "m_wolf1",
+"Title": "Herder's warning",
+"Text": "A black wolf leads the Black Pine pack. Bigger than the rest, clever as a man. Took three reindeer from our winter herd. If you hunt him, hunt at night, and bring friends you trust.",
+"Kinds": [
+"TrapperCamp",
+"HuntingCabin",
+"BanditHideout"
+],
+"Reveal": null,
+"Mystery": "blackwolf",
+"Stage": 1,
+"Final": true
+},
+{
+"Id": "m_bear1",
+"Title": "Miner's tale",
+"Text": "Ivan the Grey has walked Iron Ridge longer than the mine has been closed. A silver back, half an ear gone. He's not mean — he just doesn't move for anybody.",
+"Kinds": [
+"Mine",
+"MountainShelter",
+"HuntingCabin"
+],
+"Reveal": null,
+"Mystery": "ivan",
+"Stage": 1,
+"Final": true
+}
+]

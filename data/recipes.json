@@ -1,0 +1,596 @@
+[
+{
+"Id": "bandage_cloth",
+"Name": "Bandage",
+"Station": "hands",
+"In": [
+{
+"Id": "cloth",
+"N": 2
+}
+],
+"Out": "bandage",
+"N": 1,
+"Minutes": 5,
+"Skill": "survival",
+"Tool": null,
+"Desc": ""
+},
+{
+"Id": "snare_wire",
+"Name": "Wire snare",
+"Station": "hands",
+"In": [
+{
+"Id": "copper_wire",
+"N": 1
+}
+],
+"Out": "snare",
+"N": 2,
+"Minutes": 15,
+"Skill": "crafting",
+"Tool": null,
+"Desc": ""
+},
+{
+"Id": "sticks_planks",
+"Name": "Kindling from planks",
+"Station": "hands",
+"In": [
+{
+"Id": "planks",
+"N": 1
+}
+],
+"Out": "sticks",
+"N": 6,
+"Minutes": 10,
+"Skill": "survival",
+"Tool": "knife",
+"Desc": ""
+},
+{
+"Id": "firewood_planks",
+"Name": "Firewood from planks",
+"Station": "hands",
+"In": [
+{
+"Id": "planks",
+"N": 1
+}
+],
+"Out": "firewood",
+"N": 2,
+"Minutes": 15,
+"Skill": "survival",
+"Tool": "hatchet",
+"Desc": ""
+},
+{
+"Id": "tea_brew",
+"Name": "Brew tea",
+"Station": "fire",
+"In": [
+{
+"Id": "tea",
+"N": 1
+},
+{
+"Id": "water_bottle",
+"N": 1
+}
+],
+"Out": "tea_hot",
+"N": 1,
+"Minutes": 10,
+"Skill": "survival",
+"Tool": null,
+"Desc": "Needs a cooking pot."
+},
+{
+"Id": "coffee_brew",
+"Name": "Brew coffee",
+"Station": "fire",
+"In": [
+{
+"Id": "coffee",
+"N": 1
+},
+{
+"Id": "water_bottle",
+"N": 1
+}
+],
+"Out": "coffee_hot",
+"N": 1,
+"Minutes": 10,
+"Skill": "survival",
+"Tool": null,
+"Desc": ""
+},
+{
+"Id": "leather",
+"Name": "Tan a hide into leather",
+"Station": "workbench",
+"In": [
+{
+"Id": "hide_deer",
+"N": 1
+},
+{
+"Id": "fat",
+"N": 1
+}
+],
+"Out": "leather",
+"N": 2,
+"Minutes": 90,
+"Skill": "crafting",
+"Tool": null,
+"Desc": ""
+},
+{
+"Id": "leather_boar",
+"Name": "Tan boar hide into leather",
+"Station": "workbench",
+"In": [
+{
+"Id": "hide_boar",
+"N": 1
+},
+{
+"Id": "fat",
+"N": 1
+}
+],
+"Out": "leather",
+"N": 2,
+"Minutes": 90,
+"Skill": "crafting",
+"Tool": null,
+"Desc": ""
+},
+{
+"Id": "leather_moose",
+"Name": "Tan moose hide into leather",
+"Station": "workbench",
+"In": [
+{
+"Id": "hide_moose",
+"N": 1
+},
+{
+"Id": "fat",
+"N": 2
+}
+],
+"Out": "leather",
+"N": 4,
+"Minutes": 120,
+"Skill": "crafting",
+"Tool": null,
+"Desc": ""
+},
+{
+"Id": "mittens",
+"Name": "Fur mittens",
+"Station": "workbench",
+"In": [
+{
+"Id": "fur_hare",
+"N": 2
+},
+{
+"Id": "leather",
+"N": 1
+}
+],
+"Out": "mittens_fur",
+"N": 1,
+"Minutes": 90,
+"Skill": "crafting",
+"Tool": "knife",
+"Desc": ""
+},
+{
+"Id": "ushanka",
+"Name": "Ushanka",
+"Station": "workbench",
+"In": [
+{
+"Id": "fur_fox",
+"N": 1
+},
+{
+"Id": "leather",
+"N": 1
+},
+{
+"Id": "cloth",
+"N": 2
+}
+],
+"Out": "ushanka",
+"N": 1,
+"Minutes": 120,
+"Skill": "crafting",
+"Tool": "knife",
+"Desc": ""
+},
+{
+"Id": "coat_sheep",
+"Name": "Fur-lined coat",
+"Station": "workbench",
+"In": [
+{
+"Id": "hide_reindeer",
+"N": 2
+},
+{
+"Id": "leather",
+"N": 2
+},
+{
+"Id": "cloth",
+"N": 3
+}
+],
+"Out": "coat_sheepskin",
+"N": 1,
+"Minutes": 240,
+"Skill": "crafting",
+"Tool": "knife",
+"Desc": ""
+},
+{
+"Id": "valenki",
+"Name": "Felt boots",
+"Station": "workbench",
+"In": [
+{
+"Id": "fur_wolf",
+"N": 1
+},
+{
+"Id": "leather",
+"N": 2
+},
+{
+"Id": "cloth",
+"N": 4
+}
+],
+"Out": "valenki",
+"N": 1,
+"Minutes": 180,
+"Skill": "crafting",
+"Tool": "knife",
+"Desc": ""
+},
+{
+"Id": "ghillie",
+"Name": "Ghillie wrap",
+"Station": "workbench",
+"In": [
+{
+"Id": "cloth",
+"N": 6
+},
+{
+"Id": "rope",
+"N": 1
+}
+],
+"Out": "ghillie",
+"N": 1,
+"Minutes": 150,
+"Skill": "crafting",
+"Tool": null,
+"Desc": ""
+},
+{
+"Id": "bedroll",
+"Name": "Sleeping bag",
+"Station": "workbench",
+"In": [
+{
+"Id": "hide_bear",
+"N": 1
+},
+{
+"Id": "cloth",
+"N": 3
+}
+],
+"Out": "bedroll",
+"N": 1,
+"Minutes": 120,
+"Skill": "crafting",
+"Tool": null,
+"Desc": ""
+},
+{
+"Id": "arrows",
+"Name": "Arrows ×4",
+"Station": "workbench",
+"In": [
+{
+"Id": "planks",
+"N": 1
+},
+{
+"Id": "feathers",
+"N": 4
+},
+{
+"Id": "scrap_metal",
+"N": 1
+}
+],
+"Out": "arrow",
+"N": 4,
+"Minutes": 60,
+"Skill": "crafting",
+"Tool": "knife",
+"Desc": ""
+},
+{
+"Id": "bolts",
+"Name": "Crossbow bolts ×4",
+"Station": "workbench",
+"In": [
+{
+"Id": "planks",
+"N": 1
+},
+{
+"Id": "feathers",
+"N": 3
+},
+{
+"Id": "scrap_metal",
+"N": 1
+}
+],
+"Out": "bolt",
+"N": 4,
+"Minutes": 60,
+"Skill": "crafting",
+"Tool": "knife",
+"Desc": ""
+},
+{
+"Id": "ammo_mosin",
+"Name": "7.62×54R ×10 (reload)",
+"Station": "workbench",
+"In": [
+{
+"Id": "brass",
+"N": 10
+},
+{
+"Id": "powder",
+"N": 1
+},
+{
+"Id": "primers",
+"N": 10
+},
+{
+"Id": "lead",
+"N": 4
+}
+],
+"Out": "ammo_762x54r",
+"N": 10,
+"Minutes": 60,
+"Skill": "crafting",
+"Tool": null,
+"Desc": ""
+},
+{
+"Id": "ammo_308",
+"Name": "Reload .308 ×10",
+"Station": "workbench",
+"In": [
+{
+"Id": "brass",
+"N": 10
+},
+{
+"Id": "powder",
+"N": 1
+},
+{
+"Id": "primers",
+"N": 10
+},
+{
+"Id": "lead",
+"N": 4
+}
+],
+"Out": "ammo_308",
+"N": 10,
+"Minutes": 60,
+"Skill": "crafting",
+"Tool": null,
+"Desc": ""
+},
+{
+"Id": "ammo_buck",
+"Name": "Reload 12 ga buckshot ×10",
+"Station": "workbench",
+"In": [
+{
+"Id": "brass",
+"N": 10
+},
+{
+"Id": "powder",
+"N": 1
+},
+{
+"Id": "primers",
+"N": 10
+},
+{
+"Id": "lead",
+"N": 6
+}
+],
+"Out": "ammo_12_buck",
+"N": 10,
+"Minutes": 60,
+"Skill": "crafting",
+"Tool": null,
+"Desc": ""
+},
+{
+"Id": "ammo_slug",
+"Name": "Reload 12 ga slugs ×10",
+"Station": "workbench",
+"In": [
+{
+"Id": "brass",
+"N": 10
+},
+{
+"Id": "powder",
+"N": 1
+},
+{
+"Id": "primers",
+"N": 10
+},
+{
+"Id": "lead",
+"N": 8
+}
+],
+"Out": "ammo_12_slug",
+"N": 10,
+"Minutes": 60,
+"Skill": "crafting",
+"Tool": null,
+"Desc": ""
+},
+{
+"Id": "ammo_bird",
+"Name": "Reload 12 ga birdshot ×10",
+"Station": "workbench",
+"In": [
+{
+"Id": "brass",
+"N": 10
+},
+{
+"Id": "powder",
+"N": 1
+},
+{
+"Id": "primers",
+"N": 10
+},
+{
+"Id": "lead",
+"N": 3
+}
+],
+"Out": "ammo_12_bird",
+"N": 10,
+"Minutes": 50,
+"Skill": "crafting",
+"Tool": null,
+"Desc": ""
+},
+{
+"Id": "trap",
+"Name": "Foothold trap",
+"Station": "workbench",
+"In": [
+{
+"Id": "scrap_metal",
+"N": 3
+},
+{
+"Id": "mech_parts",
+"N": 1
+}
+],
+"Out": "trap_foothold",
+"N": 1,
+"Minutes": 90,
+"Skill": "crafting",
+"Tool": null,
+"Desc": ""
+},
+{
+"Id": "crate",
+"Name": "Storage crate",
+"Station": "workbench",
+"In": [
+{
+"Id": "planks",
+"N": 3
+},
+{
+"Id": "nails",
+"N": 1
+}
+],
+"Out": "storage_box",
+"N": 1,
+"Minutes": 60,
+"Skill": "crafting",
+"Tool": null,
+"Desc": ""
+},
+{
+"Id": "stand",
+"Name": "Portable tree stand",
+"Station": "workbench",
+"In": [
+{
+"Id": "planks",
+"N": 4
+},
+{
+"Id": "nails",
+"N": 2
+},
+{
+"Id": "rope",
+"N": 1
+}
+],
+"Out": "tree_stand",
+"N": 1,
+"Minutes": 150,
+"Skill": "crafting",
+"Tool": null,
+"Desc": ""
+},
+{
+"Id": "smoked_fat",
+"Name": "Render fat into candles",
+"Station": "workbench",
+"In": [
+{
+"Id": "fat",
+"N": 3
+},
+{
+"Id": "cloth",
+"N": 1
+}
+],
+"Out": "kerosene",
+"N": 1,
+"Minutes": 40,
+"Skill": "crafting",
+"Tool": null,
+"Desc": "Close enough for a lantern."
+}
+]

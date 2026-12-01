@@ -20,6 +20,14 @@ public class ItemStack
     public ItemStack Clone() { var s = (ItemStack)MemberwiseClone(); if (Mods != null) s.Mods = new List<string>(Mods); return s; }
 }
 
+public class CarcassState
+{
+    public string Id, Species; public float Weight, X, Y, Z, Yaw; public float MeatLeft; public bool HideTaken, TrophyTaken; public int FatLeft;
+    public double Died; public bool Legendary; public float Score; public string Name; public bool Player = true;
+}
+
+public class TrapState { public string Id, Kind; public float X, Y, Z; public double Placed, Checked; public string Caught; }
+
 public class CampState
 {
     public string Id; public float X, Y, Z, Yaw;
@@ -124,6 +132,8 @@ public class GameState
     public HashSet<int> Known = new();                     // POI ids marked on the map (maps, rumours)
     public HashSet<int> VisitedTowns = new();
     public List<CampState> Camps = new();
+    public List<TrapState> Traps = new();
+    public List<string> Stands = new();                    // "x,y,z,yaw" of placed tree stands
     public Dictionary<string, PropertyState> Props = new();
     public string HomeId = "";
     public List<ContractState> Contracts = new();
@@ -143,6 +153,7 @@ public class GameState
     public HashSet<string> DeadNpcs = new();
     public Dictionary<string, double> Cooldowns = new();
     public DogState Dog = new();
+    public List<CarcassState> Carcasses = new();
     public List<VehicleState> Vehicles = new();
     public Dictionary<string, int> Stats = new();
     public HashSet<int> Photos = new();                    // POIs / species photographed (hashes)
