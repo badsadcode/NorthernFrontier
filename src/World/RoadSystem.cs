@@ -50,7 +50,7 @@ public partial class RoadSystem : Node3D
                 float u0 = -half + l * (2 * half / lanes), u1 = u0 + 2 * half / lanes;
                 var c = (l == 1 || l == 2) && r.Kind == RoadKind.Road ? road : (l == 0 || l == 3) ? rut.Lightened(0.05f) : rut;
                 if (r.Kind == RoadKind.Track) c = l is 0 or 3 ? rut : road.Lightened(0.08f);
-                k.Quad(G2(a + sa * u0), G2(b + sb * u0), G2(b + sb * u1), G2(a + sa * u1), c);
+                k.Quad(G2(a + sa * u1), G2(b + sb * u1), G2(b + sb * u0), G2(a + sa * u0), c);
             }
         }
     }

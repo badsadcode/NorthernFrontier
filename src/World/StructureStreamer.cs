@@ -46,6 +46,7 @@ public partial class StructureStreamer : Node3D
             if (d < range && !_built.ContainsKey(k) && budget-- > 0) Build(k, () => StructureBuilder.BuildPoi(poi, w), null, poi);
             else if (d > range + 150 && _built.ContainsKey(k)) Unbuild(k);
         }
+        StructureBuilder.SetNight(GameWorld.I != null ? 1f - GameWorld.I.Sky.Daylight : 0f);
         // night lights follow the sun
         bool night = GameWorld.I != null && GameWorld.I.Sky.Daylight < 0.45f;
         if (night != _lights) { _lights = night; foreach (var n in GetTree().GetNodesInGroup("night_light")) if (n is Light3D l) l.Visible = night; }

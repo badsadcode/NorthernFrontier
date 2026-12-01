@@ -458,7 +458,7 @@ public partial class Player : CharacterBody3D, IShootable
         for (int i = 0; i < pellets; i++)
         {
             float s = (pellets > 1 ? ad.Spread : spread) * MathF.PI / 180f;
-            var d = aimDir.Rotated(Cam.GlobalBasis.X, rng.Gauss() * s * 0.5f).Rotated(Cam.GlobalBasis.Y, rng.Gauss() * s * 0.5f).Normalized();
+            var d = aimDir.Rotated(Cam.GlobalBasis.X.Normalized(), rng.Gauss() * s * 0.5f).Rotated(Cam.GlobalBasis.Y.Normalized(), rng.Gauss() * s * 0.5f).Normalized();
             Ballistics.I.Fire(origin, d, vel, ad.Energy * w.Damage * (w.IsBow ? power : 1), ad.Class, ammoId, this, w.IsBow || w.Kind == "bow", ad.Flare);
         }
         held.Cond = MathF.Max(0, held.Cond - 0.0015f);

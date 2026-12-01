@@ -42,7 +42,7 @@ public partial class Main : Node
         _gen = Task.Run(() => WorldGen.Generate());
         Ui.Init(this);
         int ai = Array.IndexOf(args, "--autoplay");
-        if (ai >= 0) { NewGame("Tester", "", "hunter", 1); AutoShots(args); return; }
+        if (ai >= 0) { NewGame("Tester", "", "hunter", 1); AutoShots(args); if (Array.IndexOf(args, "--selftest") >= 0) { var t = new SelfTest(); AddChild(t); t.Run(); } if (Array.IndexOf(args, "--perf") >= 0) { var t = new SelfTest(); AddChild(t); t.Perf(); } return; }
         Ui.MainMenu();
     }
 
@@ -59,6 +59,8 @@ public partial class Main : Node
             while (Time.GetTicksMsec() / 1000.0 - t0 < t) await ToSignal(GetTree().CreateTimer(0.2), SceneTreeTimer.SignalName.Timeout);
             if (_game?.Player != null)
             {
+                if (Array.IndexOf(args, "--day") >= 0 && n == 0) { G.State.Minutes = Arg("--day", 0, 1) * 1440 + G.State.Minutes % 1440; _game.ApplySeason(true); }
+                if (Array.IndexOf(args, "--weather") >= 0 && n == 0) { G.State.Weather.Kind = G.State.Weather.Next = (int)Arg("--weather", 0, 0); G.State.Weather.Until = G.State.Minutes + 999; G.State.Weather.Blend = 1; }
                 if (Array.IndexOf(args, "--hour") >= 0 && n == 0) { G.State.Minutes = Math.Floor(G.State.Minutes / 1440) * 1440 + Arg("--hour", 0, 10) * 60; }
                 if (Array.IndexOf(args, "--tp") >= 0 && n == 0) { float x = Arg("--tp", 0, 0), z = Arg("--tp", 1, 0); _game.Player.Teleport(new Vector3(x, G.World.GroundHeight(x, z) + 0.5f, z), _game.Player.Yaw); }
                 if (Array.IndexOf(args, "--look") >= 0) { _game.Player.Yaw = Arg("--look", 0, 0) * MathF.PI / 180; _game.Player.Pitch = Arg("--look", 1, 0) * MathF.PI / 180; }

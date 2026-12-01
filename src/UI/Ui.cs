@@ -15,6 +15,12 @@ public static partial class Ui
     static readonly List<Control> _stack = new();
     static Control _loading; static Func<string> _loadingText; static Label _loadingLabel;
     public static bool IsOpen => _stack.Count > 0;
+    public static ulong LastClose;
+    static void UpdatePause()
+    {
+        var tree = Root?.GetTree(); if (tree == null) return;
+        tree.Paused = _stack.Count > 0 && GameWorld.I != null && GameWorld.I.Ready && Settings.PauseInMenus;
+    }
     public static readonly Color Paper = new("#e9e0c7"), PaperDark = new("#d8cba8"), Ink = new("#2c2318"), Faded = new("#7d6f57"), Rust = new("#8e3b22"), Olive = new("#4d5a31"), Good = new("#3f6b2c"), Bad = new("#9a2a1a");
 
     public static void Init(Node host)
@@ -78,6 +84,7 @@ public static partial class Ui
         _stack.Add(screen);
         Input.MouseMode = Input.MouseModeEnum.Visible;
         Audio.Play("ui_open", -8);
+        UpdatePause();
         return screen;
     }
     public static void Close(Control screen)
@@ -86,6 +93,8 @@ public static partial class Ui
         _stack.Remove(screen);
         if (GodotObject.IsInstanceValid(screen)) screen.QueueFree();
         Audio.Play("ui_close", -10);
+        LastClose = Godot.Time.GetTicksMsec();
+        UpdatePause();
         if (_stack.Count == 0 && GameWorld.I != null && GameWorld.I.Ready && !(GameWorld.I.Player?.Dead ?? true)) Input.MouseMode = Input.MouseModeEnum.Captured;
     }
     public static void CloseTop() { if (_stack.Count > 0) Close(_stack[^1]); }

@@ -84,7 +84,7 @@ public partial class GameWorld : Node3D
         float dt = (float)delta;
         var st = G.State;
         bool uiPause = Ui.IsOpen && Settings.PauseInMenus || Paused;
-        Player.ControlsLocked = Ui.IsOpen || Player.InVehicle && false;
+        Player.ControlsLocked = Ui.IsOpen || Time.GetTicksMsec() - Ui.LastClose < 250;
         if (!uiPause && !Player.Dead)
         {
             double gm = dt * GameMinutesPerSecond;
@@ -444,6 +444,8 @@ public partial class GameWorld : Node3D
         if (e.IsActionPressed("quicksave")) { if (Player.Dead) return; SaveSystem.Save("quicksave"); Notify("Quick saved.", false); }
         if (e.IsActionPressed("quickload")) { if (SaveSystem.Exists("quicksave")) Main.I.LoadGame("quicksave"); }
         if (Ui.IsOpen || Player.Dead) return;
+        bool any = e.IsActionPressed("pause") || e.IsActionPressed("inventory") || e.IsActionPressed("map") || e.IsActionPressed("journal") || e.IsActionPressed("craft") || e.IsActionPressed("camp") || e.IsActionPressed("rest") || e.IsActionPressed("help");
+        if (any) GetViewport().SetInputAsHandled();
         if (e.IsActionPressed("pause")) Ui.OpenPause();
         else if (e.IsActionPressed("inventory")) Ui.OpenInventory();
         else if (e.IsActionPressed("map")) Ui.OpenMap();

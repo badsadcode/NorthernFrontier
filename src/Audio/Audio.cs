@@ -37,7 +37,7 @@ public static partial class Audio
         EnsureBuses();
         SoundBank.Build();
         if (Ready) return;
-        _mgr = new AudioManager { Name = "AudioManager" };
+        _mgr = new AudioManager { Name = "AudioManager", ProcessMode = Node.ProcessModeEnum.Always };
         root.AddChild(_mgr);
     }
 

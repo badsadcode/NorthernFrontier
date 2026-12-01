@@ -369,6 +369,8 @@ public static class WorldGen
         float sum = 0; int n = 0;
         for (int a = 0; a < 16; a++) { float t = a / 16f * MathF.Tau; sum += w.MacroHeight(x + MathF.Cos(t) * r * 0.5f, z + MathF.Sin(t) * r * 0.5f); n++; }
         float y = (sum / n + w.MacroHeight(x, z)) * 0.5f;
+        // never flatten a pad below a nearby lake's surface (keeps shores dry)
+        foreach (var l in w.Lakes) if (LakeR(l, x, z) < 2.2f) y = MathF.Max(y, l.Level + 0.8f);
         float wl = w.WaterLevel(x, z);
         float R = r + falloff;
         int i0 = Math.Max(0, (int)((x - R) / C)), i1 = Math.Min(N - 1, (int)((x + R) / C) + 1);
@@ -381,7 +383,9 @@ public static class WorldGen
                 if (d > R) continue;
                 if (w.Water[k] > WorldMap.NoWater + 1) continue;
                 float t = M.SmoothStep(R, r, d) * strength;
+                float before = w.H[k];
                 w.H[k] = M.Lerp(w.H[k], y, t);
+                foreach (var l in w.Lakes) { float lr = LakeR(l, i * C, j * C); if (lr > 1f && lr < 1.4f && w.H[k] < l.Level + 0.4f) w.H[k] = MathF.Max(before, l.Level + 0.4f); }
                 float inner = M.SmoothStep(r + falloff * 0.3f, r * 0.6f, d);
                 w.Detail[k] = (byte)Math.Min(w.Detail[k], (int)(255 * (1 - inner * 0.9f)));
                 if (dirt) w.Dirt[k] = (byte)Math.Max(w.Dirt[k], (int)(inner * 150));

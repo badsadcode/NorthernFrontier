@@ -208,7 +208,8 @@ public partial class Npc : Node3D, IShootable
         for (int i = 0; i < pellets; i++)
         {
             float s = (pellets > 1 ? ad.Spread : spreadDeg) * MathF.PI / 180f;
-            var dd = dir.Rotated(Vector3.Up, _r.Gauss() * s * 0.5f).Rotated(GlobalBasis.X, _r.Gauss() * s * 0.5f);
+            var side = dir.Cross(Vector3.Up); side = side.LengthSquared() > 1e-6f ? side.Normalized() : Vector3.Right;
+            var dd = dir.Rotated(Vector3.Up, _r.Gauss() * s * 0.5f).Rotated(side, _r.Gauss() * s * 0.5f);
             Ballistics.I.Fire(from, dd, w.Velocity, ad.Energy * w.Damage, ad.Class, w.Ammo.FirstOrDefault(), this);
         }
         string snd = w.Kind == "shotgun" ? "shot_shotgun" : w.Kind == "pistol" ? "shot_pistol" : w.Kind == "smg" ? "shot_smg" : ad.Class >= 4 ? "shot_rifle_big" : "shot_rifle";

@@ -39,7 +39,7 @@ public partial class WaterSystem : Node3D
         {
             float x = l.X - R + i * step, z = l.Z - R + j * step;
             map[j * n + i] = -1;
-            if (WorldGen.LakeR(l, x, z) > 1.25f) continue;
+            if (WorldGen.LakeR(l, x, z) > 1.1f) continue;
             float depth = l.Level - W.MacroHeight(x, z);
             map[j * n + i] = v.Count;
             v.Add(new Vector3(x - l.X, 0, z - l.Z));

@@ -36,7 +36,7 @@ public static class Climate
     {
         float autumn = M.SmoothStep(1.05f, 1.45f, yf) * (1f - M.SmoothStep(1.9f, 2.0f, yf));
         float spring = M.SmoothStep(3.15f, 3.3f, yf) * (1f - M.SmoothStep(3.7f, 3.95f, yf));
-        var c = new Color(1, 1, 1).Lerp(new Color(1.75f, 1.2f, 0.35f), autumn);
+        var c = new Color(1, 1, 1).Lerp(new Color(1.55f, 1.12f, 0.42f), autumn);
         return c.Lerp(new Color(0.95f, 1.12f, 0.85f), spring);
     }
     public static Color GrassTint(float yf)

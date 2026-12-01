@@ -205,9 +205,14 @@ public partial class TerrainSystem : Node3D
     }
 
     // ------------------------------------------------------------ streaming
+    double _scanT;
     public override void _Process(double delta)
     {
         if (W == null) return;
+        // uploads every frame, ring scan 5x per second
+        int budget0 = 3;
+        while (budget0-- > 0 && _ready.TryDequeue(out var d0)) Apply(d0);
+        _scanT -= delta; if (_scanT > 0) return; _scanT = 0.2;
         int pcx = (int)MathF.Floor(Focus.X / ChunkSize), pcz = (int)MathF.Floor(Focus.Z / ChunkSize);
         int ring = (int)MathF.Ceiling(LodRange[3] / ChunkSize);
         var want = new HashSet<long>();
@@ -238,9 +243,6 @@ public partial class TerrainSystem : Node3D
                 if (needCol && !ch.HasBody && ch.Faces != null && ch.Plants != null) AddBody(ch);
                 if (!needCol && ch.HasBody && (Math.Abs(dx) > 2 || Math.Abs(dz) > 2)) RemoveBody(ch);
             }
-        // uploads
-        int budget = 3;
-        while (budget-- > 0 && _ready.TryDequeue(out var d)) Apply(d);
         // drop far chunks
         List<long> drop = null;
         foreach (var (k, ch) in _chunks) if (!want.Contains(k) && !_building.Contains(k)) (drop ??= new()).Add(k);

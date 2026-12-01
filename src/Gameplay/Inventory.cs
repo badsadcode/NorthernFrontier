@@ -63,7 +63,7 @@ public static class Inv
         }
         return true;
     }
-    public static ItemStack FindTool(string tool) => P.Inv.Where(s => Db.Item(s.Id)?.Tool == tool && s.Cond > 0).OrderByDescending(s => Db.Item(s.Id).Value).FirstOrDefault();
+    public static ItemStack FindTool(string tool) => P.Inv.Concat(P.Equip.Values.Where(e => e != null)).Where(s => Db.Item(s.Id)?.Tool == tool && s.Cond > 0).OrderByDescending(s => Db.Item(s.Id).Value).FirstOrDefault();
     public static bool HasTool(string tool) => FindTool(tool) != null;
 
     public static ItemStack Equipped(string slot) => P.Equip.TryGetValue(slot, out var s) ? s : null;

@@ -56,3 +56,26 @@ One-time setup in the repository settings: **Settings → Pages → Source: GitH
 - **Sage**: engineering.
 
 Bad Ideas Works.
+
+## Developer tools
+
+All run from the project folder after `dotnet build` (append after `--` on the Godot command line):
+
+| Command | What it does |
+|---|---|
+| `godot --headless -- --autoplay --selftest` | Starts a new game and exercises every system (hunting, harvest, cooking, trade, contracts, NPC combat, all encounters, camping, vehicles, dog, every UI screen, lore, seasons, save/load). Prints `[test] PASS/FAIL`, exits non-zero on failure. |
+| `godot --headless -- --autoplay --perf` | Runs through the forest for 30 s and prints frame-time statistics. |
+| `godot -- --autoplay --shots 30,60 --tp X,Z --day D --hour H --weather W --look yaw,pitch [--fp]` | Saves screenshots to `user://auto_N.png`. |
+| `godot -- --worldpreview` | Writes the generated topographic map to `user://world_preview.png`. |
+
+## Code map
+
+| Folder | Contents |
+|---|---|
+| `src/World` | World generation (regions, relief, lakes, rivers, roads, railway, settlements, 140 places), terrain streaming with LOD, vegetation, water, sky/weather/seasons, roads |
+| `src/Structures` | Procedural buildings, settlements, every place type, props and vehicles |
+| `src/Actors` | Player, character rig, animals and wildlife populations, tracks, people/NPC AI, dog |
+| `src/Gameplay` | Inventory, survival, ballistics, fishing, crafting, loot, lore and mysteries, trade, contracts, encounters, factions, camping, home, vehicles, skills |
+| `src/UI` | HUD and every screen (inventory, map, journal, trade, crafting, settings, menus) |
+| `src/Audio` | Procedurally synthesized sounds, ambience and generative music |
+| `data/*.json` | Items, weapons, ammo, animals, fish, recipes, lore documents |

@@ -78,7 +78,7 @@ public static class Foliage
     static MeshKit Pine(bool far)
     {
         var k = new MeshKit();
-        k.Cylinder(Vector3.Zero, 12.5f, 0.32f, 0.16f, far ? 4 : 6, C("#8a5a36"));
+        k.Cylinder(Vector3.Zero, 12.5f, 0.32f, 0.16f, far ? 4 : 6, C("#74492e"));
         var g = C("#365a30", 1);
         if (far) { k.Blob(new Vector3(0, 13f, 0), new Vector3(2.6f, 1.8f, 2.6f), g, 5, 0.2f, 0); return k; }
         k.Blob(new Vector3(0, 13.6f, 0), new Vector3(2.4f, 1.5f, 2.4f), g, 1);
