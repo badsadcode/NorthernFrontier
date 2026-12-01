@@ -1,0 +1,1002 @@
+{
+  "generator": "NoorMD NoorForm",
+  "kind": "tree variety pack",
+  "name": "Birch",
+  "variants": [
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Birch 01",
+      "profile": null,
+      "catalogue": null,
+      "species": "birch",
+      "variant": "A",
+      "recipe": "Birch_01.noortree.json",
+      "seed": 1,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -4.22,
+          -0.208,
+          -4.243
+        ],
+        "max": [
+          4.058,
+          12.06,
+          4.747
+        ],
+        "size": [
+          8.278,
+          12.268,
+          8.99
+        ]
+      },
+      "height": 11,
+      "heightMetres": 12.06,
+      "widthMetres": 8.99,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Birch_01_LOD0.glb",
+        "Birch_01_LOD1.glb",
+        "Birch_01_LOD2.glb",
+        "Birch_01_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Birch_01_LOD0.glb",
+          "node": null,
+          "triangles": 4070,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -4.22,
+              -0.208,
+              -4.243
+            ],
+            "max": [
+              4.058,
+              12.06,
+              4.747
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 30.15
+        },
+        {
+          "level": 1,
+          "file": "Birch_01_LOD1.glb",
+          "node": null,
+          "triangles": 2041,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -4.526,
+              -0.208,
+              -4.666
+            ],
+            "max": [
+              3.704,
+              12.238,
+              4.784
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 30.15,
+          "visibleTo": 75.38
+        },
+        {
+          "level": 2,
+          "file": "Birch_01_LOD2.glb",
+          "node": null,
+          "triangles": 1071,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -4.246,
+              -0.208,
+              -4.072
+            ],
+            "max": [
+              4.249,
+              12.376,
+              2.913
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 75.38,
+          "visibleTo": 188.44
+        },
+        {
+          "level": 3,
+          "file": "Birch_01_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -4.747,
+              0,
+              -4.747
+            ],
+            "max": [
+              4.747,
+              12.06,
+              4.747
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 188.44,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 404,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Birch 02",
+      "profile": null,
+      "catalogue": null,
+      "species": "birch",
+      "variant": "B",
+      "recipe": "Birch_02.noortree.json",
+      "seed": 7920,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -3.4,
+          -0.12,
+          -2.765
+        ],
+        "max": [
+          3.746,
+          10.186,
+          5.078
+        ],
+        "size": [
+          7.145,
+          10.307,
+          7.843
+        ]
+      },
+      "height": 9.18204812690711,
+      "heightMetres": 10.186,
+      "widthMetres": 7.843,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Birch_02_LOD0.glb",
+        "Birch_02_LOD1.glb",
+        "Birch_02_LOD2.glb",
+        "Birch_02_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Birch_02_LOD0.glb",
+          "node": null,
+          "triangles": 4105,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.4,
+              -0.12,
+              -2.765
+            ],
+            "max": [
+              3.746,
+              10.186,
+              5.078
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 25.47
+        },
+        {
+          "level": 1,
+          "file": "Birch_02_LOD1.glb",
+          "node": null,
+          "triangles": 2065,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.417,
+              -0.121,
+              -3.054
+            ],
+            "max": [
+              3.814,
+              10.437,
+              4.767
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 25.47,
+          "visibleTo": 63.66
+        },
+        {
+          "level": 2,
+          "file": "Birch_02_LOD2.glb",
+          "node": null,
+          "triangles": 1015,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -2.664,
+              -0.119,
+              -2.897
+            ],
+            "max": [
+              4.23,
+              10.422,
+              3.621
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 63.66,
+          "visibleTo": 159.16
+        },
+        {
+          "level": 3,
+          "file": "Birch_02_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -5.078,
+              0,
+              -5.078
+            ],
+            "max": [
+              5.078,
+              10.186,
+              5.078
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 159.16,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 510,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Birch 03",
+      "profile": null,
+      "catalogue": null,
+      "species": "birch",
+      "variant": "C",
+      "recipe": "Birch_03.noortree.json",
+      "seed": 15839,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -3.578,
+          -0.119,
+          -4.448
+        ],
+        "max": [
+          3.055,
+          11.225,
+          5.085
+        ],
+        "size": [
+          6.633,
+          11.343,
+          9.533
+        ]
+      },
+      "height": 10.1287418280862,
+      "heightMetres": 11.225,
+      "widthMetres": 9.533,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Birch_03_LOD0.glb",
+        "Birch_03_LOD1.glb",
+        "Birch_03_LOD2.glb",
+        "Birch_03_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Birch_03_LOD0.glb",
+          "node": null,
+          "triangles": 4107,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.578,
+              -0.119,
+              -4.448
+            ],
+            "max": [
+              3.055,
+              11.225,
+              5.085
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 28.06
+        },
+        {
+          "level": 1,
+          "file": "Birch_03_LOD1.glb",
+          "node": null,
+          "triangles": 2025,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.902,
+              -0.118,
+              -4.614
+            ],
+            "max": [
+              3.144,
+              11.379,
+              5.155
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 28.06,
+          "visibleTo": 70.15
+        },
+        {
+          "level": 2,
+          "file": "Birch_03_LOD2.glb",
+          "node": null,
+          "triangles": 1063,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.635,
+              -0.118,
+              -3.007
+            ],
+            "max": [
+              2.918,
+              11.433,
+              3.313
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 70.15,
+          "visibleTo": 175.38
+        },
+        {
+          "level": 3,
+          "file": "Birch_03_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -5.085,
+              0,
+              -5.085
+            ],
+            "max": [
+              5.085,
+              11.225,
+              5.085
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 175.38,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 464,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Birch 04",
+      "profile": null,
+      "catalogue": null,
+      "species": "birch",
+      "variant": "D",
+      "recipe": "Birch_04.noortree.json",
+      "seed": 23758,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -3.524,
+          -0.144,
+          -3.959
+        ],
+        "max": [
+          4.895,
+          12.342,
+          3.964
+        ],
+        "size": [
+          8.42,
+          12.487,
+          7.923
+        ]
+      },
+      "height": 11.07543552926529,
+      "heightMetres": 12.342,
+      "widthMetres": 8.42,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Birch_04_LOD0.glb",
+        "Birch_04_LOD1.glb",
+        "Birch_04_LOD2.glb",
+        "Birch_04_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Birch_04_LOD0.glb",
+          "node": null,
+          "triangles": 4214,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.524,
+              -0.144,
+              -3.959
+            ],
+            "max": [
+              4.895,
+              12.342,
+              3.964
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 30.86
+        },
+        {
+          "level": 1,
+          "file": "Birch_04_LOD1.glb",
+          "node": null,
+          "triangles": 2181,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.375,
+              -0.145,
+              -3.922
+            ],
+            "max": [
+              4.791,
+              12.025,
+              4.775
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 30.86,
+          "visibleTo": 77.14
+        },
+        {
+          "level": 2,
+          "file": "Birch_04_LOD2.glb",
+          "node": null,
+          "triangles": 961,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.506,
+              -0.143,
+              -3.582
+            ],
+            "max": [
+              4.922,
+              12.52,
+              3.418
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 77.14,
+          "visibleTo": 192.85
+        },
+        {
+          "level": 3,
+          "file": "Birch_04_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -4.895,
+              0,
+              -4.895
+            ],
+            "max": [
+              4.895,
+              12.342,
+              4.895
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 192.85,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 406,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Birch 05",
+      "profile": null,
+      "catalogue": null,
+      "species": "birch",
+      "variant": "E",
+      "recipe": "Birch_05.noortree.json",
+      "seed": 31677,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -4.017,
+          -0.145,
+          -3.785
+        ],
+        "max": [
+          4.484,
+          13.079,
+          5.149
+        ],
+        "size": [
+          8.501,
+          13.224,
+          8.934
+        ]
+      },
+      "height": 12.02212923044438,
+      "heightMetres": 13.079,
+      "widthMetres": 8.934,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Birch_05_LOD0.glb",
+        "Birch_05_LOD1.glb",
+        "Birch_05_LOD2.glb",
+        "Birch_05_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Birch_05_LOD0.glb",
+          "node": null,
+          "triangles": 4028,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -4.017,
+              -0.145,
+              -3.785
+            ],
+            "max": [
+              4.484,
+              13.079,
+              5.149
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 32.7
+        },
+        {
+          "level": 1,
+          "file": "Birch_05_LOD1.glb",
+          "node": null,
+          "triangles": 2108,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -4.673,
+              -0.145,
+              -4.164
+            ],
+            "max": [
+              5.057,
+              13.122,
+              5.25
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 32.7,
+          "visibleTo": 81.75
+        },
+        {
+          "level": 2,
+          "file": "Birch_05_LOD2.glb",
+          "node": null,
+          "triangles": 994,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -4.24,
+              -0.144,
+              -3.76
+            ],
+            "max": [
+              4.54,
+              13.31,
+              4.153
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 81.75,
+          "visibleTo": 204.36
+        },
+        {
+          "level": 3,
+          "file": "Birch_05_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -5.149,
+              0,
+              -5.149
+            ],
+            "max": [
+              5.149,
+              13.079,
+              5.149
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 204.36,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 404,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    }
+  ]
+}

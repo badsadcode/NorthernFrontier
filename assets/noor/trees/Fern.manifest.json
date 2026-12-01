@@ -1,0 +1,742 @@
+{
+  "generator": "NoorMD NoorForm",
+  "kind": "tree variety pack",
+  "name": "Fern",
+  "variants": [
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Fern 01",
+      "profile": null,
+      "catalogue": null,
+      "species": "fern",
+      "variant": "A",
+      "recipe": "Fern_01.noortree.json",
+      "seed": 1,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -0.196,
+          0,
+          -0.558
+        ],
+        "max": [
+          0.57,
+          0.372,
+          0.537
+        ],
+        "size": [
+          0.766,
+          0.372,
+          1.095
+        ]
+      },
+      "height": 0.7,
+      "heightMetres": 0.372,
+      "widthMetres": 1.095,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Fern_01_LOD0.glb",
+        "Fern_01_LOD1.glb",
+        "Fern_01_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Fern_01_LOD0.glb",
+          "node": null,
+          "triangles": 120,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -0.196,
+              0,
+              -0.558
+            ],
+            "max": [
+              0.57,
+              0.372,
+              0.537
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Grass"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 8
+        },
+        {
+          "level": 1,
+          "file": "Fern_01_LOD1.glb",
+          "node": null,
+          "triangles": 36,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -0.25,
+              0,
+              -0.574
+            ],
+            "max": [
+              0.442,
+              0.303,
+              0.552
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Grass"
+          ],
+          "visibleFrom": 8,
+          "visibleTo": 20
+        },
+        {
+          "level": 2,
+          "file": "Fern_01_LOD2.glb",
+          "node": null,
+          "triangles": 12,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -0.231,
+              0,
+              -0.585
+            ],
+            "max": [
+              0.344,
+              0.22,
+              0.543
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Grass"
+          ],
+          "visibleFrom": 20,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": true,
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Fern 02",
+      "profile": null,
+      "catalogue": null,
+      "species": "fern",
+      "variant": "B",
+      "recipe": "Fern_02.noortree.json",
+      "seed": 7920,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -0.393,
+          0,
+          -0.51
+        ],
+        "max": [
+          0.529,
+          0.367,
+          0.538
+        ],
+        "size": [
+          0.923,
+          0.367,
+          1.048
+        ]
+      },
+      "height": 0.5843121535304524,
+      "heightMetres": 0.367,
+      "widthMetres": 1.048,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Fern_02_LOD0.glb",
+        "Fern_02_LOD1.glb",
+        "Fern_02_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Fern_02_LOD0.glb",
+          "node": null,
+          "triangles": 120,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -0.393,
+              0,
+              -0.51
+            ],
+            "max": [
+              0.529,
+              0.367,
+              0.538
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Grass"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 8
+        },
+        {
+          "level": 1,
+          "file": "Fern_02_LOD1.glb",
+          "node": null,
+          "triangles": 36,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -0.421,
+              0,
+              -0.538
+            ],
+            "max": [
+              0.456,
+              0.263,
+              0.557
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Grass"
+          ],
+          "visibleFrom": 8,
+          "visibleTo": 20
+        },
+        {
+          "level": 2,
+          "file": "Fern_02_LOD2.glb",
+          "node": null,
+          "triangles": 12,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -0.441,
+              0,
+              -0.555
+            ],
+            "max": [
+              0.194,
+              0.222,
+              0.516
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Grass"
+          ],
+          "visibleFrom": 20,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": true,
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Fern 03",
+      "profile": null,
+      "catalogue": null,
+      "species": "fern",
+      "variant": "C",
+      "recipe": "Fern_03.noortree.json",
+      "seed": 15839,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -0.472,
+          0,
+          -0.66
+        ],
+        "max": [
+          0.564,
+          0.38,
+          0.479
+        ],
+        "size": [
+          1.036,
+          0.38,
+          1.139
+        ]
+      },
+      "height": 0.64455629815094,
+      "heightMetres": 0.38,
+      "widthMetres": 1.139,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Fern_03_LOD0.glb",
+        "Fern_03_LOD1.glb",
+        "Fern_03_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Fern_03_LOD0.glb",
+          "node": null,
+          "triangles": 120,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -0.472,
+              0,
+              -0.66
+            ],
+            "max": [
+              0.564,
+              0.38,
+              0.479
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Grass"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 8
+        },
+        {
+          "level": 1,
+          "file": "Fern_03_LOD1.glb",
+          "node": null,
+          "triangles": 36,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -0.49,
+              0,
+              -0.666
+            ],
+            "max": [
+              0.582,
+              0.359,
+              0.376
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Grass"
+          ],
+          "visibleFrom": 8,
+          "visibleTo": 20
+        },
+        {
+          "level": 2,
+          "file": "Fern_03_LOD2.glb",
+          "node": null,
+          "triangles": 12,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -0.502,
+              0,
+              -0.391
+            ],
+            "max": [
+              0.476,
+              0.33,
+              0.405
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Grass"
+          ],
+          "visibleFrom": 20,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": true,
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Fern 04",
+      "profile": null,
+      "catalogue": null,
+      "species": "fern",
+      "variant": "D",
+      "recipe": "Fern_04.noortree.json",
+      "seed": 23758,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -0.523,
+          0,
+          -0.608
+        ],
+        "max": [
+          0.58,
+          0.399,
+          0.503
+        ],
+        "size": [
+          1.103,
+          0.399,
+          1.111
+        ]
+      },
+      "height": 0.7048004427714275,
+      "heightMetres": 0.399,
+      "widthMetres": 1.111,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Fern_04_LOD0.glb",
+        "Fern_04_LOD1.glb",
+        "Fern_04_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Fern_04_LOD0.glb",
+          "node": null,
+          "triangles": 120,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -0.523,
+              0,
+              -0.608
+            ],
+            "max": [
+              0.58,
+              0.399,
+              0.503
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Grass"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 8
+        },
+        {
+          "level": 1,
+          "file": "Fern_04_LOD1.glb",
+          "node": null,
+          "triangles": 36,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -0.544,
+              0,
+              -0.617
+            ],
+            "max": [
+              0.589,
+              0.37,
+              0.524
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Grass"
+          ],
+          "visibleFrom": 8,
+          "visibleTo": 20
+        },
+        {
+          "level": 2,
+          "file": "Fern_04_LOD2.glb",
+          "node": null,
+          "triangles": 12,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -0.551,
+              0,
+              -0.638
+            ],
+            "max": [
+              0.599,
+              0.287,
+              0.175
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Grass"
+          ],
+          "visibleFrom": 20,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": true,
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Fern 05",
+      "profile": null,
+      "catalogue": null,
+      "species": "fern",
+      "variant": "E",
+      "recipe": "Fern_05.noortree.json",
+      "seed": 31677,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -0.662,
+          0,
+          -0.743
+        ],
+        "max": [
+          0.667,
+          0.408,
+          0.589
+        ],
+        "size": [
+          1.328,
+          0.408,
+          1.332
+        ]
+      },
+      "height": 0.765044587391915,
+      "heightMetres": 0.408,
+      "widthMetres": 1.332,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Fern_05_LOD0.glb",
+        "Fern_05_LOD1.glb",
+        "Fern_05_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Fern_05_LOD0.glb",
+          "node": null,
+          "triangles": 120,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -0.662,
+              0,
+              -0.743
+            ],
+            "max": [
+              0.667,
+              0.408,
+              0.589
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Grass"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 8
+        },
+        {
+          "level": 1,
+          "file": "Fern_05_LOD1.glb",
+          "node": null,
+          "triangles": 36,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -0.686,
+              0,
+              -0.594
+            ],
+            "max": [
+              0.673,
+              0.303,
+              0.52
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Grass"
+          ],
+          "visibleFrom": 8,
+          "visibleTo": 20
+        },
+        {
+          "level": 2,
+          "file": "Fern_05_LOD2.glb",
+          "node": null,
+          "triangles": 12,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -0.699,
+              0,
+              -0.211
+            ],
+            "max": [
+              0.574,
+              0.249,
+              0.535
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Grass"
+          ],
+          "visibleFrom": 20,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": true,
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1002 @@
+{
+  "generator": "NoorMD NoorForm",
+  "kind": "tree variety pack",
+  "name": "Dry shrub",
+  "variants": [
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Dry shrub 01",
+      "profile": null,
+      "catalogue": null,
+      "species": "dry_shrub",
+      "variant": "A",
+      "recipe": "Dry_shrub_01.noortree.json",
+      "seed": 1,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -0.832,
+          -0.002,
+          -0.896
+        ],
+        "max": [
+          0.788,
+          1.712,
+          0.77
+        ],
+        "size": [
+          1.62,
+          1.714,
+          1.667
+        ]
+      },
+      "height": 1.6,
+      "heightMetres": 1.712,
+      "widthMetres": 1.667,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Dry_shrub_01_LOD0.glb",
+        "Dry_shrub_01_LOD1.glb",
+        "Dry_shrub_01_LOD2.glb",
+        "Dry_shrub_01_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Dry_shrub_01_LOD0.glb",
+          "node": null,
+          "triangles": 2556,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.832,
+              -0.002,
+              -0.896
+            ],
+            "max": [
+              0.788,
+              1.712,
+              0.77
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 8
+        },
+        {
+          "level": 1,
+          "file": "Dry_shrub_01_LOD1.glb",
+          "node": null,
+          "triangles": 1238,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.902,
+              -0.002,
+              -0.854
+            ],
+            "max": [
+              0.659,
+              1.904,
+              0.692
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 8,
+          "visibleTo": 20
+        },
+        {
+          "level": 2,
+          "file": "Dry_shrub_01_LOD2.glb",
+          "node": null,
+          "triangles": 671,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.761,
+              -0.002,
+              -0.889
+            ],
+            "max": [
+              0.925,
+              2.07,
+              0.807
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 20,
+          "visibleTo": 50
+        },
+        {
+          "level": 3,
+          "file": "Dry_shrub_01_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -0.896,
+              0,
+              -0.896
+            ],
+            "max": [
+              0.896,
+              1.712,
+              0.896
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 50,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 536,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Dry shrub 02",
+      "profile": null,
+      "catalogue": null,
+      "species": "dry_shrub",
+      "variant": "B",
+      "recipe": "Dry_shrub_02.noortree.json",
+      "seed": 7920,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -0.61,
+          -0.002,
+          -0.76
+        ],
+        "max": [
+          0.624,
+          1.482,
+          0.853
+        ],
+        "size": [
+          1.234,
+          1.484,
+          1.612
+        ]
+      },
+      "height": 1.3355706366410343,
+      "heightMetres": 1.482,
+      "widthMetres": 1.612,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Dry_shrub_02_LOD0.glb",
+        "Dry_shrub_02_LOD1.glb",
+        "Dry_shrub_02_LOD2.glb",
+        "Dry_shrub_02_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Dry_shrub_02_LOD0.glb",
+          "node": null,
+          "triangles": 2376,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.61,
+              -0.002,
+              -0.76
+            ],
+            "max": [
+              0.624,
+              1.482,
+              0.853
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 8
+        },
+        {
+          "level": 1,
+          "file": "Dry_shrub_02_LOD1.glb",
+          "node": null,
+          "triangles": 1145,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.622,
+              -0.002,
+              -0.829
+            ],
+            "max": [
+              0.639,
+              1.684,
+              0.946
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 8,
+          "visibleTo": 20
+        },
+        {
+          "level": 2,
+          "file": "Dry_shrub_02_LOD2.glb",
+          "node": null,
+          "triangles": 652,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.705,
+              -0.003,
+              -1.032
+            ],
+            "max": [
+              0.774,
+              1.73,
+              1.033
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 20,
+          "visibleTo": 50
+        },
+        {
+          "level": 3,
+          "file": "Dry_shrub_02_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -0.853,
+              0,
+              -0.853
+            ],
+            "max": [
+              0.853,
+              1.482,
+              0.853
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 50,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 588,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Dry shrub 03",
+      "profile": null,
+      "catalogue": null,
+      "species": "dry_shrub",
+      "variant": "C",
+      "recipe": "Dry_shrub_03.noortree.json",
+      "seed": 15839,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -0.93,
+          -0.001,
+          -0.738
+        ],
+        "max": [
+          0.733,
+          1.672,
+          0.717
+        ],
+        "size": [
+          1.663,
+          1.673,
+          1.455
+        ]
+      },
+      "height": 1.47327153863072,
+      "heightMetres": 1.672,
+      "widthMetres": 1.663,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Dry_shrub_03_LOD0.glb",
+        "Dry_shrub_03_LOD1.glb",
+        "Dry_shrub_03_LOD2.glb",
+        "Dry_shrub_03_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Dry_shrub_03_LOD0.glb",
+          "node": null,
+          "triangles": 2338,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.93,
+              -0.001,
+              -0.738
+            ],
+            "max": [
+              0.733,
+              1.672,
+              0.717
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 8
+        },
+        {
+          "level": 1,
+          "file": "Dry_shrub_03_LOD1.glb",
+          "node": null,
+          "triangles": 1113,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.946,
+              -0.001,
+              -0.808
+            ],
+            "max": [
+              0.738,
+              1.741,
+              0.805
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 8,
+          "visibleTo": 20
+        },
+        {
+          "level": 2,
+          "file": "Dry_shrub_03_LOD2.glb",
+          "node": null,
+          "triangles": 732,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.985,
+              -0.001,
+              -0.948
+            ],
+            "max": [
+              0.841,
+              1.815,
+              0.929
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 20,
+          "visibleTo": 50
+        },
+        {
+          "level": 3,
+          "file": "Dry_shrub_03_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -0.93,
+              0,
+              -0.93
+            ],
+            "max": [
+              0.93,
+              1.672,
+              0.93
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 50,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 570,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Dry shrub 04",
+      "profile": null,
+      "catalogue": null,
+      "species": "dry_shrub",
+      "variant": "D",
+      "recipe": "Dry_shrub_04.noortree.json",
+      "seed": 23758,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -0.908,
+          -0.002,
+          -0.637
+        ],
+        "max": [
+          0.787,
+          1.739,
+          0.741
+        ],
+        "size": [
+          1.695,
+          1.741,
+          1.379
+        ]
+      },
+      "height": 1.610972440620406,
+      "heightMetres": 1.739,
+      "widthMetres": 1.695,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Dry_shrub_04_LOD0.glb",
+        "Dry_shrub_04_LOD1.glb",
+        "Dry_shrub_04_LOD2.glb",
+        "Dry_shrub_04_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Dry_shrub_04_LOD0.glb",
+          "node": null,
+          "triangles": 2524,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.908,
+              -0.002,
+              -0.637
+            ],
+            "max": [
+              0.787,
+              1.739,
+              0.741
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 8
+        },
+        {
+          "level": 1,
+          "file": "Dry_shrub_04_LOD1.glb",
+          "node": null,
+          "triangles": 1294,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.885,
+              -0.003,
+              -0.631
+            ],
+            "max": [
+              0.78,
+              1.858,
+              0.728
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 8,
+          "visibleTo": 20
+        },
+        {
+          "level": 2,
+          "file": "Dry_shrub_04_LOD2.glb",
+          "node": null,
+          "triangles": 719,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -1.11,
+              -0.003,
+              -0.833
+            ],
+            "max": [
+              0.833,
+              2.076,
+              0.979
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 20,
+          "visibleTo": 50
+        },
+        {
+          "level": 3,
+          "file": "Dry_shrub_04_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -0.908,
+              0,
+              -0.908
+            ],
+            "max": [
+              0.908,
+              1.739,
+              0.908
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 50,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 534,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Dry shrub 05",
+      "profile": null,
+      "catalogue": null,
+      "species": "dry_shrub",
+      "variant": "E",
+      "recipe": "Dry_shrub_05.noortree.json",
+      "seed": 31677,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -0.921,
+          -0.002,
+          -0.795
+        ],
+        "max": [
+          1.021,
+          1.784,
+          0.638
+        ],
+        "size": [
+          1.942,
+          1.786,
+          1.433
+        ]
+      },
+      "height": 1.7486733426100916,
+      "heightMetres": 1.784,
+      "widthMetres": 1.942,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Dry_shrub_05_LOD0.glb",
+        "Dry_shrub_05_LOD1.glb",
+        "Dry_shrub_05_LOD2.glb",
+        "Dry_shrub_05_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Dry_shrub_05_LOD0.glb",
+          "node": null,
+          "triangles": 2675,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.921,
+              -0.002,
+              -0.795
+            ],
+            "max": [
+              1.021,
+              1.784,
+              0.638
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 8
+        },
+        {
+          "level": 1,
+          "file": "Dry_shrub_05_LOD1.glb",
+          "node": null,
+          "triangles": 1403,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.954,
+              -0.002,
+              -0.761
+            ],
+            "max": [
+              1.043,
+              1.917,
+              0.755
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 8,
+          "visibleTo": 20
+        },
+        {
+          "level": 2,
+          "file": "Dry_shrub_05_LOD2.glb",
+          "node": null,
+          "triangles": 751,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.914,
+              -0.002,
+              -0.917
+            ],
+            "max": [
+              0.94,
+              2.086,
+              0.806
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 20,
+          "visibleTo": 50
+        },
+        {
+          "level": 3,
+          "file": "Dry_shrub_05_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -1.021,
+              0,
+              -1.021
+            ],
+            "max": [
+              1.021,
+              1.784,
+              1.021
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 50,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 586,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    }
+  ]
+}

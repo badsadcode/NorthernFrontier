@@ -79,3 +79,10 @@ All run from the project folder after `dotnet build` (append after `--` on the G
 | `src/UI` | HUD and every screen (inventory, map, journal, trade, crafting, settings, menus) |
 | `src/Audio` | Procedurally synthesized sounds, ambience and generative music |
 | `data/*.json` | Items, weapons, ammo, animals, fish, recipes, lore documents |
+
+## Trees and rocks
+
+Trees, bushes, ferns and rocks come from **Noor's NoorForm** packs (`assets/noor/`): spruce, pine, birch, dead tree, bog snag,
+windswept and creeping juniper, dry shrub, fern, and seven rock families, each with LODs and a textured billboard. Their wind
+shader (`assets/noor/NoorTreeWind.gdshader`) is adapted with seasons in `shaders/noortree.gdshader`; `src/World/NoorFlora.cs`
+loads them and the terrain system picks a detail level per tree by distance.

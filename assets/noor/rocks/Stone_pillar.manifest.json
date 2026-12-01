@@ -1,0 +1,527 @@
+{
+  "generator": "NoorMD NoorForm",
+  "kind": "rock variety pack",
+  "name": "Stone pillar",
+  "variants": [
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "rock",
+      "rockKind": "pillar",
+      "name": "Stone pillar 01",
+      "recipe": "Stone_pillar_01.noorrock.json",
+      "seed": 1,
+      "style": "faceted",
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the middle of where it meets the ground",
+        "sunk": 0.669,
+        "note": "the base reaches this far below the pivot, so it sits in uneven ground without gaps"
+      },
+      "bounds": {
+        "min": [
+          -1.231,
+          -0.669,
+          -1.058
+        ],
+        "max": [
+          1.231,
+          3.793,
+          1.058
+        ],
+        "size": [
+          2.463,
+          4.462,
+          2.115
+        ]
+      },
+      "heightMetres": 4.462,
+      "widthMetres": 2.463,
+      "texture": {
+        "size": 0,
+        "tileMetres": 1.5,
+        "note": "UVs are projected in metres (one tile covers tileMetres), so every rock shares one texel density"
+      },
+      "files": [
+        "Stone_pillar_01_LOD0.glb",
+        "Stone_pillar_01_LOD1.glb",
+        "Stone_pillar_01_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Stone_pillar_01_LOD0.glb",
+          "node": null,
+          "triangles": 1435,
+          "visibleFrom": 0,
+          "visibleTo": 53.5
+        },
+        {
+          "level": 1,
+          "file": "Stone_pillar_01_LOD1.glb",
+          "node": null,
+          "triangles": 575,
+          "visibleFrom": 53.5,
+          "visibleTo": 133.9
+        },
+        {
+          "level": 2,
+          "file": "Stone_pillar_01_LOD2.glb",
+          "node": null,
+          "triangles": 199,
+          "visibleFrom": 133.9,
+          "visibleTo": 0
+        }
+      ],
+      "collision": {
+        "shape": "convex",
+        "level": 0,
+        "pieces": [
+          {
+            "node": "Collision-convcolonly",
+            "triangles": 42,
+            "points": 23
+          },
+          {
+            "node": "Collision2-convcolonly",
+            "triangles": 64,
+            "points": 34
+          }
+        ],
+        "naming": "Godot makes a convex collision shape of each node whose name ends in -convcolonly (and drops its mesh). Other engines: use these meshes as convex colliders (Unreal: rename to UCX_\u003Cmesh\u003E_00\u2026)."
+      },
+      "materials": [
+        {
+          "name": "Rock",
+          "alpha": "opaque",
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "vertexColors": "COLOR_0 RGB: painted light (lighter tops and worn edges, darker cracks and foot), to multiply with the base colour. A: how worn the edge is (0\u20131), a mask for a shader of your own (opaque materials ignore it).",
+      "edgeWear": 0.4
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "rock",
+      "rockKind": "pillar",
+      "name": "Stone pillar 02",
+      "recipe": "Stone_pillar_02.noorrock.json",
+      "seed": 7920,
+      "style": "faceted",
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the middle of where it meets the ground",
+        "sunk": 0.541,
+        "note": "the base reaches this far below the pivot, so it sits in uneven ground without gaps"
+      },
+      "bounds": {
+        "min": [
+          -0.999,
+          -0.541,
+          -0.884
+        ],
+        "max": [
+          0.999,
+          3.065,
+          0.884
+        ],
+        "size": [
+          1.998,
+          3.606,
+          1.767
+        ]
+      },
+      "heightMetres": 3.606,
+      "widthMetres": 1.998,
+      "texture": {
+        "size": 0,
+        "tileMetres": 1.5,
+        "note": "UVs are projected in metres (one tile covers tileMetres), so every rock shares one texel density"
+      },
+      "files": [
+        "Stone_pillar_02_LOD0.glb",
+        "Stone_pillar_02_LOD1.glb",
+        "Stone_pillar_02_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Stone_pillar_02_LOD0.glb",
+          "node": null,
+          "triangles": 1397,
+          "visibleFrom": 0,
+          "visibleTo": 43.3
+        },
+        {
+          "level": 1,
+          "file": "Stone_pillar_02_LOD1.glb",
+          "node": null,
+          "triangles": 573,
+          "visibleFrom": 43.3,
+          "visibleTo": 108.2
+        },
+        {
+          "level": 2,
+          "file": "Stone_pillar_02_LOD2.glb",
+          "node": null,
+          "triangles": 201,
+          "visibleFrom": 108.2,
+          "visibleTo": 0
+        }
+      ],
+      "collision": {
+        "shape": "convex",
+        "level": 0,
+        "pieces": [
+          {
+            "node": "Collision-convcolonly",
+            "triangles": 28,
+            "points": 16
+          },
+          {
+            "node": "Collision2-convcolonly",
+            "triangles": 62,
+            "points": 33
+          }
+        ],
+        "naming": "Godot makes a convex collision shape of each node whose name ends in -convcolonly (and drops its mesh). Other engines: use these meshes as convex colliders (Unreal: rename to UCX_\u003Cmesh\u003E_00\u2026)."
+      },
+      "materials": [
+        {
+          "name": "Rock",
+          "alpha": "opaque",
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "vertexColors": "COLOR_0 RGB: painted light (lighter tops and worn edges, darker cracks and foot), to multiply with the base colour. A: how worn the edge is (0\u20131), a mask for a shader of your own (opaque materials ignore it).",
+      "edgeWear": 0.4
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "rock",
+      "rockKind": "pillar",
+      "name": "Stone pillar 03",
+      "recipe": "Stone_pillar_03.noorrock.json",
+      "seed": 15839,
+      "style": "faceted",
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the middle of where it meets the ground",
+        "sunk": 0.582,
+        "note": "the base reaches this far below the pivot, so it sits in uneven ground without gaps"
+      },
+      "bounds": {
+        "min": [
+          -1.105,
+          -0.582,
+          -1.036
+        ],
+        "max": [
+          1.105,
+          3.296,
+          1.036
+        ],
+        "size": [
+          2.21,
+          3.877,
+          2.072
+        ]
+      },
+      "heightMetres": 3.877,
+      "widthMetres": 2.21,
+      "texture": {
+        "size": 0,
+        "tileMetres": 1.5,
+        "note": "UVs are projected in metres (one tile covers tileMetres), so every rock shares one texel density"
+      },
+      "files": [
+        "Stone_pillar_03_LOD0.glb",
+        "Stone_pillar_03_LOD1.glb",
+        "Stone_pillar_03_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Stone_pillar_03_LOD0.glb",
+          "node": null,
+          "triangles": 1364,
+          "visibleFrom": 0,
+          "visibleTo": 46.5
+        },
+        {
+          "level": 1,
+          "file": "Stone_pillar_03_LOD1.glb",
+          "node": null,
+          "triangles": 567,
+          "visibleFrom": 46.5,
+          "visibleTo": 116.3
+        },
+        {
+          "level": 2,
+          "file": "Stone_pillar_03_LOD2.glb",
+          "node": null,
+          "triangles": 204,
+          "visibleFrom": 116.3,
+          "visibleTo": 0
+        }
+      ],
+      "collision": {
+        "shape": "convex",
+        "level": 0,
+        "pieces": [
+          {
+            "node": "Collision-convcolonly",
+            "triangles": 36,
+            "points": 20
+          },
+          {
+            "node": "Collision2-convcolonly",
+            "triangles": 64,
+            "points": 34
+          }
+        ],
+        "naming": "Godot makes a convex collision shape of each node whose name ends in -convcolonly (and drops its mesh). Other engines: use these meshes as convex colliders (Unreal: rename to UCX_\u003Cmesh\u003E_00\u2026)."
+      },
+      "materials": [
+        {
+          "name": "Rock",
+          "alpha": "opaque",
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "vertexColors": "COLOR_0 RGB: painted light (lighter tops and worn edges, darker cracks and foot), to multiply with the base colour. A: how worn the edge is (0\u20131), a mask for a shader of your own (opaque materials ignore it).",
+      "edgeWear": 0.4
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "rock",
+      "rockKind": "pillar",
+      "name": "Stone pillar 04",
+      "recipe": "Stone_pillar_04.noorrock.json",
+      "seed": 23758,
+      "style": "faceted",
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the middle of where it meets the ground",
+        "sunk": 0.605,
+        "note": "the base reaches this far below the pivot, so it sits in uneven ground without gaps"
+      },
+      "bounds": {
+        "min": [
+          -1.136,
+          -0.605,
+          -0.916
+        ],
+        "max": [
+          1.136,
+          3.428,
+          0.878
+        ],
+        "size": [
+          2.272,
+          4.033,
+          1.794
+        ]
+      },
+      "heightMetres": 4.033,
+      "widthMetres": 2.272,
+      "texture": {
+        "size": 0,
+        "tileMetres": 1.5,
+        "note": "UVs are projected in metres (one tile covers tileMetres), so every rock shares one texel density"
+      },
+      "files": [
+        "Stone_pillar_04_LOD0.glb",
+        "Stone_pillar_04_LOD1.glb",
+        "Stone_pillar_04_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Stone_pillar_04_LOD0.glb",
+          "node": null,
+          "triangles": 1394,
+          "visibleFrom": 0,
+          "visibleTo": 48.4
+        },
+        {
+          "level": 1,
+          "file": "Stone_pillar_04_LOD1.glb",
+          "node": null,
+          "triangles": 579,
+          "visibleFrom": 48.4,
+          "visibleTo": 121
+        },
+        {
+          "level": 2,
+          "file": "Stone_pillar_04_LOD2.glb",
+          "node": null,
+          "triangles": 207,
+          "visibleFrom": 121,
+          "visibleTo": 0
+        }
+      ],
+      "collision": {
+        "shape": "convex",
+        "level": 0,
+        "pieces": [
+          {
+            "node": "Collision-convcolonly",
+            "triangles": 24,
+            "points": 14
+          },
+          {
+            "node": "Collision2-convcolonly",
+            "triangles": 64,
+            "points": 34
+          }
+        ],
+        "naming": "Godot makes a convex collision shape of each node whose name ends in -convcolonly (and drops its mesh). Other engines: use these meshes as convex colliders (Unreal: rename to UCX_\u003Cmesh\u003E_00\u2026)."
+      },
+      "materials": [
+        {
+          "name": "Rock",
+          "alpha": "opaque",
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "vertexColors": "COLOR_0 RGB: painted light (lighter tops and worn edges, darker cracks and foot), to multiply with the base colour. A: how worn the edge is (0\u20131), a mask for a shader of your own (opaque materials ignore it).",
+      "edgeWear": 0.4
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "rock",
+      "rockKind": "pillar",
+      "name": "Stone pillar 05",
+      "recipe": "Stone_pillar_05.noorrock.json",
+      "seed": 31677,
+      "style": "faceted",
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the middle of where it meets the ground",
+        "sunk": 0.711,
+        "note": "the base reaches this far below the pivot, so it sits in uneven ground without gaps"
+      },
+      "bounds": {
+        "min": [
+          -1.216,
+          -0.711,
+          -1.045
+        ],
+        "max": [
+          1.117,
+          4.029,
+          1.045
+        ],
+        "size": [
+          2.333,
+          4.74,
+          2.091
+        ]
+      },
+      "heightMetres": 4.74,
+      "widthMetres": 2.333,
+      "texture": {
+        "size": 0,
+        "tileMetres": 1.5,
+        "note": "UVs are projected in metres (one tile covers tileMetres), so every rock shares one texel density"
+      },
+      "files": [
+        "Stone_pillar_05_LOD0.glb",
+        "Stone_pillar_05_LOD1.glb",
+        "Stone_pillar_05_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Stone_pillar_05_LOD0.glb",
+          "node": null,
+          "triangles": 1395,
+          "visibleFrom": 0,
+          "visibleTo": 56.9
+        },
+        {
+          "level": 1,
+          "file": "Stone_pillar_05_LOD1.glb",
+          "node": null,
+          "triangles": 556,
+          "visibleFrom": 56.9,
+          "visibleTo": 142.2
+        },
+        {
+          "level": 2,
+          "file": "Stone_pillar_05_LOD2.glb",
+          "node": null,
+          "triangles": 199,
+          "visibleFrom": 142.2,
+          "visibleTo": 0
+        }
+      ],
+      "collision": {
+        "shape": "convex",
+        "level": 0,
+        "pieces": [
+          {
+            "node": "Collision-convcolonly",
+            "triangles": 28,
+            "points": 16
+          },
+          {
+            "node": "Collision2-convcolonly",
+            "triangles": 64,
+            "points": 34
+          }
+        ],
+        "naming": "Godot makes a convex collision shape of each node whose name ends in -convcolonly (and drops its mesh). Other engines: use these meshes as convex colliders (Unreal: rename to UCX_\u003Cmesh\u003E_00\u2026)."
+      },
+      "materials": [
+        {
+          "name": "Rock",
+          "alpha": "opaque",
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "vertexColors": "COLOR_0 RGB: painted light (lighter tops and worn edges, darker cracks and foot), to multiply with the base colour. A: how worn the edge is (0\u20131), a mask for a shader of your own (opaque materials ignore it).",
+      "edgeWear": 0.4
+    }
+  ]
+}

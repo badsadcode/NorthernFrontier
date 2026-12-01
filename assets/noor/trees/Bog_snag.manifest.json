@@ -1,0 +1,1000 @@
+{
+  "generator": "NoorMD NoorForm",
+  "kind": "tree variety pack",
+  "name": "Bog snag",
+  "variants": [
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Bog snag 01",
+      "profile": null,
+      "catalogue": null,
+      "species": "bog_snag",
+      "variant": "A",
+      "recipe": "Bog_snag_01.noortree.json",
+      "seed": 1,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -2.912,
+          -0.917,
+          -1.322
+        ],
+        "max": [
+          2.456,
+          9.018,
+          1.164
+        ],
+        "size": [
+          5.368,
+          9.936,
+          2.485
+        ]
+      },
+      "height": 9,
+      "heightMetres": 9.018,
+      "widthMetres": 5.368,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Bog_snag_01_LOD0.glb",
+        "Bog_snag_01_LOD1.glb",
+        "Bog_snag_01_LOD2.glb",
+        "Bog_snag_01_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Bog_snag_01_LOD0.glb",
+          "node": null,
+          "triangles": 4127,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -2.912,
+              -0.917,
+              -1.322
+            ],
+            "max": [
+              2.456,
+              9.018,
+              1.164
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 22.55
+        },
+        {
+          "level": 1,
+          "file": "Bog_snag_01_LOD1.glb",
+          "node": null,
+          "triangles": 2063,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -2.912,
+              -0.921,
+              -1.344
+            ],
+            "max": [
+              2.456,
+              9.012,
+              1.164
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 22.55,
+          "visibleTo": 56.36
+        },
+        {
+          "level": 2,
+          "file": "Bog_snag_01_LOD2.glb",
+          "node": null,
+          "triangles": 833,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -2.912,
+              -0.888,
+              -1.309
+            ],
+            "max": [
+              2.463,
+              9.013,
+              1.122
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk"
+          ],
+          "visibleFrom": 56.36,
+          "visibleTo": 140.91
+        },
+        {
+          "level": 3,
+          "file": "Bog_snag_01_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -2.912,
+              0,
+              -2.912
+            ],
+            "max": [
+              2.912,
+              9.018,
+              2.912
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 140.91,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Moss",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 330,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Bog snag 02",
+      "profile": null,
+      "catalogue": null,
+      "species": "bog_snag",
+      "variant": "B",
+      "recipe": "Bog_snag_02.noortree.json",
+      "seed": 7920,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -1.758,
+          -0.899,
+          -2.429
+        ],
+        "max": [
+          1.782,
+          7.534,
+          3.827
+        ],
+        "size": [
+          3.54,
+          8.433,
+          6.257
+        ]
+      },
+      "height": 7.512584831105817,
+      "heightMetres": 7.534,
+      "widthMetres": 6.257,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Bog_snag_02_LOD0.glb",
+        "Bog_snag_02_LOD1.glb",
+        "Bog_snag_02_LOD2.glb",
+        "Bog_snag_02_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Bog_snag_02_LOD0.glb",
+          "node": null,
+          "triangles": 4256,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -1.758,
+              -0.899,
+              -2.429
+            ],
+            "max": [
+              1.782,
+              7.534,
+              3.827
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 18.84
+        },
+        {
+          "level": 1,
+          "file": "Bog_snag_02_LOD1.glb",
+          "node": null,
+          "triangles": 2063,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -1.758,
+              -0.907,
+              -2.409
+            ],
+            "max": [
+              1.841,
+              7.533,
+              3.827
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 18.84,
+          "visibleTo": 47.09
+        },
+        {
+          "level": 2,
+          "file": "Bog_snag_02_LOD2.glb",
+          "node": null,
+          "triangles": 886,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -1.758,
+              -0.882,
+              -2.411
+            ],
+            "max": [
+              1.782,
+              7.531,
+              3.827
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 47.09,
+          "visibleTo": 117.72
+        },
+        {
+          "level": 3,
+          "file": "Bog_snag_02_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -3.827,
+              0,
+              -3.827
+            ],
+            "max": [
+              3.827,
+              7.534,
+              3.827
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 117.72,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Moss",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 520,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Bog snag 03",
+      "profile": null,
+      "catalogue": null,
+      "species": "bog_snag",
+      "variant": "C",
+      "recipe": "Bog_snag_03.noortree.json",
+      "seed": 15839,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -2.105,
+          -0.629,
+          -1.419
+        ],
+        "max": [
+          1.275,
+          8.292,
+          2.997
+        ],
+        "size": [
+          3.381,
+          8.921,
+          4.416
+        ]
+      },
+      "height": 8.2871524047978,
+      "heightMetres": 8.292,
+      "widthMetres": 4.416,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Bog_snag_03_LOD0.glb",
+        "Bog_snag_03_LOD1.glb",
+        "Bog_snag_03_LOD2.glb",
+        "Bog_snag_03_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Bog_snag_03_LOD0.glb",
+          "node": null,
+          "triangles": 4160,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -2.105,
+              -0.629,
+              -1.419
+            ],
+            "max": [
+              1.275,
+              8.292,
+              2.997
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 20.73
+        },
+        {
+          "level": 1,
+          "file": "Bog_snag_03_LOD1.glb",
+          "node": null,
+          "triangles": 2127,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -2.095,
+              -0.599,
+              -1.413
+            ],
+            "max": [
+              1.295,
+              8.292,
+              2.838
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 20.73,
+          "visibleTo": 51.82
+        },
+        {
+          "level": 2,
+          "file": "Bog_snag_03_LOD2.glb",
+          "node": null,
+          "triangles": 844,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -2.092,
+              -0.6,
+              -1.413
+            ],
+            "max": [
+              1.262,
+              8.292,
+              2.838
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 51.82,
+          "visibleTo": 129.55
+        },
+        {
+          "level": 3,
+          "file": "Bog_snag_03_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -2.997,
+              0,
+              -2.997
+            ],
+            "max": [
+              2.997,
+              8.292,
+              2.997
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 129.55,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Moss",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 370,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Bog snag 04",
+      "profile": null,
+      "catalogue": null,
+      "species": "bog_snag",
+      "variant": "D",
+      "recipe": "Bog_snag_04.noortree.json",
+      "seed": 23758,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -1.899,
+          -0.753,
+          -1.816
+        ],
+        "max": [
+          3.167,
+          9.065,
+          2.289
+        ],
+        "size": [
+          5.066,
+          9.819,
+          4.105
+        ]
+      },
+      "height": 9.061719978489784,
+      "heightMetres": 9.065,
+      "widthMetres": 5.066,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Bog_snag_04_LOD0.glb",
+        "Bog_snag_04_LOD1.glb",
+        "Bog_snag_04_LOD2.glb",
+        "Bog_snag_04_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Bog_snag_04_LOD0.glb",
+          "node": null,
+          "triangles": 4128,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -1.899,
+              -0.753,
+              -1.816
+            ],
+            "max": [
+              3.167,
+              9.065,
+              2.289
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 22.66
+        },
+        {
+          "level": 1,
+          "file": "Bog_snag_04_LOD1.glb",
+          "node": null,
+          "triangles": 2095,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -1.88,
+              -0.76,
+              -1.806
+            ],
+            "max": [
+              3.163,
+              9.065,
+              2.367
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 22.66,
+          "visibleTo": 56.66
+        },
+        {
+          "level": 2,
+          "file": "Bog_snag_04_LOD2.glb",
+          "node": null,
+          "triangles": 812,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -1.9,
+              -0.72,
+              -1.819
+            ],
+            "max": [
+              3.163,
+              9.065,
+              2.255
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk"
+          ],
+          "visibleFrom": 56.66,
+          "visibleTo": 141.65
+        },
+        {
+          "level": 3,
+          "file": "Bog_snag_04_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -3.167,
+              0,
+              -3.167
+            ],
+            "max": [
+              3.167,
+              9.065,
+              3.167
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 141.65,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Moss",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 358,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Bog snag 05",
+      "profile": null,
+      "catalogue": null,
+      "species": "bog_snag",
+      "variant": "E",
+      "recipe": "Bog_snag_05.noortree.json",
+      "seed": 31677,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -1.326,
+          -0.784,
+          -1.734
+        ],
+        "max": [
+          3.751,
+          9.854,
+          3.165
+        ],
+        "size": [
+          5.076,
+          10.638,
+          4.899
+        ]
+      },
+      "height": 9.836287552181766,
+      "heightMetres": 9.854,
+      "widthMetres": 5.076,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Bog_snag_05_LOD0.glb",
+        "Bog_snag_05_LOD1.glb",
+        "Bog_snag_05_LOD2.glb",
+        "Bog_snag_05_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Bog_snag_05_LOD0.glb",
+          "node": null,
+          "triangles": 4160,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -1.326,
+              -0.784,
+              -1.734
+            ],
+            "max": [
+              3.751,
+              9.854,
+              3.165
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 24.64
+        },
+        {
+          "level": 1,
+          "file": "Bog_snag_05_LOD1.glb",
+          "node": null,
+          "triangles": 2064,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -1.361,
+              -0.812,
+              -1.738
+            ],
+            "max": [
+              3.751,
+              9.854,
+              3.165
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 24.64,
+          "visibleTo": 61.59
+        },
+        {
+          "level": 2,
+          "file": "Bog_snag_05_LOD2.glb",
+          "node": null,
+          "triangles": 929,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -1.302,
+              -0.776,
+              -1.681
+            ],
+            "max": [
+              3.751,
+              9.854,
+              3.164
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 61.59,
+          "visibleTo": 153.97
+        },
+        {
+          "level": 3,
+          "file": "Bog_snag_05_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -3.751,
+              0,
+              -3.751
+            ],
+            "max": [
+              3.751,
+              9.854,
+              3.751
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 153.97,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Moss",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 390,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    }
+  ]
+}

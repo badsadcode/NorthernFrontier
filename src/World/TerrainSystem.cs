@@ -36,7 +36,7 @@ public partial class TerrainSystem : Node3D
         public MeshInstance3D Mesh;
         public List<PlantInst> Plants;
         public MultiMeshInstance3D[] Veg;
-        public bool VegNear;
+        public bool VegNear; public Vector3 VegFocus; public int VegLod = -9;
         public Rid Body; public bool HasBody;
         public Vector3[] Faces;
         public StaticBody3D Ground;
@@ -243,6 +243,15 @@ public partial class TerrainSystem : Node3D
                 if (needCol && !ch.HasBody && ch.Faces != null && ch.Plants != null) AddBody(ch);
                 if (!needCol && ch.HasBody && (Math.Abs(dx) > 2 || Math.Abs(dz) > 2)) RemoveBody(ch);
             }
+        // re-band vegetation near the focus as it moves (cheap: only chunks inside the middle band)
+        int reb = 0;
+        foreach (var ch in _chunks.Values) if (ch.Lod == 0 && ch.Plants != null && reb < 3)
+        {
+            float cx = (ch.Cx + 0.5f) * ChunkSize, cz = (ch.Cz + 0.5f) * ChunkSize;
+            float nearest = MathF.Max(0, new Vector2(cx - Focus.X, cz - Focus.Z).Length() - ChunkSize * 0.71f);
+            bool wantBand = nearest < Band1 + 25;
+            if (wantBand != ch.VegNear || wantBand && ch.VegFocus.DistanceTo(Focus) >= 18f) { UpdateVeg(ch); reb++; }
+        }
         // drop far chunks
         List<long> drop = null;
         foreach (var (k, ch) in _chunks) if (!want.Contains(k) && !_building.Contains(k)) (drop ??= new()).Add(k);
@@ -264,51 +273,69 @@ public partial class TerrainSystem : Node3D
         UpdateVeg(ch);
     }
 
+    // Distance bands for Noor trees: 0 = close (LOD1), 1 = middle (LOD2), 2 = far (textured billboard)
+    public float Band0 = 38f, Band1 = 115f;
+
     void UpdateVeg(Chunk ch)
     {
         bool show = ch.Lod <= 1 && ch.Plants != null;
-        if (!show)
+        if (!show) { ClearVeg(ch); return; }
+        // banded chunks are those whose nearest point is within the middle band (+ margin)
+        float cx = (ch.Cx + 0.5f) * ChunkSize, cz = (ch.Cz + 0.5f) * ChunkSize;
+        float nearest = MathF.Max(0, new Vector2(cx - Focus.X, cz - Focus.Z).Length() - ChunkSize * 0.71f);
+        bool banded = ch.Lod == 0 && nearest < Band1 + 25;
+        if (ch.Veg != null && !banded && !ch.VegNear && ch.VegLod == ch.Lod) return; // unchanged far chunk
+        if (ch.Veg != null && banded && ch.VegNear && ch.VegFocus.DistanceTo(Focus) < 18f) return;
+        ClearVeg(ch);
+        ch.VegNear = banded; ch.VegFocus = Focus; ch.VegLod = ch.Lod;
+        var groups = new Dictionary<(int kind, int variant, int band), List<Transform3D>>();
+        foreach (var p in ch.Plants)
         {
-            if (ch.Veg != null) foreach (var m in ch.Veg) m?.QueueFree();
-            ch.Veg = null; return;
-        }
-        bool near = ch.Lod == 0;
-        if (ch.Veg != null && ch.VegNear == near) return;
-        if (ch.Veg == null)
-        {
-            ch.Veg = new MultiMeshInstance3D[(int)Flora.Count];
-            var groups = new List<Transform3D>[(int)Flora.Count];
-            foreach (var p in ch.Plants) (groups[(int)p.Kind] ??= new()).Add(new Transform3D(new Basis(Vector3.Up, p.Yaw).Scaled(Vector3.One * p.Scale), p.Pos));
-            for (int f = 0; f < (int)Flora.Count; f++)
+            int f = (int)p.Kind; int variant = 0, band;
+            float d = banded ? new Vector2(p.Pos.X - Focus.X, p.Pos.Z - Focus.Z).Length() : 9999;
+            bool noor = NoorFlora.Ready && NoorFlora.Sets.TryGetValue(p.Kind, out var vars);
+            float scale = p.Scale;
+            if (noor)
             {
-                if (groups[f] == null) continue;
-                var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, InstanceCount = groups[f].Count };
-                var buf = new float[groups[f].Count * 12];
-                for (int i = 0; i < groups[f].Count; i++)
-                {
-                    var t = groups[f][i]; var b = t.Basis;
-                    int o = i * 12;
-                    buf[o] = b.X.X; buf[o + 1] = b.Y.X; buf[o + 2] = b.Z.X; buf[o + 3] = t.Origin.X;
-                    buf[o + 4] = b.X.Y; buf[o + 5] = b.Y.Y; buf[o + 6] = b.Z.Y; buf[o + 7] = t.Origin.Y;
-                    buf[o + 8] = b.X.Z; buf[o + 9] = b.Y.Z; buf[o + 10] = b.Z.Z; buf[o + 11] = t.Origin.Z;
-                }
-                mm.Buffer = buf;
-                var mi = new MultiMeshInstance3D { Multimesh = mm };
-                mi.CastShadow = Foliage.IsTree[f] ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off;
-                AddChild(mi);
-                ch.Veg[f] = mi;
+                var vs = NoorFlora.Sets[p.Kind];
+                variant = (int)(Hash.U((int)p.Pos.X, (int)p.Pos.Z, 77) % (uint)vs.Length);
+                band = d < Band0 ? 0 : d < Band1 ? 1 : 2;
+                if (vs[variant].Lod[band] == null) { if (band == 2 && !Foliage.IsTree[f]) continue; band = vs[variant].Lod[1] != null ? 1 : 0; }
+                scale *= NoorFlora.ScaleOf(p.Kind);
             }
+            else
+            {
+                band = ch.Lod == 0 ? 0 : 2;
+                bool small = !Foliage.IsTree[f] && p.Kind != Flora.Boulder;
+                if (band == 2 && small) continue;
+            }
+            var key = (f, noor ? variant : -1, band);
+            if (!groups.TryGetValue(key, out var l)) groups[key] = l = new();
+            l.Add(new Transform3D(new Basis(Vector3.Up, p.Yaw).Scaled(Vector3.One * scale), p.Pos));
         }
-        ch.VegNear = near;
-        for (int f = 0; f < (int)Flora.Count; f++)
+        var list = new List<MultiMeshInstance3D>();
+        foreach (var ((f, variant, band), xs) in groups)
         {
-            var mi = ch.Veg[f]; if (mi == null) continue;
-            bool small = !Foliage.IsTree[f] && f != (int)Flora.Boulder;
-            mi.Multimesh.Mesh = near ? Foliage.Near[f] : Foliage.Far[f];
-            mi.Visible = near || !small;
-            if (Foliage.IsTree[f]) mi.CastShadow = near ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off;
+            Mesh mesh = variant >= 0 ? NoorFlora.Sets[(Flora)f][variant].Lod[band] : band == 0 ? Foliage.Near[f] : Foliage.Far[f];
+            if (mesh == null) continue;
+            var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, Mesh = mesh, InstanceCount = xs.Count };
+            var buf = new float[xs.Count * 12];
+            for (int i = 0; i < xs.Count; i++)
+            {
+                var t = xs[i]; var b = t.Basis; int o = i * 12;
+                buf[o] = b.X.X; buf[o + 1] = b.Y.X; buf[o + 2] = b.Z.X; buf[o + 3] = t.Origin.X;
+                buf[o + 4] = b.X.Y; buf[o + 5] = b.Y.Y; buf[o + 6] = b.Z.Y; buf[o + 7] = t.Origin.Y;
+                buf[o + 8] = b.X.Z; buf[o + 9] = b.Y.Z; buf[o + 10] = b.Z.Z; buf[o + 11] = t.Origin.Z;
+            }
+            mm.Buffer = buf;
+            bool shadow = band < 2 && (Foliage.IsTree[f] || f == (int)Flora.Boulder) && (band == 0 || ShadowsMidTrees);
+            var mi = new MultiMeshInstance3D { Multimesh = mm, CastShadow = shadow ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off };
+            AddChild(mi); list.Add(mi);
         }
+        ch.Veg = list.ToArray();
     }
+    public bool ShadowsMidTrees = true;
+    void ClearVeg(Chunk ch) { if (ch.Veg != null) foreach (var m in ch.Veg) if (m != null && IsInstanceValid(m)) m.QueueFree(); ch.Veg = null; }
 
     static Shape3D[] _trunkShapes;
     void AddBody(Chunk ch)
@@ -345,7 +372,7 @@ public partial class TerrainSystem : Node3D
     void Free(Chunk ch)
     {
         ch.Mesh?.QueueFree();
-        if (ch.Veg != null) foreach (var m in ch.Veg) m?.QueueFree();
+        ClearVeg(ch);
         RemoveBody(ch);
     }
 

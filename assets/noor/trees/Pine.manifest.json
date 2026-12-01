@@ -1,0 +1,1002 @@
+{
+  "generator": "NoorMD NoorForm",
+  "kind": "tree variety pack",
+  "name": "Pine",
+  "variants": [
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Pine 01",
+      "profile": null,
+      "catalogue": null,
+      "species": "pine",
+      "variant": "A",
+      "recipe": "Pine_01.noortree.json",
+      "seed": 1,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -4.099,
+          -0.38,
+          -3.617
+        ],
+        "max": [
+          3.734,
+          16.823,
+          3.993
+        ],
+        "size": [
+          7.833,
+          17.202,
+          7.61
+        ]
+      },
+      "height": 16,
+      "heightMetres": 16.823,
+      "widthMetres": 7.833,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Pine_01_LOD0.glb",
+        "Pine_01_LOD1.glb",
+        "Pine_01_LOD2.glb",
+        "Pine_01_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Pine_01_LOD0.glb",
+          "node": null,
+          "triangles": 3469,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -4.099,
+              -0.38,
+              -3.617
+            ],
+            "max": [
+              3.734,
+              16.823,
+              3.993
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 42.06
+        },
+        {
+          "level": 1,
+          "file": "Pine_01_LOD1.glb",
+          "node": null,
+          "triangles": 2094,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -4.732,
+              -0.379,
+              -5.002
+            ],
+            "max": [
+              4.453,
+              16.341,
+              4.901
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 42.06,
+          "visibleTo": 105.14
+        },
+        {
+          "level": 2,
+          "file": "Pine_01_LOD2.glb",
+          "node": null,
+          "triangles": 1031,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -4.798,
+              -0.379,
+              -4.911
+            ],
+            "max": [
+              4.964,
+              16.005,
+              6.449
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 105.14,
+          "visibleTo": 262.85
+        },
+        {
+          "level": 3,
+          "file": "Pine_01_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -4.099,
+              0,
+              -4.099
+            ],
+            "max": [
+              4.099,
+              16.823,
+              4.099
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 262.85,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 250,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Pine 02",
+      "profile": null,
+      "catalogue": null,
+      "species": "pine",
+      "variant": "B",
+      "recipe": "Pine_02.noortree.json",
+      "seed": 7920,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -3.708,
+          -0.227,
+          -3.527
+        ],
+        "max": [
+          3.421,
+          14.648,
+          3.628
+        ],
+        "size": [
+          7.129,
+          14.875,
+          7.155
+        ]
+      },
+      "height": 13.355706366410342,
+      "heightMetres": 14.648,
+      "widthMetres": 7.155,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Pine_02_LOD0.glb",
+        "Pine_02_LOD1.glb",
+        "Pine_02_LOD2.glb",
+        "Pine_02_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Pine_02_LOD0.glb",
+          "node": null,
+          "triangles": 3259,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.708,
+              -0.227,
+              -3.527
+            ],
+            "max": [
+              3.421,
+              14.648,
+              3.628
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 36.62
+        },
+        {
+          "level": 1,
+          "file": "Pine_02_LOD1.glb",
+          "node": null,
+          "triangles": 2070,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -4.209,
+              -0.228,
+              -4.376
+            ],
+            "max": [
+              4.58,
+              14.467,
+              5.272
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 36.62,
+          "visibleTo": 91.55
+        },
+        {
+          "level": 2,
+          "file": "Pine_02_LOD2.glb",
+          "node": null,
+          "triangles": 1010,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -4.862,
+              -0.226,
+              -3.832
+            ],
+            "max": [
+              4.22,
+              13.362,
+              3.764
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 91.55,
+          "visibleTo": 228.88
+        },
+        {
+          "level": 3,
+          "file": "Pine_02_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -3.708,
+              0,
+              -3.708
+            ],
+            "max": [
+              3.708,
+              14.648,
+              3.708
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 228.88,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 260,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Pine 03",
+      "profile": null,
+      "catalogue": null,
+      "species": "pine",
+      "variant": "C",
+      "recipe": "Pine_03.noortree.json",
+      "seed": 15839,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -3.833,
+          -0.226,
+          -3.548
+        ],
+        "max": [
+          3.496,
+          14.921,
+          3.547
+        ],
+        "size": [
+          7.329,
+          15.146,
+          7.094
+        ]
+      },
+      "height": 14.7327153863072,
+      "heightMetres": 14.921,
+      "widthMetres": 7.329,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Pine_03_LOD0.glb",
+        "Pine_03_LOD1.glb",
+        "Pine_03_LOD2.glb",
+        "Pine_03_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Pine_03_LOD0.glb",
+          "node": null,
+          "triangles": 3320,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.833,
+              -0.226,
+              -3.548
+            ],
+            "max": [
+              3.496,
+              14.921,
+              3.547
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 37.3
+        },
+        {
+          "level": 1,
+          "file": "Pine_03_LOD1.glb",
+          "node": null,
+          "triangles": 2094,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -4.609,
+              -0.225,
+              -4.231
+            ],
+            "max": [
+              4.424,
+              14.733,
+              4.65
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 37.3,
+          "visibleTo": 93.25
+        },
+        {
+          "level": 2,
+          "file": "Pine_03_LOD2.glb",
+          "node": null,
+          "triangles": 1031,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -5.088,
+              -0.225,
+              -4.846
+            ],
+            "max": [
+              4.409,
+              14.733,
+              3.992
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 93.25,
+          "visibleTo": 233.14
+        },
+        {
+          "level": 3,
+          "file": "Pine_03_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -3.833,
+              0,
+              -3.833
+            ],
+            "max": [
+              3.833,
+              14.921,
+              3.833
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 233.14,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 264,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Pine 04",
+      "profile": null,
+      "catalogue": null,
+      "species": "pine",
+      "variant": "D",
+      "recipe": "Pine_04.noortree.json",
+      "seed": 23758,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -3.87,
+          -0.274,
+          -3.776
+        ],
+        "max": [
+          3.899,
+          16.117,
+          4.083
+        ],
+        "size": [
+          7.769,
+          16.391,
+          7.858
+        ]
+      },
+      "height": 16.10972440620406,
+      "heightMetres": 16.117,
+      "widthMetres": 7.858,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Pine_04_LOD0.glb",
+        "Pine_04_LOD1.glb",
+        "Pine_04_LOD2.glb",
+        "Pine_04_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Pine_04_LOD0.glb",
+          "node": null,
+          "triangles": 3358,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.87,
+              -0.274,
+              -3.776
+            ],
+            "max": [
+              3.899,
+              16.117,
+              4.083
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 40.29
+        },
+        {
+          "level": 1,
+          "file": "Pine_04_LOD1.glb",
+          "node": null,
+          "triangles": 2073,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -4.299,
+              -0.275,
+              -4.598
+            ],
+            "max": [
+              4.641,
+              16.31,
+              5.281
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 40.29,
+          "visibleTo": 100.73
+        },
+        {
+          "level": 2,
+          "file": "Pine_04_LOD2.glb",
+          "node": null,
+          "triangles": 1010,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -6.106,
+              -0.271,
+              -5.658
+            ],
+            "max": [
+              3.714,
+              16.117,
+              4.96
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 100.73,
+          "visibleTo": 251.83
+        },
+        {
+          "level": 3,
+          "file": "Pine_04_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -4.083,
+              0,
+              -4.083
+            ],
+            "max": [
+              4.083,
+              16.117,
+              4.083
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 251.83,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 260,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Pine 05",
+      "profile": null,
+      "catalogue": null,
+      "species": "pine",
+      "variant": "E",
+      "recipe": "Pine_05.noortree.json",
+      "seed": 31677,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -4.132,
+          -0.274,
+          -4.242
+        ],
+        "max": [
+          3.937,
+          17.629,
+          4.308
+        ],
+        "size": [
+          8.069,
+          17.902,
+          8.55
+        ]
+      },
+      "height": 17.486733426100916,
+      "heightMetres": 17.629,
+      "widthMetres": 8.55,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Pine_05_LOD0.glb",
+        "Pine_05_LOD1.glb",
+        "Pine_05_LOD2.glb",
+        "Pine_05_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Pine_05_LOD0.glb",
+          "node": null,
+          "triangles": 3571,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -4.132,
+              -0.274,
+              -4.242
+            ],
+            "max": [
+              3.937,
+              17.629,
+              4.308
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 44.07
+        },
+        {
+          "level": 1,
+          "file": "Pine_05_LOD1.glb",
+          "node": null,
+          "triangles": 2073,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -4.998,
+              -0.275,
+              -5.28
+            ],
+            "max": [
+              4.742,
+              17.656,
+              5.016
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 44.07,
+          "visibleTo": 110.18
+        },
+        {
+          "level": 2,
+          "file": "Pine_05_LOD2.glb",
+          "node": null,
+          "triangles": 1031,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -5.914,
+              -0.273,
+              -3.73
+            ],
+            "max": [
+              4.537,
+              17.717,
+              5.143
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 110.18,
+          "visibleTo": 275.45
+        },
+        {
+          "level": 3,
+          "file": "Pine_05_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -4.308,
+              0,
+              -4.308
+            ],
+            "max": [
+              4.308,
+              17.629,
+              4.308
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 275.45,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 250,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    }
+  ]
+}

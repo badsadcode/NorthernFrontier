@@ -1,0 +1,607 @@
+{
+  "generator": "NoorMD NoorForm",
+  "kind": "rock variety pack",
+  "name": "Rocky outcrop",
+  "variants": [
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "rock",
+      "rockKind": "outcrop",
+      "name": "Rocky outcrop 01",
+      "recipe": "Rocky_outcrop_01.noorrock.json",
+      "seed": 1,
+      "style": "faceted",
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the middle of where it meets the ground",
+        "sunk": 0.468,
+        "note": "the base reaches this far below the pivot, so it sits in uneven ground without gaps"
+      },
+      "bounds": {
+        "min": [
+          -2.964,
+          -0.468,
+          -2.115
+        ],
+        "max": [
+          2.964,
+          2.653,
+          2.115
+        ],
+        "size": [
+          5.928,
+          3.121,
+          4.231
+        ]
+      },
+      "heightMetres": 3.12,
+      "widthMetres": 5.928,
+      "texture": {
+        "size": 0,
+        "tileMetres": 1.5,
+        "note": "UVs are projected in metres (one tile covers tileMetres), so every rock shares one texel density"
+      },
+      "files": [
+        "Rocky_outcrop_01_LOD0.glb",
+        "Rocky_outcrop_01_LOD1.glb",
+        "Rocky_outcrop_01_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Rocky_outcrop_01_LOD0.glb",
+          "node": null,
+          "triangles": 2275,
+          "visibleFrom": 0,
+          "visibleTo": 71.1
+        },
+        {
+          "level": 1,
+          "file": "Rocky_outcrop_01_LOD1.glb",
+          "node": null,
+          "triangles": 930,
+          "visibleFrom": 71.1,
+          "visibleTo": 177.8
+        },
+        {
+          "level": 2,
+          "file": "Rocky_outcrop_01_LOD2.glb",
+          "node": null,
+          "triangles": 361,
+          "visibleFrom": 177.8,
+          "visibleTo": 0
+        }
+      ],
+      "collision": {
+        "shape": "convex",
+        "level": 0,
+        "pieces": [
+          {
+            "node": "Collision-convcolonly",
+            "triangles": 48,
+            "points": 26
+          },
+          {
+            "node": "Collision2-convcolonly",
+            "triangles": 52,
+            "points": 28
+          },
+          {
+            "node": "Collision3-convcolonly",
+            "triangles": 32,
+            "points": 18
+          },
+          {
+            "node": "Collision4-convcolonly",
+            "triangles": 64,
+            "points": 34
+          }
+        ],
+        "naming": "Godot makes a convex collision shape of each node whose name ends in -convcolonly (and drops its mesh). Other engines: use these meshes as convex colliders (Unreal: rename to UCX_\u003Cmesh\u003E_00\u2026)."
+      },
+      "materials": [
+        {
+          "name": "Rock",
+          "alpha": "opaque",
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Moss",
+          "alpha": "opaque",
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "vertexColors": "COLOR_0 RGB: painted light (lighter tops and worn edges, darker cracks and foot, a green fringe round the moss), to multiply with the base colour. A: how worn the edge is (0\u20131), a mask for a shader of your own (opaque materials ignore it).",
+      "edgeWear": 0.4
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "rock",
+      "rockKind": "outcrop",
+      "name": "Rocky outcrop 02",
+      "recipe": "Rocky_outcrop_02.noorrock.json",
+      "seed": 7920,
+      "style": "faceted",
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the middle of where it meets the ground",
+        "sunk": 0.401,
+        "note": "the base reaches this far below the pivot, so it sits in uneven ground without gaps"
+      },
+      "bounds": {
+        "min": [
+          -2.426,
+          -0.401,
+          -1.87
+        ],
+        "max": [
+          2.426,
+          2.286,
+          1.87
+        ],
+        "size": [
+          4.852,
+          2.687,
+          3.741
+        ]
+      },
+      "heightMetres": 2.674,
+      "widthMetres": 4.852,
+      "texture": {
+        "size": 0,
+        "tileMetres": 1.5,
+        "note": "UVs are projected in metres (one tile covers tileMetres), so every rock shares one texel density"
+      },
+      "files": [
+        "Rocky_outcrop_02_LOD0.glb",
+        "Rocky_outcrop_02_LOD1.glb",
+        "Rocky_outcrop_02_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Rocky_outcrop_02_LOD0.glb",
+          "node": null,
+          "triangles": 2267,
+          "visibleFrom": 0,
+          "visibleTo": 58.2
+        },
+        {
+          "level": 1,
+          "file": "Rocky_outcrop_02_LOD1.glb",
+          "node": null,
+          "triangles": 770,
+          "visibleFrom": 58.2,
+          "visibleTo": 145.6
+        },
+        {
+          "level": 2,
+          "file": "Rocky_outcrop_02_LOD2.glb",
+          "node": null,
+          "triangles": 358,
+          "visibleFrom": 145.6,
+          "visibleTo": 0
+        }
+      ],
+      "collision": {
+        "shape": "convex",
+        "level": 0,
+        "pieces": [
+          {
+            "node": "Collision-convcolonly",
+            "triangles": 50,
+            "points": 27
+          },
+          {
+            "node": "Collision2-convcolonly",
+            "triangles": 52,
+            "points": 28
+          },
+          {
+            "node": "Collision3-convcolonly",
+            "triangles": 50,
+            "points": 27
+          },
+          {
+            "node": "Collision4-convcolonly",
+            "triangles": 44,
+            "points": 24
+          }
+        ],
+        "naming": "Godot makes a convex collision shape of each node whose name ends in -convcolonly (and drops its mesh). Other engines: use these meshes as convex colliders (Unreal: rename to UCX_\u003Cmesh\u003E_00\u2026)."
+      },
+      "materials": [
+        {
+          "name": "Rock",
+          "alpha": "opaque",
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Moss",
+          "alpha": "opaque",
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "vertexColors": "COLOR_0 RGB: painted light (lighter tops and worn edges, darker cracks and foot, a green fringe round the moss), to multiply with the base colour. A: how worn the edge is (0\u20131), a mask for a shader of your own (opaque materials ignore it).",
+      "edgeWear": 0.4
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "rock",
+      "rockKind": "outcrop",
+      "name": "Rocky outcrop 03",
+      "recipe": "Rocky_outcrop_03.noorrock.json",
+      "seed": 15839,
+      "style": "faceted",
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the middle of where it meets the ground",
+        "sunk": 0.393,
+        "note": "the base reaches this far below the pivot, so it sits in uneven ground without gaps"
+      },
+      "bounds": {
+        "min": [
+          -2.621,
+          -0.393,
+          -1.992
+        ],
+        "max": [
+          2.557,
+          2.244,
+          1.992
+        ],
+        "size": [
+          5.178,
+          2.637,
+          3.985
+        ]
+      },
+      "heightMetres": 2.618,
+      "widthMetres": 5.176,
+      "texture": {
+        "size": 0,
+        "tileMetres": 1.5,
+        "note": "UVs are projected in metres (one tile covers tileMetres), so every rock shares one texel density"
+      },
+      "files": [
+        "Rocky_outcrop_03_LOD0.glb",
+        "Rocky_outcrop_03_LOD1.glb",
+        "Rocky_outcrop_03_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Rocky_outcrop_03_LOD0.glb",
+          "node": null,
+          "triangles": 2170,
+          "visibleFrom": 0,
+          "visibleTo": 62.1
+        },
+        {
+          "level": 1,
+          "file": "Rocky_outcrop_03_LOD1.glb",
+          "node": null,
+          "triangles": 742,
+          "visibleFrom": 62.1,
+          "visibleTo": 155.3
+        },
+        {
+          "level": 2,
+          "file": "Rocky_outcrop_03_LOD2.glb",
+          "node": null,
+          "triangles": 360,
+          "visibleFrom": 155.3,
+          "visibleTo": 0
+        }
+      ],
+      "collision": {
+        "shape": "convex",
+        "level": 0,
+        "pieces": [
+          {
+            "node": "Collision-convcolonly",
+            "triangles": 44,
+            "points": 24
+          },
+          {
+            "node": "Collision2-convcolonly",
+            "triangles": 50,
+            "points": 27
+          },
+          {
+            "node": "Collision3-convcolonly",
+            "triangles": 46,
+            "points": 25
+          },
+          {
+            "node": "Collision4-convcolonly",
+            "triangles": 32,
+            "points": 18
+          }
+        ],
+        "naming": "Godot makes a convex collision shape of each node whose name ends in -convcolonly (and drops its mesh). Other engines: use these meshes as convex colliders (Unreal: rename to UCX_\u003Cmesh\u003E_00\u2026)."
+      },
+      "materials": [
+        {
+          "name": "Rock",
+          "alpha": "opaque",
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Moss",
+          "alpha": "opaque",
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "vertexColors": "COLOR_0 RGB: painted light (lighter tops and worn edges, darker cracks and foot, a green fringe round the moss), to multiply with the base colour. A: how worn the edge is (0\u20131), a mask for a shader of your own (opaque materials ignore it).",
+      "edgeWear": 0.4
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "rock",
+      "rockKind": "outcrop",
+      "name": "Rocky outcrop 04",
+      "recipe": "Rocky_outcrop_04.noorrock.json",
+      "seed": 23758,
+      "style": "faceted",
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the middle of where it meets the ground",
+        "sunk": 0.429,
+        "note": "the base reaches this far below the pivot, so it sits in uneven ground without gaps"
+      },
+      "bounds": {
+        "min": [
+          -2.909,
+          -0.429,
+          -2.206
+        ],
+        "max": [
+          2.909,
+          2.436,
+          2.206
+        ],
+        "size": [
+          5.818,
+          2.866,
+          4.412
+        ]
+      },
+      "heightMetres": 2.863,
+      "widthMetres": 5.818,
+      "texture": {
+        "size": 0,
+        "tileMetres": 1.5,
+        "note": "UVs are projected in metres (one tile covers tileMetres), so every rock shares one texel density"
+      },
+      "files": [
+        "Rocky_outcrop_04_LOD0.glb",
+        "Rocky_outcrop_04_LOD1.glb",
+        "Rocky_outcrop_04_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Rocky_outcrop_04_LOD0.glb",
+          "node": null,
+          "triangles": 2216,
+          "visibleFrom": 0,
+          "visibleTo": 69.8
+        },
+        {
+          "level": 1,
+          "file": "Rocky_outcrop_04_LOD1.glb",
+          "node": null,
+          "triangles": 834,
+          "visibleFrom": 69.8,
+          "visibleTo": 174.5
+        },
+        {
+          "level": 2,
+          "file": "Rocky_outcrop_04_LOD2.glb",
+          "node": null,
+          "triangles": 359,
+          "visibleFrom": 174.5,
+          "visibleTo": 0
+        }
+      ],
+      "collision": {
+        "shape": "convex",
+        "level": 0,
+        "pieces": [
+          {
+            "node": "Collision-convcolonly",
+            "triangles": 58,
+            "points": 31
+          },
+          {
+            "node": "Collision2-convcolonly",
+            "triangles": 48,
+            "points": 26
+          },
+          {
+            "node": "Collision3-convcolonly",
+            "triangles": 48,
+            "points": 26
+          },
+          {
+            "node": "Collision4-convcolonly",
+            "triangles": 60,
+            "points": 32
+          }
+        ],
+        "naming": "Godot makes a convex collision shape of each node whose name ends in -convcolonly (and drops its mesh). Other engines: use these meshes as convex colliders (Unreal: rename to UCX_\u003Cmesh\u003E_00\u2026)."
+      },
+      "materials": [
+        {
+          "name": "Rock",
+          "alpha": "opaque",
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Moss",
+          "alpha": "opaque",
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "vertexColors": "COLOR_0 RGB: painted light (lighter tops and worn edges, darker cracks and foot, a green fringe round the moss), to multiply with the base colour. A: how worn the edge is (0\u20131), a mask for a shader of your own (opaque materials ignore it).",
+      "edgeWear": 0.4
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "rock",
+      "rockKind": "outcrop",
+      "name": "Rocky outcrop 05",
+      "recipe": "Rocky_outcrop_05.noorrock.json",
+      "seed": 31677,
+      "style": "faceted",
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the middle of where it meets the ground",
+        "sunk": 0.483,
+        "note": "the base reaches this far below the pivot, so it sits in uneven ground without gaps"
+      },
+      "bounds": {
+        "min": [
+          -2.824,
+          -0.483,
+          -2.335
+        ],
+        "max": [
+          2.812,
+          2.745,
+          2.335
+        ],
+        "size": [
+          5.636,
+          3.228,
+          4.67
+        ]
+      },
+      "heightMetres": 3.22,
+      "widthMetres": 5.627,
+      "texture": {
+        "size": 0,
+        "tileMetres": 1.5,
+        "note": "UVs are projected in metres (one tile covers tileMetres), so every rock shares one texel density"
+      },
+      "files": [
+        "Rocky_outcrop_05_LOD0.glb",
+        "Rocky_outcrop_05_LOD1.glb",
+        "Rocky_outcrop_05_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Rocky_outcrop_05_LOD0.glb",
+          "node": null,
+          "triangles": 2144,
+          "visibleFrom": 0,
+          "visibleTo": 67.5
+        },
+        {
+          "level": 1,
+          "file": "Rocky_outcrop_05_LOD1.glb",
+          "node": null,
+          "triangles": 710,
+          "visibleFrom": 67.5,
+          "visibleTo": 168.8
+        },
+        {
+          "level": 2,
+          "file": "Rocky_outcrop_05_LOD2.glb",
+          "node": null,
+          "triangles": 360,
+          "visibleFrom": 168.8,
+          "visibleTo": 0
+        }
+      ],
+      "collision": {
+        "shape": "convex",
+        "level": 0,
+        "pieces": [
+          {
+            "node": "Collision-convcolonly",
+            "triangles": 52,
+            "points": 28
+          },
+          {
+            "node": "Collision2-convcolonly",
+            "triangles": 46,
+            "points": 25
+          },
+          {
+            "node": "Collision3-convcolonly",
+            "triangles": 26,
+            "points": 15
+          },
+          {
+            "node": "Collision4-convcolonly",
+            "triangles": 48,
+            "points": 26
+          }
+        ],
+        "naming": "Godot makes a convex collision shape of each node whose name ends in -convcolonly (and drops its mesh). Other engines: use these meshes as convex colliders (Unreal: rename to UCX_\u003Cmesh\u003E_00\u2026)."
+      },
+      "materials": [
+        {
+          "name": "Rock",
+          "alpha": "opaque",
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Moss",
+          "alpha": "opaque",
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "vertexColors": "COLOR_0 RGB: painted light (lighter tops and worn edges, darker cracks and foot, a green fringe round the moss), to multiply with the base colour. A: how worn the edge is (0\u20131), a mask for a shader of your own (opaque materials ignore it).",
+      "edgeWear": 0.4
+    }
+  ]
+}

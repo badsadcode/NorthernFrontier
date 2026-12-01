@@ -61,6 +61,7 @@ public static class Settings
         ApplyGlobal();
         if (g == null) return;
         g.Terrain.SetQuality(Quality);
+        (g.Terrain.Band0, g.Terrain.Band1, g.Terrain.ShadowsMidTrees) = Quality switch { 0 => (20f, 70f, false), 2 => (55f, 160f, true), _ => (38f, 115f, true) };
         g.Sky.Quality = Quality == 0 ? 0.5f : 1f;
         g.Sky.Sun.DirectionalShadowMaxDistance = Quality switch { 0 => 60, 2 => 200, _ => 120 };
         g.Sky.Sun.ShadowEnabled = Quality > 0;

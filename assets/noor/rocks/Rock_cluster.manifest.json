@@ -1,0 +1,552 @@
+{
+  "generator": "NoorMD NoorForm",
+  "kind": "rock variety pack",
+  "name": "Rock cluster",
+  "variants": [
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "rock",
+      "rockKind": "cluster",
+      "name": "Rock cluster 01",
+      "recipe": "Rock_cluster_01.noorrock.json",
+      "seed": 1,
+      "style": "faceted",
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the middle of where it meets the ground",
+        "sunk": 0.334,
+        "note": "the base reaches this far below the pivot, so it sits in uneven ground without gaps"
+      },
+      "bounds": {
+        "min": [
+          -1.697,
+          -0.334,
+          -1.255
+        ],
+        "max": [
+          1.697,
+          1.929,
+          1.263
+        ],
+        "size": [
+          3.393,
+          2.263,
+          2.518
+        ]
+      },
+      "heightMetres": 2.224,
+      "widthMetres": 3.393,
+      "texture": {
+        "size": 0,
+        "tileMetres": 1.5,
+        "note": "UVs are projected in metres (one tile covers tileMetres), so every rock shares one texel density"
+      },
+      "files": [
+        "Rock_cluster_01_LOD0.glb",
+        "Rock_cluster_01_LOD1.glb",
+        "Rock_cluster_01_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Rock_cluster_01_LOD0.glb",
+          "node": null,
+          "triangles": 1573,
+          "visibleFrom": 0,
+          "visibleTo": 40.7
+        },
+        {
+          "level": 1,
+          "file": "Rock_cluster_01_LOD1.glb",
+          "node": null,
+          "triangles": 547,
+          "visibleFrom": 40.7,
+          "visibleTo": 101.8
+        },
+        {
+          "level": 2,
+          "file": "Rock_cluster_01_LOD2.glb",
+          "node": null,
+          "triangles": 227,
+          "visibleFrom": 101.8,
+          "visibleTo": 0
+        }
+      ],
+      "collision": {
+        "shape": "convex",
+        "level": 0,
+        "pieces": [
+          {
+            "node": "Collision-convcolonly",
+            "triangles": 50,
+            "points": 27
+          },
+          {
+            "node": "Collision2-convcolonly",
+            "triangles": 42,
+            "points": 23
+          },
+          {
+            "node": "Collision3-convcolonly",
+            "triangles": 54,
+            "points": 29
+          }
+        ],
+        "naming": "Godot makes a convex collision shape of each node whose name ends in -convcolonly (and drops its mesh). Other engines: use these meshes as convex colliders (Unreal: rename to UCX_\u003Cmesh\u003E_00\u2026)."
+      },
+      "materials": [
+        {
+          "name": "Rock",
+          "alpha": "opaque",
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "vertexColors": "COLOR_0 RGB: painted light (lighter tops and worn edges, darker cracks and foot), to multiply with the base colour. A: how worn the edge is (0\u20131), a mask for a shader of your own (opaque materials ignore it).",
+      "edgeWear": 0.4
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "rock",
+      "rockKind": "cluster",
+      "name": "Rock cluster 02",
+      "recipe": "Rock_cluster_02.noorrock.json",
+      "seed": 7920,
+      "style": "faceted",
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the middle of where it meets the ground",
+        "sunk": 0.27,
+        "note": "the base reaches this far below the pivot, so it sits in uneven ground without gaps"
+      },
+      "bounds": {
+        "min": [
+          -1.391,
+          -0.27,
+          -1.103
+        ],
+        "max": [
+          1.417,
+          1.56,
+          1.103
+        ],
+        "size": [
+          2.808,
+          1.83,
+          2.206
+        ]
+      },
+      "heightMetres": 1.802,
+      "widthMetres": 2.785,
+      "texture": {
+        "size": 0,
+        "tileMetres": 1.5,
+        "note": "UVs are projected in metres (one tile covers tileMetres), so every rock shares one texel density"
+      },
+      "files": [
+        "Rock_cluster_02_LOD0.glb",
+        "Rock_cluster_02_LOD1.glb",
+        "Rock_cluster_02_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Rock_cluster_02_LOD0.glb",
+          "node": null,
+          "triangles": 1354,
+          "visibleFrom": 0,
+          "visibleTo": 33.4
+        },
+        {
+          "level": 1,
+          "file": "Rock_cluster_02_LOD1.glb",
+          "node": null,
+          "triangles": 502,
+          "visibleFrom": 33.4,
+          "visibleTo": 83.6
+        },
+        {
+          "level": 2,
+          "file": "Rock_cluster_02_LOD2.glb",
+          "node": null,
+          "triangles": 182,
+          "visibleFrom": 83.6,
+          "visibleTo": 0
+        }
+      ],
+      "collision": {
+        "shape": "convex",
+        "level": 0,
+        "pieces": [
+          {
+            "node": "Collision-convcolonly",
+            "triangles": 38,
+            "points": 21
+          },
+          {
+            "node": "Collision2-convcolonly",
+            "triangles": 54,
+            "points": 29
+          },
+          {
+            "node": "Collision3-convcolonly",
+            "triangles": 46,
+            "points": 25
+          }
+        ],
+        "naming": "Godot makes a convex collision shape of each node whose name ends in -convcolonly (and drops its mesh). Other engines: use these meshes as convex colliders (Unreal: rename to UCX_\u003Cmesh\u003E_00\u2026)."
+      },
+      "materials": [
+        {
+          "name": "Rock",
+          "alpha": "opaque",
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "vertexColors": "COLOR_0 RGB: painted light (lighter tops and worn edges, darker cracks and foot), to multiply with the base colour. A: how worn the edge is (0\u20131), a mask for a shader of your own (opaque materials ignore it).",
+      "edgeWear": 0.4
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "rock",
+      "rockKind": "cluster",
+      "name": "Rock cluster 03",
+      "recipe": "Rock_cluster_03.noorrock.json",
+      "seed": 15839,
+      "style": "faceted",
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the middle of where it meets the ground",
+        "sunk": 0.296,
+        "note": "the base reaches this far below the pivot, so it sits in uneven ground without gaps"
+      },
+      "bounds": {
+        "min": [
+          -1.291,
+          -0.296,
+          -1.132
+        ],
+        "max": [
+          1.256,
+          1.707,
+          1.132
+        ],
+        "size": [
+          2.548,
+          2.003,
+          2.264
+        ]
+      },
+      "heightMetres": 1.976,
+      "widthMetres": 2.513,
+      "texture": {
+        "size": 0,
+        "tileMetres": 1.5,
+        "note": "UVs are projected in metres (one tile covers tileMetres), so every rock shares one texel density"
+      },
+      "files": [
+        "Rock_cluster_03_LOD0.glb",
+        "Rock_cluster_03_LOD1.glb",
+        "Rock_cluster_03_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Rock_cluster_03_LOD0.glb",
+          "node": null,
+          "triangles": 1286,
+          "visibleFrom": 0,
+          "visibleTo": 30.2
+        },
+        {
+          "level": 1,
+          "file": "Rock_cluster_03_LOD1.glb",
+          "node": null,
+          "triangles": 465,
+          "visibleFrom": 30.2,
+          "visibleTo": 75.4
+        },
+        {
+          "level": 2,
+          "file": "Rock_cluster_03_LOD2.glb",
+          "node": null,
+          "triangles": 137,
+          "visibleFrom": 75.4,
+          "visibleTo": 0
+        }
+      ],
+      "collision": {
+        "shape": "convex",
+        "level": 0,
+        "pieces": [
+          {
+            "node": "Collision-convcolonly",
+            "triangles": 36,
+            "points": 20
+          },
+          {
+            "node": "Collision2-convcolonly",
+            "triangles": 32,
+            "points": 18
+          },
+          {
+            "node": "Collision3-convcolonly",
+            "triangles": 48,
+            "points": 26
+          }
+        ],
+        "naming": "Godot makes a convex collision shape of each node whose name ends in -convcolonly (and drops its mesh). Other engines: use these meshes as convex colliders (Unreal: rename to UCX_\u003Cmesh\u003E_00\u2026)."
+      },
+      "materials": [
+        {
+          "name": "Rock",
+          "alpha": "opaque",
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "vertexColors": "COLOR_0 RGB: painted light (lighter tops and worn edges, darker cracks and foot), to multiply with the base colour. A: how worn the edge is (0\u20131), a mask for a shader of your own (opaque materials ignore it).",
+      "edgeWear": 0.4
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "rock",
+      "rockKind": "cluster",
+      "name": "Rock cluster 04",
+      "recipe": "Rock_cluster_04.noorrock.json",
+      "seed": 23758,
+      "style": "faceted",
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the middle of where it meets the ground",
+        "sunk": 0.335,
+        "note": "the base reaches this far below the pivot, so it sits in uneven ground without gaps"
+      },
+      "bounds": {
+        "min": [
+          -1.406,
+          -0.335,
+          -1.362
+        ],
+        "max": [
+          1.475,
+          1.93,
+          1.224
+        ],
+        "size": [
+          2.881,
+          2.265,
+          2.586
+        ]
+      },
+      "heightMetres": 2.231,
+      "widthMetres": 2.831,
+      "texture": {
+        "size": 0,
+        "tileMetres": 1.5,
+        "note": "UVs are projected in metres (one tile covers tileMetres), so every rock shares one texel density"
+      },
+      "files": [
+        "Rock_cluster_04_LOD0.glb",
+        "Rock_cluster_04_LOD1.glb",
+        "Rock_cluster_04_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Rock_cluster_04_LOD0.glb",
+          "node": null,
+          "triangles": 1365,
+          "visibleFrom": 0,
+          "visibleTo": 34
+        },
+        {
+          "level": 1,
+          "file": "Rock_cluster_04_LOD1.glb",
+          "node": null,
+          "triangles": 488,
+          "visibleFrom": 34,
+          "visibleTo": 84.9
+        },
+        {
+          "level": 2,
+          "file": "Rock_cluster_04_LOD2.glb",
+          "node": null,
+          "triangles": 177,
+          "visibleFrom": 84.9,
+          "visibleTo": 0
+        }
+      ],
+      "collision": {
+        "shape": "convex",
+        "level": 0,
+        "pieces": [
+          {
+            "node": "Collision-convcolonly",
+            "triangles": 32,
+            "points": 18
+          },
+          {
+            "node": "Collision2-convcolonly",
+            "triangles": 44,
+            "points": 24
+          },
+          {
+            "node": "Collision3-convcolonly",
+            "triangles": 46,
+            "points": 25
+          }
+        ],
+        "naming": "Godot makes a convex collision shape of each node whose name ends in -convcolonly (and drops its mesh). Other engines: use these meshes as convex colliders (Unreal: rename to UCX_\u003Cmesh\u003E_00\u2026)."
+      },
+      "materials": [
+        {
+          "name": "Rock",
+          "alpha": "opaque",
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "vertexColors": "COLOR_0 RGB: painted light (lighter tops and worn edges, darker cracks and foot), to multiply with the base colour. A: how worn the edge is (0\u20131), a mask for a shader of your own (opaque materials ignore it).",
+      "edgeWear": 0.4
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "rock",
+      "rockKind": "cluster",
+      "name": "Rock cluster 05",
+      "recipe": "Rock_cluster_05.noorrock.json",
+      "seed": 31677,
+      "style": "faceted",
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the middle of where it meets the ground",
+        "sunk": 0.356,
+        "note": "the base reaches this far below the pivot, so it sits in uneven ground without gaps"
+      },
+      "bounds": {
+        "min": [
+          -1.265,
+          -0.356,
+          -1.323
+        ],
+        "max": [
+          1.367,
+          2.054,
+          1.323
+        ],
+        "size": [
+          2.632,
+          2.41,
+          2.646
+        ]
+      },
+      "heightMetres": 2.373,
+      "widthMetres": 2.646,
+      "texture": {
+        "size": 0,
+        "tileMetres": 1.5,
+        "note": "UVs are projected in metres (one tile covers tileMetres), so every rock shares one texel density"
+      },
+      "files": [
+        "Rock_cluster_05_LOD0.glb",
+        "Rock_cluster_05_LOD1.glb",
+        "Rock_cluster_05_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Rock_cluster_05_LOD0.glb",
+          "node": null,
+          "triangles": 1239,
+          "visibleFrom": 0,
+          "visibleTo": 31.7
+        },
+        {
+          "level": 1,
+          "file": "Rock_cluster_05_LOD1.glb",
+          "node": null,
+          "triangles": 486,
+          "visibleFrom": 31.7,
+          "visibleTo": 79.4
+        },
+        {
+          "level": 2,
+          "file": "Rock_cluster_05_LOD2.glb",
+          "node": null,
+          "triangles": 160,
+          "visibleFrom": 79.4,
+          "visibleTo": 0
+        }
+      ],
+      "collision": {
+        "shape": "convex",
+        "level": 0,
+        "pieces": [
+          {
+            "node": "Collision-convcolonly",
+            "triangles": 36,
+            "points": 20
+          },
+          {
+            "node": "Collision2-convcolonly",
+            "triangles": 50,
+            "points": 27
+          },
+          {
+            "node": "Collision3-convcolonly",
+            "triangles": 40,
+            "points": 22
+          }
+        ],
+        "naming": "Godot makes a convex collision shape of each node whose name ends in -convcolonly (and drops its mesh). Other engines: use these meshes as convex colliders (Unreal: rename to UCX_\u003Cmesh\u003E_00\u2026)."
+      },
+      "materials": [
+        {
+          "name": "Rock",
+          "alpha": "opaque",
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "vertexColors": "COLOR_0 RGB: painted light (lighter tops and worn edges, darker cracks and foot), to multiply with the base colour. A: how worn the edge is (0\u20131), a mask for a shader of your own (opaque materials ignore it).",
+      "edgeWear": 0.4
+    }
+  ]
+}

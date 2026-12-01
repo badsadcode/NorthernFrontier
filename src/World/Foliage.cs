@@ -22,6 +22,7 @@ public static class Foliage
 
     public static void Build()
     {
+        NoorFlora.Load();
         var shader = GD.Load<Shader>("res://shaders/foliage.gdshader");
         for (int i = 0; i < (int)Flora.Count; i++)
         {
@@ -49,6 +50,7 @@ public static class Foliage
 
     public static void SetSeason(float snow, Color leafTint, float leafCut, float wind)
     {
+        NoorFlora.SetSeason(snow, leafTint, leafCut, wind, GameWorld.I?.Sky?.WindDir ?? new Vector2(1, 0.3f));
         foreach (var m in Mats)
         {
             m.SetShaderParameter("snow_amount", snow);

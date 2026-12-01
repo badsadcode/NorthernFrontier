@@ -1,0 +1,1002 @@
+{
+  "generator": "NoorMD NoorForm",
+  "kind": "tree variety pack",
+  "name": "Windswept juniper",
+  "variants": [
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Windswept juniper 01",
+      "profile": null,
+      "catalogue": null,
+      "species": "windswept_juniper",
+      "variant": "A",
+      "recipe": "Windswept_juniper_01.noortree.json",
+      "seed": 1,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -3.465,
+          -0.863,
+          -1.705
+        ],
+        "max": [
+          0.782,
+          4.619,
+          1.16
+        ],
+        "size": [
+          4.247,
+          5.482,
+          2.865
+        ]
+      },
+      "height": 4,
+      "heightMetres": 4.619,
+      "widthMetres": 4.247,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Windswept_juniper_01_LOD0.glb",
+        "Windswept_juniper_01_LOD1.glb",
+        "Windswept_juniper_01_LOD2.glb",
+        "Windswept_juniper_01_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Windswept_juniper_01_LOD0.glb",
+          "node": null,
+          "triangles": 3704,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.465,
+              -0.863,
+              -1.705
+            ],
+            "max": [
+              0.782,
+              4.619,
+              1.16
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 11.55
+        },
+        {
+          "level": 1,
+          "file": "Windswept_juniper_01_LOD1.glb",
+          "node": null,
+          "triangles": 2053,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.997,
+              -0.862,
+              -1.847
+            ],
+            "max": [
+              0.781,
+              5.157,
+              1.588
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 11.55,
+          "visibleTo": 28.87
+        },
+        {
+          "level": 2,
+          "file": "Windswept_juniper_01_LOD2.glb",
+          "node": null,
+          "triangles": 1031,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -4.519,
+              -0.862,
+              -2.353
+            ],
+            "max": [
+              0.779,
+              5.388,
+              1.835
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 28.87,
+          "visibleTo": 72.17
+        },
+        {
+          "level": 3,
+          "file": "Windswept_juniper_01_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -3.465,
+              0,
+              -3.465
+            ],
+            "max": [
+              3.465,
+              4.619,
+              3.465
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 72.17,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 768,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Windswept juniper 02",
+      "profile": null,
+      "catalogue": null,
+      "species": "windswept_juniper",
+      "variant": "B",
+      "recipe": "Windswept_juniper_02.noortree.json",
+      "seed": 7920,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -2.798,
+          -0.593,
+          -0.887
+        ],
+        "max": [
+          0.665,
+          4.011,
+          2.406
+        ],
+        "size": [
+          3.463,
+          4.604,
+          3.293
+        ]
+      },
+      "height": 3.3389265916025854,
+      "heightMetres": 4.011,
+      "widthMetres": 3.463,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Windswept_juniper_02_LOD0.glb",
+        "Windswept_juniper_02_LOD1.glb",
+        "Windswept_juniper_02_LOD2.glb",
+        "Windswept_juniper_02_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Windswept_juniper_02_LOD0.glb",
+          "node": null,
+          "triangles": 4054,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -2.798,
+              -0.593,
+              -0.887
+            ],
+            "max": [
+              0.665,
+              4.011,
+              2.406
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 10.03
+        },
+        {
+          "level": 1,
+          "file": "Windswept_juniper_02_LOD1.glb",
+          "node": null,
+          "triangles": 2066,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.309,
+              -0.595,
+              -0.883
+            ],
+            "max": [
+              0.662,
+              4.457,
+              2.56
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 10.03,
+          "visibleTo": 25.07
+        },
+        {
+          "level": 2,
+          "file": "Windswept_juniper_02_LOD2.glb",
+          "node": null,
+          "triangles": 1031,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.485,
+              -0.593,
+              -0.968
+            ],
+            "max": [
+              0.659,
+              4.825,
+              2.923
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 25.07,
+          "visibleTo": 62.68
+        },
+        {
+          "level": 3,
+          "file": "Windswept_juniper_02_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -2.798,
+              0,
+              -2.798
+            ],
+            "max": [
+              2.798,
+              4.011,
+              2.798
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 62.68,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 714,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Windswept juniper 03",
+      "profile": null,
+      "catalogue": null,
+      "species": "windswept_juniper",
+      "variant": "C",
+      "recipe": "Windswept_juniper_03.noortree.json",
+      "seed": 15839,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -2.866,
+          -0.569,
+          -0.755
+        ],
+        "max": [
+          1.186,
+          4.467,
+          2.941
+        ],
+        "size": [
+          4.051,
+          5.035,
+          3.696
+        ]
+      },
+      "height": 3.6831788465768,
+      "heightMetres": 4.467,
+      "widthMetres": 4.051,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Windswept_juniper_03_LOD0.glb",
+        "Windswept_juniper_03_LOD1.glb",
+        "Windswept_juniper_03_LOD2.glb",
+        "Windswept_juniper_03_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Windswept_juniper_03_LOD0.glb",
+          "node": null,
+          "triangles": 3784,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -2.866,
+              -0.569,
+              -0.755
+            ],
+            "max": [
+              1.186,
+              4.467,
+              2.941
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 11.17
+        },
+        {
+          "level": 1,
+          "file": "Windswept_juniper_03_LOD1.glb",
+          "node": null,
+          "triangles": 2074,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.077,
+              -0.571,
+              -0.756
+            ],
+            "max": [
+              1.325,
+              4.68,
+              3.605
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 11.17,
+          "visibleTo": 27.92
+        },
+        {
+          "level": 2,
+          "file": "Windswept_juniper_03_LOD2.glb",
+          "node": null,
+          "triangles": 1031,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -3.444,
+              -0.569,
+              -0.753
+            ],
+            "max": [
+              1.42,
+              5.245,
+              4.315
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 27.92,
+          "visibleTo": 69.79
+        },
+        {
+          "level": 3,
+          "file": "Windswept_juniper_03_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -2.941,
+              0,
+              -2.941
+            ],
+            "max": [
+              2.941,
+              4.467,
+              2.941
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 69.79,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 674,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Windswept juniper 04",
+      "profile": null,
+      "catalogue": null,
+      "species": "windswept_juniper",
+      "variant": "D",
+      "recipe": "Windswept_juniper_04.noortree.json",
+      "seed": 23758,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -1.316,
+          -0.587,
+          -0.758
+        ],
+        "max": [
+          2.195,
+          4.638,
+          3.859
+        ],
+        "size": [
+          3.512,
+          5.225,
+          4.616
+        ]
+      },
+      "height": 4.027431101551015,
+      "heightMetres": 4.638,
+      "widthMetres": 4.616,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Windswept_juniper_04_LOD0.glb",
+        "Windswept_juniper_04_LOD1.glb",
+        "Windswept_juniper_04_LOD2.glb",
+        "Windswept_juniper_04_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Windswept_juniper_04_LOD0.glb",
+          "node": null,
+          "triangles": 3650,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -1.316,
+              -0.587,
+              -0.758
+            ],
+            "max": [
+              2.195,
+              4.638,
+              3.859
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 11.59
+        },
+        {
+          "level": 1,
+          "file": "Windswept_juniper_04_LOD1.glb",
+          "node": null,
+          "triangles": 2087,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -1.659,
+              -0.586,
+              -0.758
+            ],
+            "max": [
+              2.495,
+              5.237,
+              4.495
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 11.59,
+          "visibleTo": 28.99
+        },
+        {
+          "level": 2,
+          "file": "Windswept_juniper_04_LOD2.glb",
+          "node": null,
+          "triangles": 1031,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -2.215,
+              -0.586,
+              -0.76
+            ],
+            "max": [
+              2.693,
+              5.701,
+              4.551
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 28.99,
+          "visibleTo": 72.46
+        },
+        {
+          "level": 3,
+          "file": "Windswept_juniper_04_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -3.859,
+              0,
+              -3.859
+            ],
+            "max": [
+              3.859,
+              4.638,
+              3.859
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 72.46,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 852,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Windswept juniper 05",
+      "profile": null,
+      "catalogue": null,
+      "species": "windswept_juniper",
+      "variant": "E",
+      "recipe": "Windswept_juniper_05.noortree.json",
+      "seed": 31677,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -1.289,
+          -0.636,
+          -0.669
+        ],
+        "max": [
+          3.16,
+          5.003,
+          3.41
+        ],
+        "size": [
+          4.449,
+          5.639,
+          4.079
+        ]
+      },
+      "height": 4.371683356525229,
+      "heightMetres": 5.003,
+      "widthMetres": 4.449,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Windswept_juniper_05_LOD0.glb",
+        "Windswept_juniper_05_LOD1.glb",
+        "Windswept_juniper_05_LOD2.glb",
+        "Windswept_juniper_05_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Windswept_juniper_05_LOD0.glb",
+          "node": null,
+          "triangles": 4117,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -1.289,
+              -0.636,
+              -0.669
+            ],
+            "max": [
+              3.16,
+              5.003,
+              3.41
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 12.51
+        },
+        {
+          "level": 1,
+          "file": "Windswept_juniper_05_LOD1.glb",
+          "node": null,
+          "triangles": 2066,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -1.238,
+              -0.637,
+              -0.665
+            ],
+            "max": [
+              3.6,
+              5.319,
+              3.717
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 12.51,
+          "visibleTo": 31.27
+        },
+        {
+          "level": 2,
+          "file": "Windswept_juniper_05_LOD2.glb",
+          "node": null,
+          "triangles": 1031,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -1.97,
+              -0.635,
+              -0.665
+            ],
+            "max": [
+              3.667,
+              5.796,
+              4.64
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 31.27,
+          "visibleTo": 78.18
+        },
+        {
+          "level": 3,
+          "file": "Windswept_juniper_05_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -3.41,
+              0,
+              -3.41
+            ],
+            "max": [
+              3.41,
+              5.003,
+              3.41
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 78.18,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 698,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    }
+  ]
+}

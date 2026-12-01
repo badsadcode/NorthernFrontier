@@ -1,0 +1,792 @@
+{
+  "generator": "NoorMD NoorForm",
+  "kind": "tree variety pack",
+  "name": "Creeping juniper",
+  "variants": [
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Creeping juniper 01",
+      "profile": null,
+      "catalogue": null,
+      "species": "creeping_juniper",
+      "variant": "A",
+      "recipe": "Creeping_juniper_01.noortree.json",
+      "seed": 1,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -0.839,
+          -0.093,
+          -0.723
+        ],
+        "max": [
+          0.696,
+          0.86,
+          0.666
+        ],
+        "size": [
+          1.535,
+          0.953,
+          1.389
+        ]
+      },
+      "height": 0.6,
+      "heightMetres": 0.86,
+      "widthMetres": 1.535,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Creeping_juniper_01_LOD0.glb",
+        "Creeping_juniper_01_LOD1.glb",
+        "Creeping_juniper_01_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Creeping_juniper_01_LOD0.glb",
+          "node": null,
+          "triangles": 2098,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.839,
+              -0.093,
+              -0.723
+            ],
+            "max": [
+              0.696,
+              0.86,
+              0.666
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 8
+        },
+        {
+          "level": 1,
+          "file": "Creeping_juniper_01_LOD1.glb",
+          "node": null,
+          "triangles": 1570,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.792,
+              -0.124,
+              -0.673
+            ],
+            "max": [
+              0.6,
+              0.884,
+              0.673
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 8,
+          "visibleTo": 20
+        },
+        {
+          "level": 2,
+          "file": "Creeping_juniper_01_LOD2.glb",
+          "node": null,
+          "triangles": 1076,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.88,
+              -0.148,
+              -0.692
+            ],
+            "max": [
+              0.721,
+              0.848,
+              0.719
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 20,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Creeping juniper 02",
+      "profile": null,
+      "catalogue": null,
+      "species": "creeping_juniper",
+      "variant": "B",
+      "recipe": "Creeping_juniper_02.noortree.json",
+      "seed": 7920,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -0.711,
+          -0.023,
+          -0.67
+        ],
+        "max": [
+          0.679,
+          0.767,
+          0.795
+        ],
+        "size": [
+          1.39,
+          0.79,
+          1.466
+        ]
+      },
+      "height": 0.5008389887403878,
+      "heightMetres": 0.767,
+      "widthMetres": 1.466,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Creeping_juniper_02_LOD0.glb",
+        "Creeping_juniper_02_LOD1.glb",
+        "Creeping_juniper_02_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Creeping_juniper_02_LOD0.glb",
+          "node": null,
+          "triangles": 2034,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.711,
+              -0.023,
+              -0.67
+            ],
+            "max": [
+              0.679,
+              0.767,
+              0.795
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 8
+        },
+        {
+          "level": 1,
+          "file": "Creeping_juniper_02_LOD1.glb",
+          "node": null,
+          "triangles": 1466,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.678,
+              -0.064,
+              -0.725
+            ],
+            "max": [
+              0.685,
+              0.758,
+              0.777
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 8,
+          "visibleTo": 20
+        },
+        {
+          "level": 2,
+          "file": "Creeping_juniper_02_LOD2.glb",
+          "node": null,
+          "triangles": 1116,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.756,
+              -0.096,
+              -0.712
+            ],
+            "max": [
+              0.709,
+              0.769,
+              0.829
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 20,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Creeping juniper 03",
+      "profile": null,
+      "catalogue": null,
+      "species": "creeping_juniper",
+      "variant": "C",
+      "recipe": "Creeping_juniper_03.noortree.json",
+      "seed": 15839,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -0.807,
+          -0.066,
+          -0.642
+        ],
+        "max": [
+          0.663,
+          0.792,
+          0.7
+        ],
+        "size": [
+          1.469,
+          0.858,
+          1.342
+        ]
+      },
+      "height": 0.55247682698652,
+      "heightMetres": 0.792,
+      "widthMetres": 1.469,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Creeping_juniper_03_LOD0.glb",
+        "Creeping_juniper_03_LOD1.glb",
+        "Creeping_juniper_03_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Creeping_juniper_03_LOD0.glb",
+          "node": null,
+          "triangles": 2106,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.807,
+              -0.066,
+              -0.642
+            ],
+            "max": [
+              0.663,
+              0.792,
+              0.7
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 8
+        },
+        {
+          "level": 1,
+          "file": "Creeping_juniper_03_LOD1.glb",
+          "node": null,
+          "triangles": 1570,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.747,
+              -0.139,
+              -0.674
+            ],
+            "max": [
+              0.631,
+              0.742,
+              0.737
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 8,
+          "visibleTo": 20
+        },
+        {
+          "level": 2,
+          "file": "Creeping_juniper_03_LOD2.glb",
+          "node": null,
+          "triangles": 1060,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.742,
+              -0.135,
+              -0.742
+            ],
+            "max": [
+              0.703,
+              0.81,
+              0.648
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 20,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Creeping juniper 04",
+      "profile": null,
+      "catalogue": null,
+      "species": "creeping_juniper",
+      "variant": "D",
+      "recipe": "Creeping_juniper_04.noortree.json",
+      "seed": 23758,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -0.767,
+          -0.054,
+          -0.765
+        ],
+        "max": [
+          0.819,
+          0.889,
+          0.717
+        ],
+        "size": [
+          1.586,
+          0.942,
+          1.482
+        ]
+      },
+      "height": 0.6041146652326522,
+      "heightMetres": 0.889,
+      "widthMetres": 1.586,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Creeping_juniper_04_LOD0.glb",
+        "Creeping_juniper_04_LOD1.glb",
+        "Creeping_juniper_04_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Creeping_juniper_04_LOD0.glb",
+          "node": null,
+          "triangles": 2202,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.767,
+              -0.054,
+              -0.765
+            ],
+            "max": [
+              0.819,
+              0.889,
+              0.717
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 8
+        },
+        {
+          "level": 1,
+          "file": "Creeping_juniper_04_LOD1.glb",
+          "node": null,
+          "triangles": 1658,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.714,
+              -0.059,
+              -0.761
+            ],
+            "max": [
+              0.808,
+              0.925,
+              0.769
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 8,
+          "visibleTo": 20
+        },
+        {
+          "level": 2,
+          "file": "Creeping_juniper_04_LOD2.glb",
+          "node": null,
+          "triangles": 1028,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.73,
+              -0.114,
+              -0.802
+            ],
+            "max": [
+              0.797,
+              0.998,
+              0.835
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 20,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Creeping juniper 05",
+      "profile": null,
+      "catalogue": null,
+      "species": "creeping_juniper",
+      "variant": "E",
+      "recipe": "Creeping_juniper_05.noortree.json",
+      "seed": 31677,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -0.789,
+          -0.05,
+          -0.787
+        ],
+        "max": [
+          0.801,
+          0.957,
+          0.984
+        ],
+        "size": [
+          1.59,
+          1.007,
+          1.771
+        ]
+      },
+      "height": 0.6557525034787843,
+      "heightMetres": 0.957,
+      "widthMetres": 1.771,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Creeping_juniper_05_LOD0.glb",
+        "Creeping_juniper_05_LOD1.glb",
+        "Creeping_juniper_05_LOD2.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Creeping_juniper_05_LOD0.glb",
+          "node": null,
+          "triangles": 2274,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.789,
+              -0.05,
+              -0.787
+            ],
+            "max": [
+              0.801,
+              0.957,
+              0.984
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 8
+        },
+        {
+          "level": 1,
+          "file": "Creeping_juniper_05_LOD1.glb",
+          "node": null,
+          "triangles": 1698,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.728,
+              -0.037,
+              -0.693
+            ],
+            "max": [
+              0.783,
+              0.954,
+              1.045
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 8,
+          "visibleTo": 20
+        },
+        {
+          "level": 2,
+          "file": "Creeping_juniper_05_LOD2.glb",
+          "node": null,
+          "triangles": 1052,
+          "objects": 2,
+          "bounds": {
+            "min": [
+              -0.798,
+              -0.064,
+              -0.774
+            ],
+            "max": [
+              0.835,
+              0.986,
+              1.051
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk",
+            "Leaves"
+          ],
+          "visibleFrom": 20,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Leaves",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    }
+  ]
+}

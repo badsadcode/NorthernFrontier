@@ -1,0 +1,952 @@
+{
+  "generator": "NoorMD NoorForm",
+  "kind": "tree variety pack",
+  "name": "Dead tree",
+  "variants": [
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Dead tree 01",
+      "profile": null,
+      "catalogue": null,
+      "species": "dead_tree",
+      "variant": "A",
+      "recipe": "Dead_tree_01.noortree.json",
+      "seed": 1,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -1.242,
+          -0.785,
+          -2.229
+        ],
+        "max": [
+          0.867,
+          7.003,
+          0.711
+        ],
+        "size": [
+          2.11,
+          7.788,
+          2.941
+        ]
+      },
+      "height": 7,
+      "heightMetres": 7.003,
+      "widthMetres": 2.941,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Dead_tree_01_LOD0.glb",
+        "Dead_tree_01_LOD1.glb",
+        "Dead_tree_01_LOD2.glb",
+        "Dead_tree_01_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Dead_tree_01_LOD0.glb",
+          "node": null,
+          "triangles": 4000,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -1.242,
+              -0.785,
+              -2.229
+            ],
+            "max": [
+              0.867,
+              7.003,
+              0.711
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 17.51
+        },
+        {
+          "level": 1,
+          "file": "Dead_tree_01_LOD1.glb",
+          "node": null,
+          "triangles": 2000,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -1.242,
+              -0.785,
+              -2.229
+            ],
+            "max": [
+              0.846,
+              7.003,
+              0.72
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk"
+          ],
+          "visibleFrom": 17.51,
+          "visibleTo": 43.77
+        },
+        {
+          "level": 2,
+          "file": "Dead_tree_01_LOD2.glb",
+          "node": null,
+          "triangles": 581,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -1.242,
+              -0.763,
+              -2.229
+            ],
+            "max": [
+              0.855,
+              7.003,
+              0.69
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk"
+          ],
+          "visibleFrom": 43.77,
+          "visibleTo": 109.43
+        },
+        {
+          "level": 3,
+          "file": "Dead_tree_01_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -2.229,
+              0,
+              -2.229
+            ],
+            "max": [
+              2.229,
+              7.003,
+              2.229
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 109.43,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 326,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Dead tree 02",
+      "profile": null,
+      "catalogue": null,
+      "species": "dead_tree",
+      "variant": "B",
+      "recipe": "Dead_tree_02.noortree.json",
+      "seed": 7920,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -1.053,
+          -0.685,
+          -0.942
+        ],
+        "max": [
+          2.449,
+          5.848,
+          2.597
+        ],
+        "size": [
+          3.502,
+          6.533,
+          3.539
+        ]
+      },
+      "height": 5.843121535304524,
+      "heightMetres": 5.848,
+      "widthMetres": 3.539,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Dead_tree_02_LOD0.glb",
+        "Dead_tree_02_LOD1.glb",
+        "Dead_tree_02_LOD2.glb",
+        "Dead_tree_02_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Dead_tree_02_LOD0.glb",
+          "node": null,
+          "triangles": 3999,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -1.053,
+              -0.685,
+              -0.942
+            ],
+            "max": [
+              2.449,
+              5.848,
+              2.597
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 14.62
+        },
+        {
+          "level": 1,
+          "file": "Dead_tree_02_LOD1.glb",
+          "node": null,
+          "triangles": 2000,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -1.053,
+              -0.671,
+              -0.944
+            ],
+            "max": [
+              2.449,
+              5.848,
+              2.597
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk"
+          ],
+          "visibleFrom": 14.62,
+          "visibleTo": 36.55
+        },
+        {
+          "level": 2,
+          "file": "Dead_tree_02_LOD2.glb",
+          "node": null,
+          "triangles": 644,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -1.052,
+              -0.657,
+              -0.919
+            ],
+            "max": [
+              2.45,
+              5.848,
+              2.597
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk"
+          ],
+          "visibleFrom": 36.55,
+          "visibleTo": 91.37
+        },
+        {
+          "level": 3,
+          "file": "Dead_tree_02_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -2.597,
+              0,
+              -2.597
+            ],
+            "max": [
+              2.597,
+              5.848,
+              2.597
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 91.37,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 454,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Dead tree 03",
+      "profile": null,
+      "catalogue": null,
+      "species": "dead_tree",
+      "variant": "C",
+      "recipe": "Dead_tree_03.noortree.json",
+      "seed": 15839,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -2.068,
+          -0.42,
+          -0.622
+        ],
+        "max": [
+          0.911,
+          6.453,
+          2.06
+        ],
+        "size": [
+          2.978,
+          6.873,
+          2.682
+        ]
+      },
+      "height": 6.4455629815094,
+      "heightMetres": 6.453,
+      "widthMetres": 2.978,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Dead_tree_03_LOD0.glb",
+        "Dead_tree_03_LOD1.glb",
+        "Dead_tree_03_LOD2.glb",
+        "Dead_tree_03_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Dead_tree_03_LOD0.glb",
+          "node": null,
+          "triangles": 3999,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -2.068,
+              -0.42,
+              -0.622
+            ],
+            "max": [
+              0.911,
+              6.453,
+              2.06
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 16.13
+        },
+        {
+          "level": 1,
+          "file": "Dead_tree_03_LOD1.glb",
+          "node": null,
+          "triangles": 1999,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -2.068,
+              -0.406,
+              -0.61
+            ],
+            "max": [
+              0.911,
+              6.453,
+              2.06
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk"
+          ],
+          "visibleFrom": 16.13,
+          "visibleTo": 40.33
+        },
+        {
+          "level": 2,
+          "file": "Dead_tree_03_LOD2.glb",
+          "node": null,
+          "triangles": 644,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -2.068,
+              -0.406,
+              -0.589
+            ],
+            "max": [
+              0.911,
+              6.454,
+              2.06
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk"
+          ],
+          "visibleFrom": 40.33,
+          "visibleTo": 100.83
+        },
+        {
+          "level": 3,
+          "file": "Dead_tree_03_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -2.068,
+              0,
+              -2.068
+            ],
+            "max": [
+              2.068,
+              6.453,
+              2.068
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 100.83,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 328,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Dead tree 04",
+      "profile": null,
+      "catalogue": null,
+      "species": "dead_tree",
+      "variant": "D",
+      "recipe": "Dead_tree_04.noortree.json",
+      "seed": 23758,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -0.719,
+          -0.514,
+          -0.688
+        ],
+        "max": [
+          3.079,
+          7.06,
+          2.247
+        ],
+        "size": [
+          3.798,
+          7.574,
+          2.935
+        ]
+      },
+      "height": 7.048004427714275,
+      "heightMetres": 7.06,
+      "widthMetres": 3.798,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Dead_tree_04_LOD0.glb",
+        "Dead_tree_04_LOD1.glb",
+        "Dead_tree_04_LOD2.glb",
+        "Dead_tree_04_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Dead_tree_04_LOD0.glb",
+          "node": null,
+          "triangles": 3999,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -0.719,
+              -0.514,
+              -0.688
+            ],
+            "max": [
+              3.079,
+              7.06,
+              2.247
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 17.65
+        },
+        {
+          "level": 1,
+          "file": "Dead_tree_04_LOD1.glb",
+          "node": null,
+          "triangles": 2000,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -0.688,
+              -0.532,
+              -0.673
+            ],
+            "max": [
+              3.079,
+              7.056,
+              2.247
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk"
+          ],
+          "visibleFrom": 17.65,
+          "visibleTo": 44.12
+        },
+        {
+          "level": 2,
+          "file": "Dead_tree_04_LOD2.glb",
+          "node": null,
+          "triangles": 623,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -0.704,
+              -0.496,
+              -0.673
+            ],
+            "max": [
+              3.079,
+              7.055,
+              2.248
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk"
+          ],
+          "visibleFrom": 44.12,
+          "visibleTo": 110.31
+        },
+        {
+          "level": 3,
+          "file": "Dead_tree_04_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -3.079,
+              0,
+              -3.079
+            ],
+            "max": [
+              3.079,
+              7.06,
+              3.079
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 110.31,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 446,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    },
+    {
+      "generator": "NoorMD NoorForm",
+      "kind": "tree",
+      "name": "Dead tree 05",
+      "profile": null,
+      "catalogue": null,
+      "species": "dead_tree",
+      "variant": "E",
+      "recipe": "Dead_tree_05.noortree.json",
+      "seed": 31677,
+      "units": "metres",
+      "up": "\u002BY",
+      "forward": "\u002BZ",
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "at": "the base of the trunk, on the ground"
+      },
+      "bounds": {
+        "min": [
+          -1.107,
+          -0.6,
+          -0.992
+        ],
+        "max": [
+          1.498,
+          7.654,
+          3.219
+        ],
+        "size": [
+          2.606,
+          8.254,
+          4.21
+        ]
+      },
+      "height": 7.650445873919151,
+      "heightMetres": 7.654,
+      "widthMetres": 4.21,
+      "texture": {
+        "size": 0,
+        "sampling": "linear",
+        "pixelArt": false
+      },
+      "branches": "merged",
+      "woodOnly": false,
+      "files": [
+        "Dead_tree_05_LOD0.glb",
+        "Dead_tree_05_LOD1.glb",
+        "Dead_tree_05_LOD2.glb",
+        "Dead_tree_05_LOD3.glb"
+      ],
+      "lods": [
+        {
+          "level": 0,
+          "file": "Dead_tree_05_LOD0.glb",
+          "node": null,
+          "triangles": 4000,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -1.107,
+              -0.6,
+              -0.992
+            ],
+            "max": [
+              1.498,
+              7.654,
+              3.219
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk"
+          ],
+          "visibleFrom": 0,
+          "visibleTo": 19.13
+        },
+        {
+          "level": 1,
+          "file": "Dead_tree_05_LOD1.glb",
+          "node": null,
+          "triangles": 1999,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -1.112,
+              -0.61,
+              -0.993
+            ],
+            "max": [
+              1.499,
+              7.654,
+              3.218
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk"
+          ],
+          "visibleFrom": 19.13,
+          "visibleTo": 47.83
+        },
+        {
+          "level": 2,
+          "file": "Dead_tree_05_LOD2.glb",
+          "node": null,
+          "triangles": 644,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -1.087,
+              -0.581,
+              -0.972
+            ],
+            "max": [
+              1.498,
+              7.654,
+              3.218
+            ]
+          },
+          "billboard": false,
+          "nodes": [
+            "Trunk"
+          ],
+          "visibleFrom": 47.83,
+          "visibleTo": 119.59
+        },
+        {
+          "level": 3,
+          "file": "Dead_tree_05_LOD3.glb",
+          "node": null,
+          "triangles": 8,
+          "objects": 1,
+          "bounds": {
+            "min": [
+              -3.219,
+              0,
+              -3.219
+            ],
+            "max": [
+              3.219,
+              7.654,
+              3.219
+            ]
+          },
+          "billboard": true,
+          "nodes": [
+            "Billboard"
+          ],
+          "visibleFrom": 119.59,
+          "visibleTo": 0
+        }
+      ],
+      "materials": [
+        {
+          "name": "Bark",
+          "alpha": "opaque",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": []
+        },
+        {
+          "name": "Billboard",
+          "alpha": "mask",
+          "doubleSided": false,
+          "embedded": false,
+          "maps": [
+            {
+              "map": "baseColor",
+              "gltf": "baseColorTexture",
+              "colorSpace": "sRGB",
+              "channels": "RGB colour, A coverage (alpha cut-out at 0.5)",
+              "size": 430,
+              "sampling": "linear"
+            }
+          ]
+        }
+      ],
+      "wind": {
+        "channel": "TEXCOORD_1 and TEXCOORD_2",
+        "uv1x": "branch bend (0 on the trunk, rising along limbs)",
+        "uv1y": "leaf flutter (0 at a card\u0027s anchor, 1 at its tip)",
+        "uv2x": "phase (shared by a limb and what grows on it)",
+        "uv2y": "trunk sway (0 at the base, 1 at the top)"
+      }
+    }
+  ]
+}
