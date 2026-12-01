@@ -131,7 +131,7 @@ public static class Home
     /// <summary>Spawns upgrade props at the builder's home_slot_* markers in an owned property.</summary>
     public static void OnBuilt(string key, Node3D root)
     {
-        foreach (var it in root.FindChildren("*", "Interactable", true, false).Cast<Interactable>())
+        foreach (var it in root.FindChildren("*", "StaticBody3D", true, false).OfType<Interactable>())
         {
             if (it.Kind != "property") continue;
             string id = it.Str("id"); var ps = State(id);

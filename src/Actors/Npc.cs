@@ -106,6 +106,7 @@ public partial class Npc : Node3D, IShootable
             if (pm.Danger(GlobalPosition) > 0.5f && Role != "trader") { State = NState.Flee; StateT = 20; var away = GlobalPosition - (P?.GlobalPosition ?? GlobalPosition); Goal = GlobalPosition + away.Normalized() * 60; }
             return;
         }
+        if (Target is GodotObject tg && !IsInstanceValid(tg)) Target = null;
         if (State == NState.Combat && Target != null && Target.Alive) return;
         // pick a target: hostile to player, or enemies of my faction nearby
         IShootable best = null; float bd = 1e9f;
@@ -144,6 +145,7 @@ public partial class Npc : Node3D, IShootable
 
     void Combat(float dt, People pm)
     {
+        if (Target is GodotObject go && !IsInstanceValid(go)) Target = null;
         if (Target == null || !Target.Alive || StateT <= 0) { State = NState.Idle; StateT = 6; Target = null; Rig.Upper(null); return; }
         var me = GlobalPosition; var tp = Target.Center;
         float d = me.DistanceTo(tp);

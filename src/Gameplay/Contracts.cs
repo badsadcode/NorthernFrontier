@@ -11,7 +11,7 @@ namespace NF;
 /// </summary>
 public static class Contracts
 {
-    public static readonly string[] Types = { "meat", "trophy", "predator", "missing", "courier", "medical", "salvage", "bounty", "escort", "fishing", "survey", "radio", "supply", "photo", "rescue", "clearing" };
+    public static readonly string[] Types = { "forage", "meat", "trophy", "predator", "missing", "courier", "medical", "salvage", "bounty", "escort", "fishing", "survey", "radio", "supply", "photo", "rescue", "clearing" };
     static Rng R(string salt) => new((uint)(G.State.Minutes * 31) ^ Hash.Str(salt));
     static int _serial;
 
@@ -43,7 +43,7 @@ public static class Contracts
     static ContractState Make(int sid, Rng r)
     {
         var w = G.World; var town = w.Settlements[sid]; var st = G.State;
-        var types = new List<(string, float)> { ("meat", 3), ("trophy", 1.5f), ("predator", 2), ("missing", 1), ("courier", 2), ("medical", 1.2f), ("salvage", 1.2f), ("bounty", 1.2f), ("escort", 0.8f), ("fishing", 2), ("survey", 1.2f), ("radio", 0.8f), ("supply", 1), ("photo", 1), ("rescue", 0.8f), ("clearing", 0.9f) };
+        var types = new List<(string, float)> { ("meat", 3), ("trophy", 1.5f), ("predator", 2), ("missing", 1), ("courier", 2), ("medical", 1.2f), ("salvage", 1.2f), ("bounty", 1.2f), ("escort", 0.8f), ("fishing", 2), ("survey", 1.2f), ("radio", 0.8f), ("supply", 1), ("photo", 1), ("rescue", 0.8f), ("clearing", 0.9f), ("forage", 1.2f) };
         if (town.Kind is SettlementKind.FishingVillage or SettlementKind.LakeTown) types.Add(("fishing", 3));
         if (town.Kind is SettlementKind.HuntingVillage or SettlementKind.TradingPost) { types.Add(("meat", 2)); types.Add(("trophy", 2)); types.Add(("predator", 1.5f)); }
         string type = r.Weighted(types);
@@ -191,6 +191,14 @@ public static class Contracts
                     c.TargetCount = 1; c.Reward = r.Range(1200, 2400); c.Faction = "coop";
                     break;
                 }
+            case "forage":
+                {
+                    var (item, n, why) = r.Pick(new[] { ("porcini", r.Range(6, 14), "the tavern's famous mushroom pie"), ("cloudberries", r.Range(8, 16), "cloudberry jam for the winter fair"), ("pine_nuts", r.Range(5, 10), "the school's New Year presents"), ("herbs", r.Range(6, 12), "the doctor's winter remedies"), ("cranberries", r.Range(10, 20), "a barrel of mors for the festival"), ("blueberries", r.Range(10, 18), "Grandmother Zina's pies") });
+                    c.Title = $"Forage order: {Db.Name(item).ToLower()} ×{n}"; c.TargetItem = item; c.TargetCount = n; c.Faction = "coop";
+                    c.Desc = $"Wanted: {n} portions of {Db.Name(item).ToLower()} for {why}. They only grow in season — check your journal's foraging notes.";
+                    c.Reward = (int)(Db.Item(item).Value * n * 1.8f) + 300; c.Deadline = st.Minutes + r.Range(3, 6) * 1440;
+                    break;
+                }
             case "clearing":
                 {
                     var roads = w.Roads.Where(x => x.Kind == RoadKind.Road && (x.A == sid || x.B == sid)).ToList();
@@ -211,6 +219,7 @@ public static class Contracts
         return c.Type switch
         {
             "meat" or "fishing" => $"Have {DeliverableKg(c):0.0} / {c.TargetCount} kg",
+            "forage" => $"Have {Inv.Count(c.TargetItem)} / {c.TargetCount}",
             "predator" => $"{c.Progress} / {c.TargetCount} taken",
             "survey" => $"{c.Progress} / {c.TargetCount} places visited",
             "courier" or "medical" => c.Progress > 0 ? "Delivered" : $"Deliver to {G.World.Settlements[c.TargetSettlement].Name}",
@@ -227,6 +236,7 @@ public static class Contracts
         {
             "meat" or "fishing" => DeliverableKg(c) >= c.TargetCount - 0.01f,
             "trophy" => TrophyOk(c) != null,
+            "forage" => Inv.Count(c.TargetItem) >= c.TargetCount,
             "salvage" or "supply" => Inv.Count(c.TargetItem) > 0,
             "courier" or "medical" => c.TargetSettlement == sid && Inv.Count(c.TargetItem) > 0,
             _ => c.Progress >= c.TargetCount,
@@ -260,6 +270,7 @@ public static class Contracts
                     break;
                 }
             case "trophy": { var t = TrophyOk(c); if (t != null) st.P.Inv.Remove(t); break; }
+            case "forage": Inv.Remove(c.TargetItem, c.TargetCount); break;
             case "salvage": case "supply": case "courier": case "medical": Inv.Remove(c.TargetItem); break;
         }
         c.Done = true; st.ContractsDone++;

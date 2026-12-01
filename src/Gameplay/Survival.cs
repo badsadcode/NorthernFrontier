@@ -68,6 +68,7 @@ public static class Survival
         P.Thirst = Math.Clamp(P.Thirst + d.Water * q, 0, 100);
         P.Energy = Math.Clamp(P.Energy + d.Energy, 0, 100);
         P.Warmth = Math.Clamp(P.Warmth + d.Warm, 0, 100);
+        if (d.Heal > 0) P.Health = Math.Min(100, P.Health + d.Heal);
         string msg = $"{(d.Cat == "drink" ? "Drank" : "Ate")} {d.Name}.";
         if (d.Raw && d.Cat != "drink")
         {

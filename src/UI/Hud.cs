@@ -76,6 +76,7 @@ public partial class Hud : CanvasLayer
         if (P.LookAt != null) prompt = $"[{Controls.KeyName("interact")}] {P.LookAt.Prompt}";
         else { var (pp, _) = g.PlantAction(); if (pp != null) prompt = $"[{Controls.KeyName("interact")}] {pp}"; }
         if (P.InVehicle) prompt = $"[{Controls.KeyName("interact")}] Get out   W/S drive · A/D steer";
+        if (g.HandMap.Up) prompt = "";
         _prompt.Text = Ui.IsOpen ? "" : prompt;
         // tracks
         _track.Text = "";
@@ -189,7 +190,8 @@ public partial class HudDraw : Control
         }
         else if (!Ui.IsOpen && P.LookAt != null) DrawCircle(c, 3, ink);
         // compass (needs one)
-        if (Inv.HasTool("compass") && !Ui.IsOpen)
+        bool hc = GameWorld.I.HandCompass?.Up ?? false;
+        if (Inv.HasTool("compass") && !Ui.IsOpen && (Settings.HudCompass == 0 || Settings.HudCompass == 1 && hc))
         {
             float w = 520, h = 26, top = 14; float x0 = c.X - w / 2;
             DrawRect(new Rect2(x0, top, w, h), new Color(0.1f, 0.09f, 0.07f, 0.45f));

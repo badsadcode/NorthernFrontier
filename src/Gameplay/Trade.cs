@@ -18,7 +18,7 @@ public static class Trade
         ["hunting"] = new[] { "ammo_22lr", "ammo_762x54r", "ammo_308", "ammo_12_bird", "ammo_12_buck", "ammo_12_slug", "arrow", "bolt", "knife", "hatchet", "binoculars", "rangefinder", "caller_deer", "caller_predator", "caller_duck", "caller_boar", "scent_cover", "hood_camo", "jacket_camo", "trousers_camo", "ghillie", "pack_hunting", "pack_frame", "snare", "trap_foothold", "tree_stand", "tent", "bedroll", "toz17", "izh43", "mosin", "recurve", "longbow", "gloves_shooting", "camera", "dog_whistle" },
         ["gunsmith"] = new[] { "toz17", "mosin", "mosin_pu", "sporter", "magnum", "lever", "sks", "vepr", "izh43", "izh27", "pump", "saiga", "makarov", "tokarev", "nagant", "bigbore", "flaregun", "compound", "crossbow", "ammo_22lr", "ammo_762x54r", "ammo_762x39", "ammo_308", "ammo_300wm", "ammo_9x18", "ammo_762x25", "ammo_762x38r", "ammo_357", "ammo_12_buck", "ammo_12_slug", "ammo_12_bird", "ammo_flare", "gun_kit", "brass", "powder", "primers", "lead" },
         ["butcher"] = new[] { "salo", "meat_venison_smoked", "meat_boar_smoked", "fish_smoked", "fat", "knife" },
-        ["tavern"] = new[] { "tea_hot", "coffee_hot", "kasha_cooked", "pelmeni_cooked", "bread", "vodka", "kvass", "cognac", "fish_cooked" },
+        ["tavern"] = new[] { "berry_jam", "tea_hot", "coffee_hot", "kasha_cooked", "pelmeni_cooked", "bread", "vodka", "kvass", "cognac", "fish_cooked" },
         ["doctor"] = new[] { "bandage", "antiseptic", "painkillers", "antibiotics", "splint", "medkit" },
         ["mechanic"] = new[] { "petrol", "mech_parts", "spark_plugs", "car_battery", "toolbox", "copper_wire", "batteries", "radio", "stove", "lantern", "kerosene", "storage_box" },
         ["fishing"] = new[] { "rod_basic", "rod_good", "ice_auger", "bait_worms", "lure_spinner", "lure_fly", "boots_rubber", "fish_smoked" },
@@ -31,6 +31,7 @@ public static class Trade
         ["butcher"] = new[] { "meat", "fish", "hide", "food" },
         ["tavern"] = new[] { "fish", "meat", "food", "drink", "valuable" },
         ["doctor"] = new[] { "medical" },
+        ["forage"] = new string[0],
         ["mechanic"] = new[] { "material", "fuel", "tool", "valuable" },
         ["fishing"] = new[] { "fish", "bait", "tool" },
     };
@@ -92,6 +93,7 @@ public static class Trade
         if (s.Kind is SettlementKind.LakeTown or SettlementKind.FishingVillage && d.Cat == "fish") m *= 1.15f;
         if (s.Kind is SettlementKind.LoggingCamp or SettlementKind.MiningSettlement && d.Cat is "meat") m *= 1.3f;
         if (s.Kind is SettlementKind.RailwayTown && d.Cat is "valuable" or "material") m *= 1.25f;
+        if (d.Id is "porcini" or "cloudberries" or "pine_nuts" or "berry_jam" && s.Kind is SettlementKind.LakeTown or SettlementKind.RailwayTown) m *= 1.35f;
         return m;
     }
 

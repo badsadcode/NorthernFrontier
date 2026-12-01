@@ -181,6 +181,7 @@ public static partial class Ui
         Check(gm, "Pause while menus are open (inventory, map, journal…)", Settings.PauseInMenus, b => Settings.PauseInMenus = b);
         Check(gm, "Pause when the window loses focus", Settings.PauseOnFocusLoss, b => Settings.PauseOnFocusLoss = b);
         Check(gm, "Show tips", Settings.ShowHints, b => Settings.ShowHints = b);
+        Opt(gm, "Compass strip on screen", new[] { "Always (if you carry a compass)", "Only while holding the compass (N)", "Never — use the real one" }, Settings.HudCompass, i => Settings.HudCompass = i);
         if (G.State != null)
         {
             var diffs = new[] { "Relaxed", "Normal", "Harsh" };

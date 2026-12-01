@@ -592,5 +592,177 @@
 "Skill": "crafting",
 "Tool": null,
 "Desc": "Close enough for a lantern."
+},
+{
+"Id": "herb_tea",
+"Name": "Brew herbal tea",
+"Station": "fire",
+"In": [
+{
+"Id": "herbs",
+"N": 2
+},
+{
+"Id": "water_bottle",
+"N": 1
+}
+],
+"Out": "herbal_tea",
+"N": 1,
+"Minutes": 10,
+"Skill": "survival",
+"Tool": null,
+"Desc": ""
+},
+{
+"Id": "labrador_brew",
+"Name": "Brew Labrador tea",
+"Station": "fire",
+"In": [
+{
+"Id": "labrador_tea",
+"N": 2
+},
+{
+"Id": "water_bottle",
+"N": 1
+}
+],
+"Out": "herbal_tea",
+"N": 1,
+"Minutes": 10,
+"Skill": "survival",
+"Tool": null,
+"Desc": ""
+},
+{
+"Id": "rosehip_brew",
+"Name": "Brew rose-hip tea",
+"Station": "fire",
+"In": [
+{
+"Id": "rose_hips",
+"N": 4
+},
+{
+"Id": "water_bottle",
+"N": 1
+}
+],
+"Out": "rosehip_tea",
+"N": 1,
+"Minutes": 10,
+"Skill": "survival",
+"Tool": null,
+"Desc": ""
+},
+{
+"Id": "mush_soup",
+"Name": "Mushroom soup",
+"Station": "fire",
+"In": [
+{
+"Id": "mushrooms",
+"N": 3
+},
+{
+"Id": "kasha",
+"N": 1
+},
+{
+"Id": "water_bottle",
+"N": 1
+}
+],
+"Out": "mushroom_soup",
+"N": 2,
+"Minutes": 25,
+"Skill": "survival",
+"Tool": null,
+"Desc": ""
+},
+{
+"Id": "porcini_soup",
+"Name": "Porcini soup",
+"Station": "fire",
+"In": [
+{
+"Id": "porcini",
+"N": 2
+},
+{
+"Id": "water_bottle",
+"N": 1
+}
+],
+"Out": "mushroom_soup",
+"N": 2,
+"Minutes": 25,
+"Skill": "survival",
+"Tool": null,
+"Desc": ""
+},
+{
+"Id": "jam_blue",
+"Name": "Blueberry jam",
+"Station": "fire",
+"In": [
+{
+"Id": "blueberries",
+"N": 6
+},
+{
+"Id": "honey",
+"N": 1
+}
+],
+"Out": "berry_jam",
+"N": 2,
+"Minutes": 40,
+"Skill": "crafting",
+"Tool": null,
+"Desc": ""
+},
+{
+"Id": "jam_cloud",
+"Name": "Cloudberry jam",
+"Station": "fire",
+"In": [
+{
+"Id": "cloudberries",
+"N": 5
+},
+{
+"Id": "honey",
+"N": 1
+}
+],
+"Out": "berry_jam",
+"N": 3,
+"Minutes": 40,
+"Skill": "crafting",
+"Tool": null,
+"Desc": ""
+},
+{
+"Id": "jam_lingon",
+"Name": "Lingonberry jam",
+"Station": "fire",
+"In": [
+{
+"Id": "berries",
+"N": 6
+},
+{
+"Id": "honey",
+"N": 1
+}
+],
+"Out": "berry_jam",
+"N": 2,
+"Minutes": 40,
+"Skill": "crafting",
+"Tool": null,
+"Desc": ""
 }
 ]

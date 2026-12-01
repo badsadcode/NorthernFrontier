@@ -12,7 +12,7 @@ namespace NF;
 public partial class GameWorld : Node3D
 {
     public static GameWorld I;
-    public GrassField Grass; public SkySystem Sky; public TerrainSystem Terrain; public WaterSystem Water; public RoadSystem Roads; public StructureStreamer Structures;
+    public HandMap HandMap; public HandCompass HandCompass; public GrassField Grass; public SkySystem Sky; public TerrainSystem Terrain; public WaterSystem Water; public RoadSystem Roads; public StructureStreamer Structures;
     public Ballistics Ballistics; public Tracks Tracks; public Wildlife Wildlife; public People People; public Fishing Fishing; public Player Player;
     public Hud Hud; public Camping Camping; public Dog Dog; public Vehicles Vehicles; public Encounters Encounters;
     public float GameMinutesPerSecond = 0.4f;
@@ -36,6 +36,7 @@ public partial class GameWorld : Node3D
         Terrain = Add(new TerrainSystem { Name = "Terrain" }); Terrain.Init(w);
         Water = Add(new WaterSystem { Name = "Water" }); Water.Init(w);
         Roads = Add(new RoadSystem { Name = "Roads" }); Roads.Build(w);
+        Add(new Forage { Name = "Forage" });
         Grass = Add(new GrassField { Name = "Grass", Density = Settings.Quality == 0 ? 0.4f : Settings.Quality == 2 ? 1.3f : 0.85f });
         Ballistics = Add(new Ballistics { Name = "Ballistics" });
         Tracks = Add(new Tracks { Name = "Tracks" });
@@ -59,6 +60,8 @@ public partial class GameWorld : Node3D
         Player.Died += OnDied;
         Player.Hurt += (a, w2) => Hud?.Flash(a);
         Dog = Add(new Dog { Name = "Dog" });
+        HandMap = new HandMap { Name = "HandMap" }; Player.Cam.AddChild(HandMap);
+        HandCompass = new HandCompass { Name = "HandCompass" }; Player.Cam.AddChild(HandCompass);
         Hud = new Hud { Name = "Hud" }; AddChild(Hud);
         Skills.LevelUp += (s, l) => { Notify($"{char.ToUpper(s[0]) + s[1..]} skill improved to {l}.", true); Audio.Play("level_up", -4); };
         Settings.Apply(this);
@@ -342,6 +345,7 @@ public partial class GameWorld : Node3D
 
     void Gather(Interactable it)
     {
+        if (it.Data.ContainsKey("forage")) { Forage.Pick(it); return; }
         string item = it.Str("item"); int n = Math.Max(1, it.Int("count", 1));
         Inv.Add(item, n);
         G.State.Cooldowns["gather:" + it.Str("id")] = G.State.Minutes + 4 * 1440;
@@ -446,11 +450,14 @@ public partial class GameWorld : Node3D
         if (e.IsActionPressed("quicksave")) { if (Player.Dead) return; SaveSystem.Save("quicksave"); Notify("Quick saved.", false); }
         if (e.IsActionPressed("quickload")) { if (SaveSystem.Exists("quicksave")) Main.I.LoadGame("quicksave"); }
         if (Ui.IsOpen || Player.Dead) return;
+        if (e.IsActionPressed("pause") && (HandMap.Up || HandCompass.Up)) { HandMap.Up = false; HandCompass.Up = false; GetViewport().SetInputAsHandled(); return; }
+        if (e.IsActionPressed("map")) { GetViewport().SetInputAsHandled(); if (HandMap.Up) { HandMap.Up = false; Ui.OpenMap(); } else HandMap.Toggle(); return; }
+        if (e.IsActionPressed("compass")) { HandCompass.Toggle(); return; }
+        if (e.IsActionPressed("pin")) { GetViewport().SetInputAsHandled(); var pp = Player.GlobalPosition; Pins.Edit(new MapPin { X = pp.X, Z = pp.Z, Kind = "animals" }, true, null); return; }
         bool any = e.IsActionPressed("pause") || e.IsActionPressed("inventory") || e.IsActionPressed("map") || e.IsActionPressed("journal") || e.IsActionPressed("craft") || e.IsActionPressed("camp") || e.IsActionPressed("rest") || e.IsActionPressed("help");
         if (any) GetViewport().SetInputAsHandled();
         if (e.IsActionPressed("pause")) Ui.OpenPause();
         else if (e.IsActionPressed("inventory")) Ui.OpenInventory();
-        else if (e.IsActionPressed("map")) Ui.OpenMap();
         else if (e.IsActionPressed("journal")) Ui.OpenJournal();
         else if (e.IsActionPressed("craft")) Ui.OpenCraft("hands", null, null);
         else if (e.IsActionPressed("camp")) Camping.OpenMenu();

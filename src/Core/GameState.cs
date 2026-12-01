@@ -28,6 +28,8 @@ public class CarcassState
 
 public class TrapState { public string Id, Kind; public float X, Y, Z; public double Placed, Checked; public string Caught; }
 
+public class MapPin { public float X, Z; public string Kind = "note", Text = ""; public int Day; }
+
 public class CampState
 {
     public string Id; public float X, Y, Z, Yaw;
@@ -157,6 +159,7 @@ public class GameState
     public List<VehicleState> Vehicles = new();
     public Dictionary<string, int> Stats = new();
     public HashSet<int> Photos = new();
+    public List<MapPin> Pins = new();
     public Dictionary<string, float> Friends = new();      // regular id -> friendship
     public Dictionary<string, int> Story = new();          // regular id -> story stage
     public Dictionary<string, double> LastTalk = new();    // regular id -> game minute                    // POIs / species photographed (hashes)

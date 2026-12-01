@@ -41,8 +41,25 @@ public partial class MapScreen : Control
             }
             if (mb.ButtonIndex == MouseButton.Right) { var w = S2W(mb.Position); Waypoint = Waypoint.HasValue && new Vector2(Waypoint.Value.X, Waypoint.Value.Z).DistanceTo(w) < 80 / _zoom * 4 ? null : new Vector3(w.X, 0, w.Y); Audio.Play("ui_click", -6); QueueRedraw(); }
         }
-        if (e is InputEventMouseButton mb2 && mb2.ButtonIndex == MouseButton.Left) _drag = mb2.Pressed;
+        if (e is InputEventMouseButton mb2 && mb2.ButtonIndex == MouseButton.Left)
+        {
+            if (mb2.Pressed) { _drag = true; _pressAt = mb2.Position; }
+            else
+            {
+                _drag = false;
+                if (mb2.Position.DistanceTo(_pressAt) < 5) Clicked(mb2.Position);
+            }
+        }
         if (e is InputEventMouseMotion mm) { if (_drag) { _pan += mm.Relative; } _hover = mm.Position; QueueRedraw(); }
+    }
+    Vector2 _pressAt;
+    void Clicked(Vector2 at)
+    {
+        var hit = G.State.Pins.FirstOrDefault(p => W2S(p.X, p.Z).DistanceTo(at) < 10);
+        if (hit != null) { Pins.Edit(hit, false, QueueRedraw); return; }
+        var w = S2W(at);
+        if (w.X < 0 || w.Y < 0 || w.X > WorldMap.Size || w.Y > WorldMap.Size) return;
+        Pins.Edit(new MapPin { X = w.X, Z = w.Y, Kind = "note" }, true, QueueRedraw);
     }
     public override void _Process(double delta) { if (_tex == null) QueueRedraw(); }
     public override void _Draw()
@@ -85,13 +102,21 @@ public partial class MapScreen : Control
         foreach (var c in st.Camps) { var p = W2S(c.X, c.Z); DrawColoredPolygon(new[] { p + new Vector2(0, -7), p + new Vector2(6, 5), p + new Vector2(-6, 5) }, new Color("#4d5a31")); if (p.DistanceTo(_hover) < 8) hoverText = c.Name; }
         if (!string.IsNullOrEmpty(st.HomeId)) { var h = Home.Position(st.HomeId); if (h.HasValue) { var p = W2S(h.Value.X, h.Value.Z); DrawRect(new Rect2(p - new Vector2(7, 7), new Vector2(14, 14)), new Color("#4d5a31"), false, 3); DrawString(font, p + new Vector2(10, -6), "Home", HorizontalAlignment.Left, -1, 14, new Color("#4d5a31")); } }
         foreach (var ct in st.Contracts.Where(k => k.Accepted && !k.Done && !k.Failed && (k.TX != 0 || k.TZ != 0))) { var p = W2S(ct.TX, ct.TZ); DrawArc(p, 10, 0, MathF.Tau, 20, new Color("#d0602a"), 2); if (p.DistanceTo(_hover) < 12) hoverText = ct.Title; }
+        foreach (var pin in st.Pins)
+        {
+            var p = W2S(pin.X, pin.Z); var col = Pins.Col(pin.Kind);
+            DrawColoredPolygon(new[] { p + new Vector2(0, -8), p + new Vector2(6, 0), p + new Vector2(0, 8), p + new Vector2(-6, 0) }, col);
+            DrawPolyline(new[] { p + new Vector2(0, -8), p + new Vector2(6, 0), p + new Vector2(0, 8), p + new Vector2(-6, 0), p + new Vector2(0, -8) }, new Color("#f2ead2"), 1.5f);
+            if (_zoom > 2 || p.DistanceTo(_hover) < 10) DrawString(font, p + new Vector2(9, 4), Pins.Label(pin), HorizontalAlignment.Left, -1, 13, col);
+            if (p.DistanceTo(_hover) < 10) hoverText = $"{Pins.Label(pin)} (day {pin.Day}) — click to edit";
+        }
         if (Waypoint.HasValue) { var p = W2S(Waypoint.Value.X, Waypoint.Value.Z); DrawLine(p + new Vector2(-8, -8), p + new Vector2(8, 8), new Color("#d0902a"), 3); DrawLine(p + new Vector2(-8, 8), p + new Vector2(8, -8), new Color("#d0902a"), 3); }
         // player
         var pp = Player.I.GlobalPosition; var ps = W2S(pp.X, pp.Z);
         float yaw = Player.I.Yaw; var f = new Vector2(-MathF.Sin(yaw), -MathF.Cos(yaw)); var rr = new Vector2(-f.Y, f.X);
         DrawColoredPolygon(new[] { ps + f * 11, ps - f * 6 + rr * 7, ps - f * 3, ps - f * 6 - rr * 7 }, new Color("#b02a1a"));
         // legend
-        DrawString(font, new Vector2(12, Size.Y - 14), "Wheel: zoom · Drag: pan · Right click: set/clear waypoint · Squares: settlements · Dots: places you know", HorizontalAlignment.Left, -1, 14, ink);
+        DrawString(font, new Vector2(12, Size.Y - 14), "Wheel: zoom · Drag: pan · Click: drop a pin · Right click: waypoint · Squares: settlements · Dots: places you know · Diamonds: your pins", HorizontalAlignment.Left, -1, 14, ink);
         if (hoverText != null) { var box = new Rect2(_hover + new Vector2(14, 10), new Vector2(380, 54)); DrawRect(box, new Color("#f2ead2")); DrawRect(box, ink, false, 1); DrawMultilineString(font, box.Position + new Vector2(6, 18), hoverText, HorizontalAlignment.Left, 370, 14, -1, ink); }
     }
 }
@@ -205,7 +230,26 @@ public static partial class Ui
             foreach (var id in st.Lore) { if (!Lore.Docs.TryGetValue(id, out var d)) continue; var dd = d; var b = Btn(d.Title, () => ShowDoc(dd.Title, dd.Text)); b.Alignment = HorizontalAlignment.Left; box.AddChild(b); }
             tabs.AddChild(Scroll(box, 560)); tabs.GetChild<Control>(tabs.GetChildCount() - 1).Name = "Documents";
         }
-        // 6. reputation
+        // 6. nature notes (foraging)
+        {
+            static string When(float a, float b)
+            {
+                string P(float y) { string[] n = { "summer", "autumn", "winter", "spring" }; int si = (int)y % 4; float f = y - MathF.Floor(y); return (f < 0.34f ? "early " : f > 0.66f ? "late " : "mid-") + n[si]; }
+                return $"{P(a)} to {P(Math.Min(b, 3.99f))}";
+            }
+            var sb = new System.Text.StringBuilder("[b]What grows where[/b]  (you know more as your survival skill grows)\n\n");
+            int lvl = Skills.Level("survival");
+            foreach (var k in Forage.Kinds)
+            {
+                if (k.Id == "agaric" && lvl < 2) continue;
+                string hab = k.Habitat switch { "forest" => "forest floor", "open" => "meadows and clearings", "tundra" => "tundra and high ground", "wet" => "near rivers, lakes and marshes", "pines" => "under cedars and pines", _ => "anywhere" };
+                string when = string.Join(" and ", Enumerable.Range(0, k.Season.Length / 2).Select(i => When(k.Season[i * 2], k.Season[i * 2 + 1])));
+                sb.Append($"[b]{Db.Name(k.Item)}[/b] — {hab}, {when}.{(k.Id == "agaric" ? " [color=#9a2a1a]Poisonous — don't eat.[/color]" : "")}\n");
+            }
+            sb.Append($"\nForaged so far: {st.Stats.GetValueOrDefault("foraged")} portions.");
+            var r = Rich(sb.ToString(), 560); r.Name = "Nature notes"; tabs.AddChild(r);
+        }
+        // 7. reputation
         {
             var box = new VBoxContainer();
             foreach (var f in Factions.All)

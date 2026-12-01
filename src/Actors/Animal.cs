@@ -117,6 +117,8 @@ public partial class Animal : Node3D, IShootable
     public void Think(float dt, Wildlife w)
     {
         if (State == AState.Dead) return;
+        if (Prey != null && !IsInstanceValid(Prey)) Prey = null;
+        if (Leader != null && !IsInstanceValid(Leader)) Leader = null;
         StateT -= dt; AttackCd -= dt;
         var P = Player.I; var W = G.World;
         var pos = GlobalPosition;
@@ -168,7 +170,7 @@ public partial class Animal : Node3D, IShootable
                 }
                 break;
             case AState.Hunt:
-                if (Prey == null || !Prey.Alive || StateT <= 0) { if (Prey != null && !Prey.Alive) { State = AState.Feed; StateT = 120; Goal = Prey.GlobalPosition; } else PickIdle(active, w); Prey = null; break; }
+                if (Prey == null || !Prey.Alive || StateT <= 0) { if (Prey != null && !Prey.Alive && IsInstanceValid(Prey)) { State = AState.Feed; StateT = 120; Goal = Prey.GlobalPosition; } else PickIdle(active, w); Prey = null; break; }
                 Goal = Prey.GlobalPosition;
                 if (pos.DistanceTo(Goal) < 2.5f && AttackCd <= 0) { AttackCd = 1.2f; Play("Attack"); Prey.Hp -= Def.Attack * 2.2f; Prey.Bleed = MathF.Max(Prey.Bleed, 0.5f); if (Prey.Hp <= 0) Prey.Die(w, this); }
                 break;

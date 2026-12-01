@@ -65,6 +65,7 @@ public partial class Main : Node
                 if (Array.IndexOf(args, "--tp") >= 0 && n == 0) { float x = Arg("--tp", 0, 0), z = Arg("--tp", 1, 0); _game.Player.Teleport(new Vector3(x, G.World.GroundHeight(x, z) + 0.5f, z), _game.Player.Yaw); }
                 if (Array.IndexOf(args, "--look") >= 0) { _game.Player.Yaw = Arg("--look", 0, 0) * MathF.PI / 180; _game.Player.Pitch = Arg("--look", 1, 0) * MathF.PI / 180; }
                 if (Array.IndexOf(args, "--fp") >= 0) _game.Player.FirstPerson = true;
+                if (Array.IndexOf(args, "--handmap") >= 0 && n == 0) { _game.HandMap.Toggle(); _game.HandCompass.Toggle(); }
             }
             var img = GetViewport().GetTexture().GetImage();
             string f = $"user://auto_{n++}.png"; img.SavePng(f);

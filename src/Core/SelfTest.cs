@@ -186,6 +186,18 @@ public partial class SelfTest : Node
                 string done = Regulars.Complete(r);
                 Ok("zina story step", done != null && Regulars.Stage("zina") == 1, done);
             }
+            st.Pins.Add(new MapPin { X = P.GlobalPosition.X, Z = P.GlobalPosition.Z, Kind = "danger", Text = "test" });
+            g.HandMap.Toggle(); g.HandCompass.Toggle(); await Frames(120);
+            Ok("hand map up", g.HandMap.Up && g.HandMap.Visible); Ok("hand compass up", g.HandCompass.Visible);
+            g.HandMap.Toggle(); g.HandCompass.Toggle(); await Frames(30);
+            Ui.OpenMap(); await Frames(30); Ui.CloseAll();
+            var fp = new Vector3(4400, 0, 14200); fp.Y = G.World.GroundHeight(fp.X, fp.Z) + 0.5f; P.Teleport(fp, 0);
+            for (int i = 0; i < 40 && !g.Terrain.ReadyAt(fp); i++) await Frames(10);
+            await Frames(400);
+            int spots = g.GetNode("Forage").FindChildren("*", "StaticBody3D", true, false).OfType<Interactable>().Count();
+            Ok("forage spots (summer)", true, spots.ToString());
+            var spot = g.GetNode("Forage").FindChildren("*", "StaticBody3D", true, false).OfType<Interactable>().FirstOrDefault();
+            if (spot != null) { int before = st.P.Inv.Sum(x => x.Count); Forage.Pick(spot); Ok("forage pick", st.P.Inv.Sum(x => x.Count) > before); }
             Wildlife.I.WolfChorus(P.GlobalPosition); Ok("wolf chorus", Wildlife.I.LastHowl.HasValue);
             st.Minutes += 300; await Frames(200);
             Ok("ravens/scavengers ran", true, $"carcasses {st.Carcasses.Count}");

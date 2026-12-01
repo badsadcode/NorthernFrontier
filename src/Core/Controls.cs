@@ -14,7 +14,7 @@ public static class Controls
         ("view", Key.V, 0, "First / third person"), ("holster", Key.X, 0, "Holster"),
         ("slot1", Key.Key1, 0, "Primary weapon"), ("slot2", Key.Key2, 0, "Secondary weapon"), ("slot3", Key.Key3, 0, "Sidearm"), ("slot4", Key.Key4, 0, "Knife / hatchet"),
         ("slot5", Key.Key5, 0, "Binoculars / rangefinder"), ("slot6", Key.Key6, 0, "Fishing rod"), ("slot7", Key.Key7, 0, "Camera"), ("slot8", Key.Key8, 0, "Caller"),
-        ("inventory", Key.Tab, 0, "Inventory"), ("map", Key.M, 0, "Map"), ("journal", Key.J, 0, "Journal"), ("craft", Key.K, 0, "Crafting"),
+        ("inventory", Key.Tab, 0, "Inventory"), ("map", Key.M, 0, "Paper map (press again: full map)"), ("compass", Key.N, 0, "Hold compass"), ("pin", Key.P, 0, "Drop a map pin here"), ("journal", Key.J, 0, "Journal"), ("craft", Key.K, 0, "Crafting"),
         ("camp", Key.B, 0, "Camp menu"), ("rest", Key.Z, 0, "Rest / wait"), ("dog", Key.Q, 0, "Dog: follow / stay"), ("pause", Key.Escape, 0, "Pause"),
         ("quicksave", Key.F5, 0, "Quick save"), ("quickload", Key.F9, 0, "Quick load"), ("help", Key.F1, 0, "Controls"), ("hud", Key.F2, 0, "Hide HUD"),
     };

@@ -402,7 +402,7 @@ public partial class Player : CharacterBody3D, IShootable
             if (_reloadT <= 0) FinishReload();
             return;
         }
-        if (ControlsLocked || Swimming) return;
+        if (ControlsLocked || Swimming || (GameWorld.I?.HandMap?.Up ?? false)) return;
         var held = HeldStack;
         var item = Db.Item(HeldId);
         if (item?.Tool == "caller" && Input.IsActionJustPressed("fire")) { UseCaller(); return; }
