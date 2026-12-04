@@ -497,7 +497,7 @@ public partial class RavenFlock : Node3D
         k.Tri(new Vector3(0, 0, 0.25f), new Vector3(-0.55f, 0.05f, -0.05f), new Vector3(0, 0, -0.15f), c);
         k.Tri(new Vector3(0, 0, 0.25f), new Vector3(0, 0, -0.15f), new Vector3(0.55f, 0.05f, -0.05f), c);
         k.Box(new Vector3(0, -0.02f, 0), new Vector3(0.1f, 0.08f, 0.45f), c);
-        var mesh = k.ToMesh(null, new StandardMaterial3D { VertexColorUseAsAlbedo = true, CullMode = BaseMaterial3D.CullModeEnum.Disabled });
+        var mesh = k.ToMesh(null, new StandardMaterial3D { VertexColorUseAsAlbedo = true, VertexColorIsSrgb = true, CullMode = BaseMaterial3D.CullModeEnum.Disabled });
         f._birds = new Node3D[4];
         for (int i = 0; i < 4; i++) { var b = new MeshInstance3D { Mesh = mesh, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off }; f.AddChild(b); f._birds[i] = b; }
         return f;

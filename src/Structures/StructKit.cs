@@ -8,13 +8,13 @@ namespace NF;
 public static class SMat
 {
     static StandardMaterial3D _main, _lit, _dark, _metal;
-    public static StandardMaterial3D Main => _main ??= new StandardMaterial3D { VertexColorUseAsAlbedo = true, Roughness = 0.92f, CullMode = BaseMaterial3D.CullModeEnum.Disabled };
-    public static StandardMaterial3D Metal => _metal ??= new StandardMaterial3D { VertexColorUseAsAlbedo = true, Roughness = 0.6f, Metallic = 0.35f, CullMode = BaseMaterial3D.CullModeEnum.Disabled };
+    public static StandardMaterial3D Main => _main ??= new StandardMaterial3D { VertexColorUseAsAlbedo = true, VertexColorIsSrgb = true, Roughness = 0.92f, CullMode = BaseMaterial3D.CullModeEnum.Disabled };
+    public static StandardMaterial3D Metal => _metal ??= new StandardMaterial3D { VertexColorUseAsAlbedo = true, VertexColorIsSrgb = true, Roughness = 0.6f, Metallic = 0.35f, CullMode = BaseMaterial3D.CullModeEnum.Disabled };
     public static StandardMaterial3D GlassLit => _lit ??= new StandardMaterial3D
     {
-        VertexColorUseAsAlbedo = true, Roughness = 0.25f, CullMode = BaseMaterial3D.CullModeEnum.Disabled, EmissionEnabled = true, Emission = new Color(1f, 0.72f, 0.38f), EmissionEnergyMultiplier = 0.15f
+        VertexColorUseAsAlbedo = true, VertexColorIsSrgb = true, Roughness = 0.25f, CullMode = BaseMaterial3D.CullModeEnum.Disabled, EmissionEnabled = true, Emission = new Color(1f, 0.72f, 0.38f), EmissionEnergyMultiplier = 0.15f
     };
-    public static StandardMaterial3D GlassDark => _dark ??= new StandardMaterial3D { VertexColorUseAsAlbedo = true, Roughness = 0.2f, Metallic = 0.2f, CullMode = BaseMaterial3D.CullModeEnum.Disabled };
+    public static StandardMaterial3D GlassDark => _dark ??= new StandardMaterial3D { VertexColorUseAsAlbedo = true, VertexColorIsSrgb = true, Roughness = 0.2f, Metallic = 0.2f, CullMode = BaseMaterial3D.CullModeEnum.Disabled };
 }
 
 /// <summary>Palette for the frontier: weathered, muted, a few painted accents.</summary>
