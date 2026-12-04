@@ -21,7 +21,19 @@ public partial class Player : CharacterBody3D, IShootable
     public float ScentUntil;                   // game minute scent cover expires
     public string HeldId = "";                 // item id in hand
     Node3D _held; WeaponDef _wd; Vector2 _swayOff; float _cooldown, _cycle, _reloadT, _draw, _recoil, _sway, _breath = 1, _bob, _stepDist, _fallStart; bool _reloading, _wasAir;
+    float _reloadTotal = 1f;
     public float Draw => _draw; public bool Reloading => _reloading;
+    // feel (springs and timers; tuned after DeadRecon's walker and BalticDrive's on-foot weapons)
+    float _eye = 1.62f, _eyeVel;          // camera height: critically damped spring (crouch, landing dip)
+    float _kickP, _kickY;                 // springy part of recoil (radians), decays back to zero
+    float _coyote, _jumpBuf;              // jump grace after leaving an edge / pressed just before landing
+    float _stride, _roll, _sprintFov;     // head bob phase, strafe tilt, sprint FOV kick
+    float _gasp; bool _holding;           // hold breath while aiming: the longer you hold, the longer you pant
+    Vector2 _vmLag;                       // viewmodel lags the mouse
+    Vector3 _vmKickPos, _vmKickRot;       // viewmodel recoil, position and rotation decay separately
+    public float Breath => _breath; public bool HoldingBreath => _holding; public float Gasp => _gasp;
+    const float StepHeight = 0.42f;
+    public bool DevTrigger;               // dev screenshots (--fire): pull the trigger once
     public Interactable LookAt; public float LookDist;
     public Vector3 AimPoint; public float RangeToAim;
     public float Fov = 72f; float _fovNow = 72f;
@@ -76,6 +88,7 @@ public partial class Player : CharacterBody3D, IShootable
             Yaw -= mm.Relative.X * MouseSens * z;
             Pitch -= mm.Relative.Y * MouseSens * z * (InvertY ? -1 : 1);
             Pitch = Math.Clamp(Pitch, -1.45f, 1.35f);
+            _vmLag = new Vector2(Math.Clamp(_vmLag.X - mm.Relative.X * 0.0006f, -0.06f, 0.06f), Math.Clamp(_vmLag.Y + mm.Relative.Y * 0.0006f, -0.06f, 0.06f));
         }
         if (e.IsActionPressed("view")) { FirstPerson = !FirstPerson; RefreshHeld(); }
         if (e.IsActionPressed("crouch") && !Swimming) Crouching = !Crouching;
@@ -194,8 +207,10 @@ public partial class Player : CharacterBody3D, IShootable
         var v = Velocity;
         var hv = new Vector3(v.X, 0, v.Z);
         var target = wish * speed;
-        float accel = IsOnFloor() || Swimming ? 10f : 2f;
-        hv = hv.Lerp(target, M.Clamp01(accel * dt));
+        // constant-rate acceleration: quick to start, a touch quicker to stop, little steering in the air
+        bool grounded = IsOnFloor() || Swimming;
+        float accel = !grounded ? 3f : target.LengthSquared() < 0.01f ? 16f : hv.Dot(target) < 0 ? 22f : 12f;
+        hv = hv.MoveToward(target, accel * dt);
         if (Swimming)
         {
             float surf = waterLvl - 1.25f;
@@ -203,22 +218,35 @@ public partial class Player : CharacterBody3D, IShootable
         }
         else
         {
+            if (!ControlsLocked && Input.IsActionJustPressed("jump")) _jumpBuf = 0.12f;
+            _jumpBuf -= dt;
             if (IsOnFloor())
             {
-                if (_wasAir) { float fall = _fallStart - gp.Y; if (fall > 4.5f) { Damage((fall - 4.5f) * 9f, "fall"); if (fall > 7) G.State.P.Injury = MathF.Min(1, G.State.P.Injury + 0.4f); } Audio.Play("jump_land", -8); }
-                _wasAir = false; _fallStart = gp.Y;
-                if (!ControlsLocked && Input.IsActionJustPressed("jump") && G.State.P.Energy > 2) { v.Y = 4.6f; Crouching = false; G.State.P.Energy -= 0.2f; }
-                else v.Y = -0.5f;
+                if (_wasAir)
+                {
+                    float fall = _fallStart - gp.Y;
+                    if (fall > 4.5f) { Damage((fall - 4.5f) * 9f, "fall"); if (fall > 7) G.State.P.Injury = MathF.Min(1, G.State.P.Injury + 0.4f); }
+                    if (fall > 0.4f) { Audio.Play("jump_land", -8); _eyeVel -= MathF.Min(2.6f, 0.9f + fall * 0.45f); } // knees bend on landing
+                }
+                _wasAir = false; _fallStart = gp.Y; _coyote = 0.12f;
+                v.Y = -0.5f;
             }
             else
             {
                 if (!_wasAir) _fallStart = gp.Y; _wasAir = true;
                 _fallStart = MathF.Max(_fallStart, gp.Y);
+                _coyote -= dt;
                 v.Y -= 13f * dt;
+            }
+            // jump: a press just before landing still counts, and so does one just after walking off an edge
+            if (_jumpBuf > 0 && _coyote > 0 && G.State.P.Energy > 2 && !ControlsLocked)
+            {
+                v.Y = 4.6f; Crouching = false; G.State.P.Energy -= 0.2f; _jumpBuf = 0; _coyote = 0; _wasAir = true; _fallStart = gp.Y;
             }
         }
         v.X = hv.X; v.Z = hv.Z;
         Velocity = v;
+        if (!Swimming) StepUp(hv);
         MoveAndSlide();
         // safety: never fall through the terrain if a chunk isn't ready yet
         var np = GlobalPosition;
@@ -258,6 +286,18 @@ public partial class Player : CharacterBody3D, IShootable
         Visibility = vis;
     }
 
+    /// <summary>Walk up steps, porch boards and kerbs instead of stopping dead (after BalticDrive's walker).</summary>
+    void StepUp(Vector3 flat)
+    {
+        if (!IsOnFloor() || flat.LengthSquared() < 0.25f) return;
+        var ahead = flat.Normalized() * 0.3f; var t = GlobalTransform; var hit = new KinematicCollision3D();
+        if (!TestMove(t, ahead, hit) || MathF.Abs(hit.GetNormal().Y) > 0.4f) return; // nothing upright in the way
+        var up = Vector3.Up * StepHeight;
+        if (TestMove(t, up)) return;                     // no headroom
+        if (TestMove(t.Translated(up), ahead)) return;   // still blocked higher up: a wall, not a step
+        GlobalPosition += up;                            // floor snap settles it
+    }
+
     bool CheckRoof()
     {
         var space = GetWorld3D().DirectSpaceState;
@@ -275,23 +315,44 @@ public partial class Player : CharacterBody3D, IShootable
         if (Dead) return;
         // camera rig
         float sway = 0;
+        // hold breath (run key while aiming): about 4 s; letting go after a long hold leaves you panting
+        bool wantHold = Aiming && _wd != null && !_wd.IsMelee && Input.IsActionPressed("run") && _gasp <= 0;
+        if (_holding && (!wantHold || _breath <= 0.05f)) { _holding = false; _gasp = 0.8f + 2.6f * (1f - _breath); }
+        else if (!_holding && wantHold && _breath > 0.2f) _holding = true;
+        _breath = M.Clamp01(_breath + (_holding ? -dt / 4f : _gasp > 0 ? 0 : dt / 4f));
+        _gasp = MathF.Max(0, _gasp - dt);
         if (Aiming && _wd != null && !_wd.IsMelee)
         {
-            bool hold = Input.IsActionPressed("run") && _breath > 0;
-            _breath = M.Clamp01(_breath + (hold ? -dt / 6f : dt / 4f));
-            _sway += dt * (hold ? 0.4f : 1.2f);
-            float amp = (hold ? 0.0007f : 0.004f) * (1f - Skills.Level("shooting") * 0.05f) * (Crouching ? 0.6f : 1f) * (1 + (100 - G.State.P.Energy) / 100f) * (GameWorld.I?.Shivering == true ? 2.5f : 1f);
+            float pant = M.Clamp01(_gasp / 1.5f);
+            _sway += dt * (1f + 1.6f * pant) * (_holding ? 0.4f : 1f);
+            float amp = 0.0034f * (1f - Skills.Level("shooting") * 0.05f) * (Crouching ? 0.55f : 1f) * (1 + MathF.Min(Speed / 2f, 2.5f)) * (1 + 2.2f * pant)
+                * (1 + (100 - G.State.P.Energy) / 100f) * (GameWorld.I?.Shivering == true ? 2.5f : 1f) * (_holding ? 0.12f : 1f);
             if (Inv.Equipped("hands")?.Id == "gloves_shooting") amp *= 0.8f;
-            // smooth figure-eight drift (an offset, not accumulated into the view)
-            _swayOff = new Vector2(MathF.Sin(_sway * 1.1f), MathF.Sin(_sway * 0.55f) * 0.6f) * amp * 0.6f;
+            // figure-eight drift (an offset on top of the view, so the bullet goes where the sway points)
+            var target = new Vector2(MathF.Sin(0.9f * _sway) + 0.35f * MathF.Sin(2.3f * _sway + 1f), 0.7f * MathF.Sin(1.8f * _sway + 0.5f) + 0.3f * MathF.Sin(0.55f * _sway)) * amp;
+            _swayOff = _swayOff.Lerp(target, M.Clamp01(dt * 8));
         }
-        else { _breath = M.Clamp01(_breath + dt / 4f); _swayOff = _swayOff.Lerp(Vector2.Zero, M.Clamp01(dt * 4)); }
-        _yawN.Rotation = new Vector3(0, Yaw + _swayOff.X, 0); sway = _swayOff.Y;
+        else _swayOff = _swayOff.Lerp(Vector2.Zero, M.Clamp01(dt * 4));
+        // recoil: the springy part settles back in about a quarter of a second
+        float spring = MathF.Exp(-dt * 14f);
+        _kickP *= spring; _kickY *= spring;
         _recoil = M.Approach(_recoil, 0, dt * 2.5f);
-        _pitchN.Rotation = new Vector3(Pitch + _recoil * 0.06f + sway, 0, 0);
         bool fp = FirstPerson || Glassing || Framing || Scoped;
+        // eye height: critically damped spring, so crouching and landing ease in and settle instead of stopping dead
         float camH = Crouching ? 1.05f : Swimming ? 0.25f : 1.62f;
-        _yawN.Position = _yawN.Position.Lerp(new Vector3(0, camH, 0), M.Clamp01(dt * 8));
+        const float ew = 10f;
+        _eyeVel += (ew * ew * (camH - _eye) - 2 * ew * _eyeVel) * dt; _eye += _eyeVel * dt;
+        // head bob from distance walked (first person only, small, none while aiming) and a slight lean into strafes
+        bool onGround = IsOnFloor() && !Swimming;
+        float bobAmt = fp && onGround && !Aiming ? M.Clamp01(Speed / 4.5f) : 0;
+        _stride += Speed * dt / (Running ? 2.4f : Crouching ? 1.3f : 1.6f) * MathF.Tau;
+        float bobY = MathF.Abs(MathF.Sin(_stride)) * 0.028f * bobAmt - 0.014f * bobAmt;
+        float bobX = MathF.Cos(_stride) * 0.018f * bobAmt;
+        var lv = new Basis(Vector3.Up, Yaw).Inverse() * Velocity;
+        _roll = M.Lerp(_roll, fp && !Aiming ? Math.Clamp(-lv.X * 0.0045f, -0.025f, 0.025f) : 0, M.Clamp01(dt * 6));
+        _yawN.Position = new Vector3(bobX, _eye + bobY, 0);
+        _yawN.Rotation = new Vector3(0, Yaw + _swayOff.X + _kickY, 0); sway = _swayOff.Y;
+        _pitchN.Rotation = new Vector3(Pitch + _kickP + sway, 0, _roll);
         if (fp) { _arm.SpringLength = 0; _arm.Position = new Vector3(0, 0, -0.18f); }
         else { _arm.SpringLength = M.Lerp(_arm.SpringLength, Aiming ? 1.3f : 3.0f, M.Clamp01(dt * 8)); _arm.Position = new Vector3(Aiming ? 0.5f : 0.55f, 0.05f, 0); }
         Rig.Visible = !fp;
@@ -302,7 +363,9 @@ public partial class Player : CharacterBody3D, IShootable
             else if (Framing) zoom = 2.5f;
             else if (_wd != null) zoom = fp ? MathF.Max(1.25f, _wd.Zoom) : 1.3f;
         }
-        _fovNow = M.Lerp(_fovNow, Fov / zoom, M.Clamp01(dt * 12));
+        // a few degrees wider while sprinting: speed you can feel
+        _sprintFov = M.Lerp(_sprintFov, Running && Speed > 3.5f ? 5f : 0f, M.Clamp01(dt * 4));
+        _fovNow = M.Lerp(_fovNow, Fov / zoom + (Aiming ? 0 : _sprintFov), M.Clamp01(dt * 12));
         Cam.Fov = _fovNow;
         // body facing
         var mv = new Vector3(Velocity.X, 0, Velocity.Z);
@@ -376,9 +439,31 @@ public partial class Player : CharacterBody3D, IShootable
             var b = new Basis(Vector3.Up, MathF.PI + 0.06f);
             t = new Transform3D(b, new Vector3(0.2f, -0.22f, -0.32f));
         }
-        _bob += Speed * dt * 1.8f;
-        t.Origin += new Vector3(MathF.Sin(_bob) * 0.008f, MathF.Abs(MathF.Cos(_bob)) * 0.01f, _recoil * 0.06f) * (Aiming ? 0.3f : 1);
-        _held.Transform = _held.Transform.InterpolateWith(t, M.Clamp01(dt * 16));
+        // figure-eight bob, mouse-lag sway (yaw and roll into the turn), recoil kick, bolt/pump cycle and reload dip
+        float aimK = Aiming ? 1f : 0f;
+        _bob += dt * Speed * 2.1f;
+        float bobAmt = (IsOnFloor() ? 1 : 0) * M.Lerp(1f, 0.25f, aimK) * Math.Clamp(Speed / 4.2f, 0, 1.5f);
+        _vmLag = _vmLag.Lerp(Vector2.Zero, 1f - MathF.Exp(-8f * dt));
+        _vmKickPos = _vmKickPos.Lerp(Vector3.Zero, 1f - MathF.Exp(-14f * dt));
+        _vmKickRot = _vmKickRot.Lerp(Vector3.Zero, 1f - MathF.Exp(-11f * dt));
+        float swayK = M.Lerp(1f, 0.35f, aimK);
+        var offs = new Vector3(MathF.Cos(_bob) * 0.012f, -MathF.Abs(MathF.Sin(_bob)) * 0.014f, 0) * bobAmt + new Vector3(_vmLag.X, _vmLag.Y, 0) * swayK + _vmKickPos;
+        var rot = new Vector3(_vmKickRot.X, _vmKickRot.Y + _vmLag.X * 2f * swayK, _vmKickRot.Z - _vmLag.X * 3f * swayK);
+        if (_wd != null && _cycle > 0 && _wd.Action is "bolt" or "pump" or "lever")
+        {
+            float len = _wd.Action == "bolt" ? 0.85f : 0.5f;
+            float k = MathF.Sin(M.Clamp01(1f - _cycle / len) * MathF.PI);      // rifle rolls and drops off the cheek to work the action
+            offs += new Vector3(0.05f, -0.09f, 0.03f) * k * (Aiming ? 0.6f : 1f);
+            rot += new Vector3(0.05f, 0, 0.3f) * k;
+        }
+        if (_reloading && _wd != null)
+        {
+            float k = MathF.Sin(M.Clamp01(_reloadT / MathF.Max(0.3f, _reloadTotal)) * MathF.PI);
+            offs += new Vector3(-0.04f, -0.11f, 0.03f) * k; rot += new Vector3(0.18f, 0.05f, 0.35f) * k;
+        }
+        t.Origin += offs;
+        t.Basis = t.Basis * Basis.FromEuler(rot);
+        _held.Transform = _held.Transform.InterpolateWith(t, M.Clamp01(dt * 22));
         ViewModelFx.Update(_held, Cam);
     }
 
@@ -444,7 +529,8 @@ public partial class Player : CharacterBody3D, IShootable
             return;
         }
         bool auto = _wd.Action == "auto";
-        bool trigger = auto ? Input.IsActionPressed("fire") : Input.IsActionJustPressed("fire");
+        bool trigger = (auto ? Input.IsActionPressed("fire") : Input.IsActionJustPressed("fire")) || DevTrigger;
+        DevTrigger = false;
         if (trigger && _cooldown <= 0 && _cycle <= 0)
         {
             if (held.Ammo <= 0) { Audio.Play("dry_fire", -4); _cooldown = 0.3f; if (!auto) StartReload(); return; }
@@ -478,8 +564,22 @@ public partial class Player : CharacterBody3D, IShootable
         }
         held.Cond = MathF.Max(0, held.Cond - 0.0015f);
         if (held.Cond < 0.25f && rng.Chance(0.08f)) { Toast("Your weapon jammed! Reload to clear it."); held.Ammo = Math.Max(0, held.Ammo); _cycle = 2; }
+        // recoil: about a third stays (you bring the gun back down), the rest springs back; less when aimed or crouched
+        float steady = (Crouching ? 0.75f : 1f) * (Aiming ? 0.6f : 1f);
+        float kick = w.Recoil * 0.035f * steady;   // Mosin (1.2): about 2.4° from the hip
+        float kickYaw = (rng.F() - 0.5f) * kick * 0.6f;
+        Pitch = Math.Clamp(Pitch + kick * 0.35f, -1.45f, 1.35f); Yaw += kickYaw * 0.4f;
+        _kickP += kick * 0.65f; _kickY += kickYaw * 0.6f;
         _recoil += w.Recoil * (Crouching ? 0.7f : 1f);
-        Pitch += w.Recoil * 0.012f;
+        _vmKickPos += new Vector3(0, 0.008f, MathF.Min(0.11f, 0.025f + w.Recoil * 0.018f)) * (w.IsBow ? 0.2f : 1f);
+        _vmKickRot += new Vector3(MathF.Min(0.22f, kick * 2.2f + 0.03f), 0, (rng.F() - 0.5f) * 0.06f) * (w.IsBow ? 0.2f : 1f);
+        if (!w.IsBow && !ad.Flare)
+        {
+            // at the real muzzle (first person too: the viewmodel sits under the camera), a touch in front of it
+            var muzzle = _held != null ? _held.GlobalTransform * WeaponModels.Muzzle(w.Model) : origin;
+            Effects.MuzzleFlash(muzzle + aimDir * 0.06f, w.Kind == "pistol" ? 0.7f : w.Kind == "shotgun" ? 1.3f : 1f);
+        }
+        if (!w.IsBow && w.Noise > 400) GunEcho(w);
         string snd = w.IsBow ? "bow_release" : w.Id == "crossbow" ? "crossbow" : ad.Flare ? "flare" : ammoId == "ammo_22lr" ? "shot_22" : w.Kind == "shotgun" ? "shot_shotgun" : w.Kind == "pistol" ? "shot_pistol" : w.Kind == "smg" ? "shot_smg" : ad.Class >= 4 ? "shot_rifle_big" : "shot_rifle";
         Audio.Play(snd, 0, 0.95f + rng.F() * 0.1f);
         if (w.Action is "bolt") GetTree().CreateTimer(0.35f).Timeout += () => Audio.Play("bolt_cycle", -6);
@@ -488,6 +588,16 @@ public partial class Player : CharacterBody3D, IShootable
         if (!w.IsBow && _held != null) Effects.Puff(origin + aimDir * 0.3f, aimDir, new Color(0.75f, 0.72f, 0.68f), 6, 0.06f);
         Skills.Gain("shooting", 0.4f);
         G.State.Stat("shots");
+    }
+
+    /// <summary>The shot rolling back off the hills: a delayed low rumble, later in open country, sooner in thick forest.</summary>
+    void GunEcho(WeaponDef w)
+    {
+        var p = GlobalPosition;
+        float forest = Foliage.ForestDensity(G.World, p.X, p.Z);
+        float delay = M.Lerp(0.55f, 0.25f, M.Clamp01(forest)) + GD.Randf() * 0.15f;
+        float vol = -13f + (w.Kind == "shotgun" || w.Recoil > 1.3f ? 3f : 0f) - (w.Kind == "pistol" ? 5f : 0f) - (Indoors ? 8f : 0f);
+        GetTree().CreateTimer(delay).Timeout += () => Audio.Play("shot_roll", vol, 0.92f + GD.Randf() * 0.12f);
     }
 
     void Melee()
@@ -516,6 +626,7 @@ public partial class Player : CharacterBody3D, IShootable
         _reloading = true;
         _reloadT = _wd.Action is "pump" or "lever" or "revolver" ? _wd.Reload * Math.Min(_wd.Mag - held.Ammo, Inv.Count(ammo)) * 0.35f + 0.4f : _wd.Reload;
         _reloadT *= 1f - Skills.Level("shooting") * 0.03f;
+        _reloadTotal = _reloadT;
         Audio.Play("reload", -4);
     }
     void FinishReload()
