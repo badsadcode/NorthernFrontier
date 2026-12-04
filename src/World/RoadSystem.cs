@@ -7,9 +7,14 @@ namespace NF;
 /// <summary>Renders roads, tracks and the railway as ground-hugging strips, plus wooden bridges with collision.</summary>
 public partial class RoadSystem : Node3D
 {
+    /// <summary>The dirt road / track material (shaders/road.gdshader); GameWorld sets its season like the terrain's.</summary>
+    public static ShaderMaterial RoadMat;
+
     public void Build(WorldMap w)
     {
-        var mat = new StandardMaterial3D { VertexColorUseAsAlbedo = true, Roughness = 0.95f };
+        var mat = new StandardMaterial3D { VertexColorUseAsAlbedo = true, VertexColorIsSrgb = true, Roughness = 0.95f };
+        RoadMat = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/road.gdshader") };
+        TerrainTextures.Bind(RoadMat);
         foreach (var r in w.Roads)
         {
             for (int s = 0; s + 1 < r.Pts.Count; s += 64)
@@ -17,7 +22,7 @@ public partial class RoadSystem : Node3D
                 int e = Math.Min(r.Pts.Count - 1, s + 64);
                 var k = new MeshKit();
                 if (r.Kind == RoadKind.Rail) Rail(k, r, s, e, w); else Strip(k, r, s, e, w);
-                var mi = new MeshInstance3D { Mesh = k.ToMesh(null, mat), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
+                var mi = new MeshInstance3D { Mesh = k.ToMesh(null, r.Kind == RoadKind.Rail ? mat : RoadMat), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
                 mi.VisibilityRangeEnd = 1400;
                 AddChild(mi);
             }
@@ -37,22 +42,30 @@ public partial class RoadSystem : Node3D
     {
         float half = r.Width * 0.5f;
         var road = r.Kind == RoadKind.Road ? new Color("#6e5d48") : new Color("#6a5a40");
-        var rut = road.Darkened(0.18f);
+        road.A = r.Kind == RoadKind.Track ? 1 : 0;   // tracks grow grass down the middle (road.gdshader)
+        float along = 0;
+        for (int i = 0; i < s; i++) along += P(r, i).DistanceTo(P(r, i + 1));
         for (int i = s; i < e; i++)
         {
-            if (r.Bridge[i] && r.Bridge[i + 1]) continue;
+            if (r.Bridge[i] && r.Bridge[i + 1]) { along += P(r, i).DistanceTo(P(r, i + 1)); continue; }
             var a = P(r, i); var b = P(r, i + 1); var sa = Side(r, i); var sb = Side(r, i + 1);
             // settlements paint their own ground; overlapping strips there looked like broken pieces
-            var town = w.NearestSettlement(a.X, a.Z, out float td); if (td < town.Radius * 0.85f) continue;
+            var town = w.NearestSettlement(a.X, a.Z, out float td); if (td < town.Radius * 0.85f) { along += a.DistanceTo(P(r, i + 1)); continue; }
             // follow the actual ground so the strip never floats or sinks
             Vector3 G2(Vector3 p) => new(p.X, w.GroundHeight(p.X, p.Z) + 0.06f, p.Z);
+            // a little wider than the road so the ragged edges have room to fray; UV = (across -1..1, along in metres)
+            float wide = half * 1.25f, ta = along, tb = along + a.DistanceTo(b);
             int lanes = 4;
             for (int l = 0; l < lanes; l++)
             {
-                float u0 = -half + l * (2 * half / lanes), u1 = u0 + 2 * half / lanes;
-                var c = l is 0 or 3 ? road.Darkened(0.06f) : road;
-                k.Quad(G2(a + sa * u1), G2(b + sb * u1), G2(b + sb * u0), G2(a + sa * u0), c);
+                float u0 = -wide + l * (2 * wide / lanes), u1 = u0 + 2 * wide / lanes;
+                k.Quad(G2(a + sa * u1), G2(b + sb * u1), G2(b + sb * u0), G2(a + sa * u0), road);
+                // Quad adds (A, C, B) and (A, D, C) with A = a·u1, B = b·u1, C = b·u0, D = a·u0
+                float x0 = u0 / wide, x1 = u1 / wide; int o = k.UV.Count - 6;
+                k.UV[o] = new Vector2(x1, ta); k.UV[o + 1] = new Vector2(x0, tb); k.UV[o + 2] = new Vector2(x1, tb);
+                k.UV[o + 3] = new Vector2(x1, ta); k.UV[o + 4] = new Vector2(x0, ta); k.UV[o + 5] = new Vector2(x0, tb);
             }
+            along = tb;
         }
     }
 
@@ -85,7 +98,7 @@ public partial class RoadSystem : Node3D
 
     void Bridges(Road r)
     {
-        var mat = new StandardMaterial3D { VertexColorUseAsAlbedo = true, Roughness = 0.9f };
+        var mat = new StandardMaterial3D { VertexColorUseAsAlbedo = true, VertexColorIsSrgb = true, Roughness = 0.9f };
         int i = 0;
         while (i < r.Pts.Count)
         {

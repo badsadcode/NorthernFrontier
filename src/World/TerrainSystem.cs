@@ -44,7 +44,7 @@ public partial class TerrainSystem : Node3D
     class ChunkData
     {
         public int Cx, Cz, Lod;
-        public Vector3[] V, Nn; public Color[] Col; public int[] Idx;
+        public Vector3[] V, Nn; public Color[] Col; public Vector2[] Wa, Wb; public int[] Idx;
         public Vector3[] Faces;
         public List<PlantInst> Plants;
     }
@@ -58,6 +58,7 @@ public partial class TerrainSystem : Node3D
         var noise = new FastNoiseLite { Seed = 7, Frequency = 0.03f, FractalOctaves = 4, NoiseType = FastNoiseLite.NoiseTypeEnum.Perlin };
         var tex = new NoiseTexture2D { Width = 256, Height = 256, Seamless = true, Noise = noise, GenerateMipmaps = true };
         _mat.SetShaderParameter("detail_tex", tex);
+        TerrainTextures.Bind(_mat);
         BuildFar();
     }
 
@@ -68,7 +69,11 @@ public partial class TerrainSystem : Node3D
     };
     static readonly Color Rock = new("#77736a"), Dirt = new("#7a6448"), Mud = new("#6c6450"), Needles = new("#544a30"), Canopy = new("#26392a"), CanopyLight = new("#34492c");
 
-    public Color GroundColor(float x, float z, float y, float ny, bool canopy)
+    public Color GroundColor(float x, float z, float y, float ny, bool canopy) => GroundColor(x, z, y, ny, canopy, out _);
+
+    /// <summary>Ground colour (tint, used as-is far away) plus texture-layer weights for the hand-painted terrain
+    /// shader: w = (rock, dirt, shore, forest floor); whatever is left over is meadow.</summary>
+    public Color GroundColor(float x, float z, float y, float ny, bool canopy, out Vector4 w)
     {
         var reg = W.RegionAt(x + Noise.Perlin(x / 150f, z / 150f, W.Seed + 50) * 180f, z + Noise.Perlin(x / 150f + 4, z / 150f, W.Seed + 51) * 180f);
         Color g = RegionGrass[(int)reg];
@@ -92,6 +97,9 @@ public partial class TerrainSystem : Node3D
             g = g.Lerp(Canopy.Lerp(CanopyLight, n * 0.5f + 0.5f), c * 0.85f);
         }
         g.A = M.Clamp01(grassy);
+        float shore = 0;
+        if (wl > WorldMap.NoWater + 1 && y < wl + 1.6f) shore = M.SmoothStep(wl + 1.6f, wl + 0.2f, y);
+        w = new Vector4(rock, dirt * (1 - rock), shore * (1 - rock), M.Clamp01(dens * 0.9f - 0.15f) * M.Clamp01(1 - rock - dirt - shore));
         return g;
     }
 
@@ -101,7 +109,7 @@ public partial class TerrainSystem : Node3D
         const float step = 64f; int n = (int)(WorldMap.Size / step) + 1;
         // extend past the edge so the horizon doesn't end in a cliff
         int pad = 24; int tn = n + pad * 2;
-        var v = new Vector3[tn * tn]; var nn = new Vector3[tn * tn]; var col = new Color[tn * tn];
+        var v = new Vector3[tn * tn]; var nn = new Vector3[tn * tn]; var col = new Color[tn * tn]; var wa = new Vector2[tn * tn]; var wb = new Vector2[tn * tn];
         Parallel.For(0, tn, j =>
         {
             for (int i = 0; i < tn; i++)
@@ -122,7 +130,8 @@ public partial class TerrainSystem : Node3D
                 var nr = (d - c).Cross(b - a).Normalized();
                 nn[j * tn + i] = nr;
                 var p = v[j * tn + i];
-                col[j * tn + i] = GroundColor(Math.Clamp(p.X, 0, WorldMap.Size), Math.Clamp(p.Z, 0, WorldMap.Size), p.Y, nr.Y, true);
+                col[j * tn + i] = GroundColor(Math.Clamp(p.X, 0, WorldMap.Size), Math.Clamp(p.Z, 0, WorldMap.Size), p.Y, nr.Y, true, out var gw);
+                wa[j * tn + i] = new Vector2(gw.X, gw.Y); wb[j * tn + i] = new Vector2(gw.Z, gw.W);
             }
         });
         var idx = new int[(tn - 1) * (tn - 1) * 6]; int q = 0;
@@ -131,15 +140,17 @@ public partial class TerrainSystem : Node3D
             int a = j * tn + i, b = a + 1, c = a + tn, d = c + 1;
             idx[q++] = a; idx[q++] = b; idx[q++] = d; idx[q++] = a; idx[q++] = d; idx[q++] = c;
         }
-        _far = new MeshInstance3D { Mesh = MakeMesh(v, nn, col, idx), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, Name = "FarTerrain" };
+        _far = new MeshInstance3D { Mesh = MakeMesh(v, nn, col, wa, wb, idx), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, Name = "FarTerrain" };
         _far.ExtraCullMargin = 100;
         AddChild(_far);
     }
 
-    ArrayMesh MakeMesh(Vector3[] v, Vector3[] n, Color[] c, int[] idx)
+    // UV = (rock, dirt) and UV2 = (shore, forest floor) texture-layer weights; see GroundColor
+    ArrayMesh MakeMesh(Vector3[] v, Vector3[] n, Color[] c, Vector2[] wa, Vector2[] wb, int[] idx)
     {
         var arr = new Godot.Collections.Array(); arr.Resize((int)Mesh.ArrayType.Max);
         arr[(int)Mesh.ArrayType.Vertex] = v; arr[(int)Mesh.ArrayType.Normal] = n; arr[(int)Mesh.ArrayType.Color] = c; arr[(int)Mesh.ArrayType.Index] = idx;
+        arr[(int)Mesh.ArrayType.TexUV] = wa; arr[(int)Mesh.ArrayType.TexUV2] = wb;
         var m = new ArrayMesh(); m.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arr); m.SurfaceSetMaterial(0, _mat);
         return m;
     }
@@ -150,7 +161,7 @@ public partial class TerrainSystem : Node3D
         float step = LodStep[lod]; int q = (int)(ChunkSize / step); int n = q + 1;
         float x0 = cx * ChunkSize, z0 = cz * ChunkSize;
         int skirt = 4 * q;
-        var v = new Vector3[n * n + skirt * 2]; var nn = new Vector3[v.Length]; var col = new Color[v.Length];
+        var v = new Vector3[n * n + skirt * 2]; var nn = new Vector3[v.Length]; var col = new Color[v.Length]; var wa = new Vector2[v.Length]; var wb = new Vector2[v.Length];
         var hs = new float[(n + 2) * (n + 2)];
         for (int j = -1; j <= n; j++) for (int i = -1; i <= n; i++) hs[(j + 1) * (n + 2) + i + 1] = W.VertexHeight(x0 + i * step, z0 + j * step);
         bool canopy = lod >= 2;
@@ -161,7 +172,8 @@ public partial class TerrainSystem : Node3D
                 float hl = hs[(j + 1) * (n + 2) + i], hr = hs[(j + 1) * (n + 2) + i + 2], hd = hs[j * (n + 2) + i + 1], hu = hs[(j + 2) * (n + 2) + i + 1];
                 var nr = new Vector3(hl - hr, 2 * step, hd - hu).Normalized();
                 v[j * n + i] = new Vector3(x, y, z); nn[j * n + i] = nr;
-                col[j * n + i] = GroundColor(x, z, y, nr.Y, canopy);
+                col[j * n + i] = GroundColor(x, z, y, nr.Y, canopy, out var gw);
+                wa[j * n + i] = new Vector2(gw.X, gw.Y); wb[j * n + i] = new Vector2(gw.Z, gw.W);
             }
         var idx = new List<int>(q * q * 6 + skirt * 6);
         for (int j = 0; j < q; j++) for (int i = 0; i < q; i++)
@@ -178,13 +190,13 @@ public partial class TerrainSystem : Node3D
                 int a = at(k), b = at(k + 1);
                 int a2 = sv++, b2 = sv++;
                 v[a2] = v[a] - new Vector3(0, drop, 0); v[b2] = v[b] - new Vector3(0, drop, 0);
-                nn[a2] = nn[a]; nn[b2] = nn[b]; col[a2] = col[a]; col[b2] = col[b];
+                nn[a2] = nn[a]; nn[b2] = nn[b]; col[a2] = col[a]; col[b2] = col[b]; wa[a2] = wa[a]; wa[b2] = wa[b]; wb[a2] = wb[a]; wb[b2] = wb[b];
                 if (flip) { idx.Add(a); idx.Add(a2); idx.Add(b); idx.Add(b); idx.Add(a2); idx.Add(b2); }
                 else { idx.Add(a); idx.Add(b); idx.Add(a2); idx.Add(b); idx.Add(b2); idx.Add(a2); }
             }
         }
         Edge(k => k, true); Edge(k => (n - 1) * n + k, false); Edge(k => k * n, false); Edge(k => k * n + n - 1, true);
-        var cd = new ChunkData { Cx = cx, Cz = cz, Lod = lod, V = v, Nn = nn, Col = col, Idx = idx.ToArray() };
+        var cd = new ChunkData { Cx = cx, Cz = cz, Lod = lod, V = v, Nn = nn, Col = col, Wa = wa, Wb = wb, Idx = idx.ToArray() };
         if (withFaces)
         {
             // full-detail collision triangles (4 m), same diagonal as the render mesh
@@ -265,7 +277,7 @@ public partial class TerrainSystem : Node3D
         if (d.Lod < 0 || !_chunks.TryGetValue(k, out var ch)) return;
         if (d.Faces != null) ch.Faces = d.Faces;
         if (d.Plants != null) ch.Plants = d.Plants;
-        var mesh = MakeMesh(d.V, d.Nn, d.Col, d.Idx);
+        var mesh = MakeMesh(d.V, d.Nn, d.Col, d.Wa, d.Wb, d.Idx);
         if (ch.Mesh == null) { ch.Mesh = new MeshInstance3D { Name = $"T{d.Cx}_{d.Cz}" }; AddChild(ch.Mesh); }
         ch.Mesh.Mesh = mesh;
         ch.Mesh.CastShadow = d.Lod == 0 ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off;
@@ -400,5 +412,6 @@ public partial class TerrainSystem : Node3D
         // 0 low, 1 medium, 2 high
         LodRange = q switch { 0 => new[] { 300f, 600f, 1200f, 2200f }, 2 => new[] { 360f, 950f, 1900f, 3400f }, _ => new[] { 330f, 760f, 1500f, 2800f } };
         foreach (var ch in _chunks.Values) ch.Lod = -2; // force rebuild at the new ranges
+        if (_mat != null) TerrainTextures.SetQuality(_mat, q);
     }
 }
