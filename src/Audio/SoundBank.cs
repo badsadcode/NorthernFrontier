@@ -817,6 +817,20 @@ public static class SoundBank
     // ------------------------------------------------------------------ misc
     static void Misc()
     {
+        // a rifle shot rolling back off the hills: low, slow, lumpy (Player.GunEcho plays it a moment after the shot)
+        D("shot_roll", 3, 0.8f, (r, v) =>
+        {
+            float d = 2.4f + v * 0.3f;
+            var b = Buf(d); var lp = Biquad.LP(220); var lp2 = Biquad.LP(260); var m = new LP1(4);
+            for (int i = 0; i < b.Length; i++)
+            {
+                float t = T(i);
+                float lump = 0.45f + MathF.Abs(m.P(Noise(r))) * 9f;
+                float env = M.SmoothStep(0, 0.06f, t) * MathF.Exp(-t / 0.7f);
+                b[i] = lp2.P(lp.P(Noise(r))) * 3.5f * lump * env;
+            }
+            return b;
+        });
         D("thunder", 3, 0.95f, (r, v) =>
         {
             float d = 5f;

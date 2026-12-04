@@ -71,7 +71,7 @@ public partial class Forage : Node3D
                 for (int i = 0; i < 3; i++) kit.Blob(new Vector3(i * 0.15f - 0.15f, 0.06f, (i % 2) * 0.1f), new Vector3(0.05f, 0.05f, 0.08f), c, (uint)(40 + i), 0.15f, 0);
                 break;
         }
-        m = kit.ToMesh(null, new StandardMaterial3D { VertexColorUseAsAlbedo = true, Roughness = 0.8f });
+        m = kit.ToMesh(null, new StandardMaterial3D { VertexColorUseAsAlbedo = true, VertexColorIsSrgb = true, Roughness = 0.8f });
         _meshes[k.Id] = m;
         return m;
     }

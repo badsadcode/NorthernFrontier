@@ -12,7 +12,7 @@ public partial class GrassField : Node3D
 {
     const float Cell = 32f; const int Ring = 2;
     readonly Dictionary<long, MultiMeshInstance3D[]> _cells = new();
-    Mesh[] _meshes; ShaderMaterial _mat;
+    Mesh[] _meshes; ShaderMaterial _mat; bool _tundra;
     double _t;
     public float Density = 1f;
 
@@ -20,8 +20,14 @@ public partial class GrassField : Node3D
     {
         _mat = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/foliage.gdshader") };
         _mat.SetShaderParameter("deciduous", 1f); _mat.SetShaderParameter("sway_scale", 6f);
+        _mat.SetShaderParameter("ground_normals", 0.65f); _mat.SetShaderParameter("root_dark", 1f); _mat.SetShaderParameter("blade_height", 0.6f);
         _meshes = new Mesh[] { Tuft(new Color("#4a662c"), 0.7f, 16), Tuft(new Color("#647436"), 0.45f, 12), Fern(), Flowers() };
         foreach (var m in _meshes) ((ArrayMesh)m).SurfaceSetMaterial(0, _mat);
+        // tundra ground cover from Tom's taiga/tundra pack (kinds 4..9): cloudberry, cottongrass tussocks, mountain avens
+        var tundra = new List<Mesh>();
+        foreach (var (f, dec) in new[] { ("cloudberry_A_LOD1", true), ("cloudberry_B_LOD1", true), ("tussock_cottongrass_A_LOD1", false), ("tussock_cottongrass_B_LOD1", false), ("mountain_avens_A_LOD1", true), ("mountain_avens_B_LOD1", true) })
+            tundra.Add(NoorFlora.PackPlant(f, dec));
+        if (tundra.TrueForAll(m => m != null)) { var all = new List<Mesh>(_meshes); all.AddRange(tundra); _meshes = all.ToArray(); _tundra = true; }
     }
 
     static ArrayMesh Tuft(Color c, float h, int blades)
@@ -105,8 +111,19 @@ public partial class GrassField : Node3D
             if (roll > dens) continue;
             float ny = W.GroundNormalY(x, z); if (ny < 0.75f) continue;
             int kind = forest > 0.55f && (h & 0x30000000) == 0x30000000 ? 2 : (h & 0x60000000) == 0x60000000 && reg.Id != RegionId.NorthernTundra ? 3 : (h & 0x80000000) != 0 ? 1 : 0;
+            // open tundra and highland heath: clumps of low northern plants among the grass
+            if (_tundra && (reg.Id == RegionId.NorthernTundra || reg.Id == RegionId.EasternHighlands) && forest < 0.35f)
+            {
+                float patch = Noise.Perlin(x / 9f, z / 9f, W.Seed + 931);
+                if (patch > 0.05f && (h & 7) < 5)
+                {
+                    float wl = W.WaterLevel(x + 15, z); bool wet = wl > WorldMap.NoWater + 1 && W.GroundHeight(x, z) < wl + 3f;
+                    int species = wet || patch > 0.42f ? 1 : W.RockAt(x, z) > 0.3f || W.MacroHeight(x, z) > 420f ? 2 : 0;   // cottongrass, avens, cloudberry
+                    kind = 4 + species * 2 + (int)((h >> 9) & 1);
+                }
+            }
             float y = W.GroundHeight(x, z) - 0.02f;
-            float s = kind == 2 ? 0.55f + roll * 0.4f : 0.8f + roll * 0.7f; float yaw = (h >> 4) % 628 / 100f;
+            float s = kind == 2 ? 0.55f + roll * 0.4f : kind >= 4 ? 1.15f + roll * 0.6f : 0.8f + roll * 0.7f; float yaw = (h >> 4) % 628 / 100f;
             var b = new Basis(Vector3.Up, yaw).Scaled(Vector3.One * s);
             var l = lists[kind];
             l.Add(b.X.X); l.Add(b.Y.X); l.Add(b.Z.X); l.Add(x);
@@ -124,6 +141,8 @@ public partial class GrassField : Node3D
         }
         return res;
     }
+
+    public void SetMood(Color grade, float wet) { if (_mat == null) return; _mat.SetShaderParameter("foliage_grade", grade); _mat.SetShaderParameter("wetness", wet); }
 
     public void SetSeason(float snow, Color tint, float leafCut, float wind)
     {

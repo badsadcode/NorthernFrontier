@@ -50,6 +50,14 @@ public partial class Hud : CanvasLayer
         _toastList.Add((l, Time.GetTicksMsec() / 1000.0 + (important ? 7 : 4.5)));
         while (_toastList.Count > 6) { _toastList[0].l.QueueFree(); _toastList.RemoveAt(0); }
     }
+    bool _hitHooked;
+    void OnHit(IShootable target, HitZone zone, bool killed, float dist)
+    {
+        HudDraw.HitT = Time.GetTicksMsec() / 1000.0; HudDraw.HitKill = killed;
+        string what = target is Animal a ? (a.Legendary && a.LegendName != null ? a.LegendName : a.Def?.Name ?? "Hit") : killed ? "Down" : "Hit";
+        HudDraw.HitNote = $"{what}{(killed ? " down" : "")} · {dist:0} m";
+        Audio.Play("ui_click", killed ? -6 : -14, killed ? 0.7f : 1.4f);
+    }
     public void Banner(string title, string sub) { _bannerT.Text = title; _bannerS.Text = sub; _bannerT0 = (float)(Time.GetTicksMsec() / 1000.0); }
     public void Flash(float dmg) { if (dmg < 0) { _flash.Color = new Color(1, 1, 1, 0.6f); _flashA = 0.6f; return; } _flash.Color = new Color(0.6f, 0, 0, 0); _flashA = MathF.Min(0.55f, 0.15f + dmg / 60f); }
     public void Fade(float to, float time) { var t = CreateTween(); t.TweenProperty(_fade, "color:a", to, time); }
@@ -59,6 +67,7 @@ public partial class Hud : CanvasLayer
         var P = Player.I; var g = GameWorld.I; var st = G.State;
         if (P == null || g == null || st == null) return;
         float dt = (float)delta; double now = Time.GetTicksMsec() / 1000.0;
+        if (!_hitHooked && Ballistics.I != null) { _hitHooked = true; Ballistics.I.HitConfirmed += OnHit; }
         _root.Visible = !Ui.IsOpen || Ui.Top is not Screen || true;
         for (int i = _toastList.Count - 1; i >= 0; i--)
         {
@@ -151,6 +160,7 @@ public partial class Hud : CanvasLayer
 /// <summary>Immediate-mode drawing: compass, crosshair, scope/binocular masks, fishing gauge, vignettes.</summary>
 public partial class HudDraw : Control
 {
+    public static double HitT = -10; public static bool HitKill; public static string HitNote = "";
     public override void _Draw()
     {
         var P = Player.I; var g = GameWorld.I; if (P == null || g == null || G.State == null || P.Dead) return;
@@ -189,6 +199,28 @@ public partial class HudDraw : Control
             if (P.Draw > 0) DrawArc(c, 18, -MathF.PI / 2, -MathF.PI / 2 + MathF.Tau * P.Draw, 32, ink, 2);
         }
         else if (!Ui.IsOpen && P.LookAt != null) DrawCircle(c, 3, ink);
+        // hit marker: four ticks that open out and fade (red on a kill), and where/how far
+        float ht = (float)(Time.GetTicksMsec() / 1000.0 - HitT);
+        if (ht < 0.35f)
+        {
+            float a = 1 - ht / 0.35f, o = 9 + ht * 30;
+            var hitCol = HitKill ? new Color(1f, 0.3f, 0.25f, a) : new Color(1, 1, 1, a);
+            foreach (var d in new[] { new Vector2(1, 1), new Vector2(-1, 1), new Vector2(1, -1), new Vector2(-1, -1) })
+                DrawLine(c + d * o, c + d * (o + 7), hitCol, 2);
+        }
+        if (ht < 1.8f && HitNote != "")
+        {
+            float a = M.Clamp01((1.8f - ht) / 0.5f);
+            DrawString(font, c + new Vector2(24, 34) + Vector2.One, HitNote, HorizontalAlignment.Left, -1, 15, new Color(0, 0, 0, 0.7f * a));
+            DrawString(font, c + new Vector2(24, 34), HitNote, HorizontalAlignment.Left, -1, 15, new Color(0.94f, 0.9f, 0.8f, a));
+        }
+        // breath while aiming: a thin bar under the reticle when holding or panting
+        if (P.Aiming && (P.HoldingBreath || P.Gasp > 0 || P.Breath < 0.99f))
+        {
+            float w = 90, y = c.Y + (P.Scoped ? MathF.Min(size.X, size.Y) * 0.4f : 60);
+            DrawRect(new Rect2(c.X - w / 2, y, w, 3), new Color(0, 0, 0, 0.45f));
+            DrawRect(new Rect2(c.X - w / 2, y, w * P.Breath, 3), P.Gasp > 0 ? new Color(0.9f, 0.55f, 0.4f, 0.8f) : new Color(0.85f, 0.9f, 0.95f, 0.8f));
+        }
         // compass (needs one)
         bool hc = GameWorld.I.HandCompass?.Up ?? false;
         if (Inv.HasTool("compass") && !Ui.IsOpen && (Settings.HudCompass == 0 || Settings.HudCompass == 1 && hc))

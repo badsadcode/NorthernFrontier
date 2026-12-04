@@ -56,6 +56,25 @@ public static class Settings
         if (vp != null) vp.Scaling3DScale = RenderScale;
     }
 
+    /// <summary>Forward+ features per preset: Low = plain, Medium = SSAO + glow + light shafts, High = + SSIL, longer shadows.</summary>
+    static void ApplyGraphics(GameWorld g)
+    {
+        var e = g.Sky.Env.Environment; var sun = g.Sky.Sun;
+        e.SsaoEnabled = Quality >= 1;
+        e.SsilEnabled = Quality >= 1;   // bounce light: sunlit ground warms the shade around it
+        e.GlowEnabled = Quality >= 1;
+        e.VolumetricFogEnabled = Quality >= 1;
+        g.Sky.GodRays = Quality >= 1;
+        g.Sky.VolumetricClouds = Quality >= 1 && !Main.DevFlatClouds;
+        g.Water?.SetQuality(Quality);
+        if (g.Water != null && Main.DevNoWater) g.Water.Visible = false;   // ray-marched clouds (JustBad); Low keeps the flat deck
+        g.Sky.PostEnabled = true;
+        sun.DirectionalShadowMode = Quality == 0 ? DirectionalLight3D.ShadowMode.Parallel2Splits : DirectionalLight3D.ShadowMode.Parallel4Splits;
+        RenderingServer.EnvironmentSetVolumetricFogVolumeSize(Quality >= 2 ? 128 : 64, Quality >= 2 ? 96 : 64);
+        RenderingServer.EnvironmentSetSsaoQuality(Quality >= 2 ? RenderingServer.EnvironmentSsaoQuality.High : RenderingServer.EnvironmentSsaoQuality.Medium, true, 0.5f, 2, 50, 300);
+        RenderingServer.DirectionalShadowAtlasSetSize(Quality >= 2 ? 8192 : 4096, true);
+    }
+
     public static void Apply(GameWorld g)
     {
         ApplyGlobal();
@@ -63,8 +82,9 @@ public static class Settings
         g.Terrain.SetQuality(Quality);
         (g.Terrain.Band0, g.Terrain.Band1, g.Terrain.ShadowsMidTrees) = Quality switch { 0 => (20f, 70f, false), 2 => (55f, 160f, true), _ => (38f, 115f, true) };
         g.Sky.Quality = Quality == 0 ? 0.5f : 1f;
-        g.Sky.Sun.DirectionalShadowMaxDistance = Quality switch { 0 => 60, 2 => 200, _ => 120 };
+        g.Sky.Sun.DirectionalShadowMaxDistance = Quality switch { 0 => 60, 2 => 260, _ => 160 };
         g.Sky.Sun.ShadowEnabled = Quality > 0;
+        ApplyGraphics(g);
         g.Structures.PoiRange = Quality == 0 ? 400 : Quality == 2 ? 650 : 520;
         g.Wildlife.TargetGroups = Quality == 0 ? 10 : 13;
         g.GameMinutesPerSecond = TimeSpeeds[Math.Clamp(TimeSpeed, 0, TimeSpeeds.Length - 1)];
