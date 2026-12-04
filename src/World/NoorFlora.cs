@@ -29,7 +29,24 @@ public static class NoorFlora
         (Flora.Rock, "rocks", new[] { "Angular_boulder", "Rock_cluster", "Schist_tor" }, false, 0.45f),
         (Flora.Boulder, "rocks", new[] { "Rocky_outcrop", "Stone_pillar" }, false, 1f),
     };
-    public static float ScaleOf(Flora f) { foreach (var m in Map) if (m.kind == f) return m.scale; return 1f; }
+    // Tom's biome vegetation packs (assets/vegetation, see PACK_README.md): two specimens (A/B) x two detail levels per
+    // species. Where present they replace NoorForm's close and middle meshes; the far band keeps Noor's billboard,
+    // rescaled to the new tree's height. Their foliage has no wind UVs, so the shader derives a gentle flutter.
+    // replace = the pack takes over that kind (Noor's billboards stay for the far band); otherwise it is added to Noor's set
+    static readonly (Flora kind, string[] species, bool deciduous, bool replace)[] PackMap =
+    {
+        (Flora.Spruce, new[] { "siberian_spruce", "siberian_fir", "black_spruce", "norway_spruce" }, false, true),
+        (Flora.Pine, new[] { "scots_pine", "siberian_stone_pine" }, false, true),
+        (Flora.Birch, new[] { "silver_birch", "eurasian_aspen" }, true, true),
+        (Flora.Larch, new[] { "siberian_larch", "dahurian_larch" }, true, true),          // gold in autumn, bare in winter
+        (Flora.Bush, new[] { "siberian_dwarf_pine" }, false, false),
+        (Flora.Willow, new[] { "dwarf_birch" }, true, false),
+        (Flora.BerryBush, new[] { "lingonberry", "black_crowberry", "lowbush_blueberry" }, true, true),
+    };
+    static readonly HashSet<Flora> _packReplaced = new();
+    public static bool UsePack = true;
+
+    public static float ScaleOf(Flora f) { if (_packReplaced.Contains(f)) return 1f; foreach (var m in Map) if (m.kind == f) return m.scale; return 1f; }
 
     public static void Load()
     {
@@ -59,8 +76,75 @@ public static class NoorFlora
             }
             if (list.Count > 0) Sets[kind] = list.ToArray();
         }
+        if (UsePack) LoadPack(shader);
         Ready = Sets.Count > 0;
         GD.Print($"[NoorFlora] {Sets.Count} kinds, {_mats.Count} materials");
+    }
+
+    /// <summary>A small vegetation-pack plant (tundra ground cover) on the seasonal shader, or null if missing.</summary>
+    public static Mesh PackPlant(string file, bool deciduous)
+    {
+        string path = $"res://assets/vegetation/{file}.glb";
+        if (!ResourceLoader.Exists(path)) return null;
+        var shader = GD.Load<Shader>("res://shaders/noortree.gdshader");
+        var m = Extract(path, shader, deciduous, 0.5f, false, true);
+        if (m != null) for (int s = 0; s < m.GetSurfaceCount(); s++) if (m.SurfaceGetMaterial(s) is ShaderMaterial sm) { sm.SetShaderParameter("wind_enabled", false); sm.SetShaderParameter("crown_occlusion", 0.2f); }
+        return m;
+    }
+
+    static void LoadPack(Shader shader)
+    {
+        foreach (var (kind, species, deciduous, replace) in PackMap)
+        {
+            Sets.TryGetValue(kind, out var noor);
+            var list = new List<Variant>();
+            float noorScale = 1f; foreach (var m in Map) if (m.kind == kind) noorScale = m.scale;
+            foreach (var sp in species)
+                foreach (var letter in new[] { "A", "B" })
+                {
+                    string p0 = $"res://assets/vegetation/{sp}_{letter}_LOD0.glb", p1 = $"res://assets/vegetation/{sp}_{letter}_LOD1.glb";
+                    if (!ResourceLoader.Exists(p0)) continue;
+                    var probe = Extract(p0, shader, deciduous, 10f, false, true);
+                    if (probe == null) continue;
+                    float h = probe.GetAabb().End.Y;
+                    var vr = new Variant { Height = h };
+                    for (int si = 0; si < probe.GetSurfaceCount(); si++) (probe.SurfaceGetMaterial(si) as ShaderMaterial)?.SetShaderParameter("tree_height", h);
+                    vr.Lod[0] = probe;
+                    vr.Lod[1] = ResourceLoader.Exists(p1) ? Extract(p1, shader, deciduous, h, false, true) : vr.Lod[0];
+                    if (!replace && noor != null)
+                    {
+                        // mixed into Noor's set, which is drawn at Noor's scale: pre-shrink so the pack plant keeps its own size
+                        if (noorScale != 1f) for (int b = 0; b < 2; b++) if (vr.Lod[b] is ArrayMesh am) vr.Lod[b] = ScaledCopy(am, 1f / noorScale);
+                    }
+                    else if (Foliage.IsTree[(int)kind])
+                    {
+                        // far band: an impostor baked from this very tree (TreeImpostors), not Noor's billboard
+                        vr.Lod[2] = TreeImpostors.Register(vr.Lod[0], deciduous, _mats);
+                    }
+                    else if (noor != null && noor.Length > 0)
+                    {
+                        var nv = noor[list.Count % noor.Length];
+                        if (nv.Lod[2] is ArrayMesh bb) vr.Lod[2] = ScaledCopy(bb, h / MathF.Max(1f, nv.Height));
+                    }
+                    list.Add(vr);
+                }
+            if (list.Count == 0) continue;
+            if (replace || noor == null) { Sets[kind] = list.ToArray(); _packReplaced.Add(kind); }
+            else { var all = new List<Variant>(noor); all.AddRange(list); Sets[kind] = all.ToArray(); }
+        }
+    }
+
+    static ArrayMesh ScaledCopy(ArrayMesh src, float k)
+    {
+        var m = new ArrayMesh();
+        for (int s = 0; s < src.GetSurfaceCount(); s++)
+        {
+            var arr = src.SurfaceGetArrays(s);
+            var v = arr[(int)Mesh.ArrayType.Vertex].AsVector3Array(); for (int i = 0; i < v.Length; i++) v[i] *= k; arr[(int)Mesh.ArrayType.Vertex] = v;
+            m.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arr);
+            m.SurfaceSetMaterial(s, src.SurfaceGetMaterial(s));
+        }
+        return m;
     }
 
     static float ReadHeight(string path, int index)
@@ -75,7 +159,7 @@ public static class NoorFlora
         catch { return 8f; }
     }
 
-    static Mesh Extract(string path, Shader shader, bool deciduous, float height, bool billboard)
+    static Mesh Extract(string path, Shader shader, bool deciduous, float height, bool billboard, bool pack = false)
     {
         var scene = GD.Load<PackedScene>(path).Instantiate<Node3D>();
         var mesh = new ArrayMesh();
@@ -97,26 +181,41 @@ public static class NoorFlora
                 }
                 mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arr);
                 var src = mi.GetActiveMaterial(s) as BaseMaterial3D;
-                mesh.SurfaceSetMaterial(mesh.GetSurfaceCount() - 1, MakeMat(src, shader, deciduous, height, billboard));
+                var mat = MakeMat(src, shader, deciduous, height, billboard, pack);
+                if (pack) { mat.SetShaderParameter("auto_flutter", true); mat.SetShaderParameter("keep_coverage", 0.35f); }
+                mesh.SurfaceSetMaterial(mesh.GetSurfaceCount() - 1, mat);
             }
         }
         scene.Free();
         return mesh.GetSurfaceCount() > 0 ? mesh : null;
     }
 
-    static Shader _leafShader;
-    static ShaderMaterial MakeMat(BaseMaterial3D src, Shader shader, bool deciduous, float height, bool billboard)
+    static Shader _leafShader, _opaqueShader;
+    /// <summary>The same shader without the cut-out block, for wood, bark and rocks (see CUTOUT_BEGIN in noortree.gdshader).</summary>
+    static Shader OpaqueOf(Shader s)
+    {
+        if (_opaqueShader != null) return _opaqueShader;
+        string code = s.Code; int a = code.IndexOf("// CUTOUT_BEGIN"), b = code.IndexOf("// CUTOUT_END");
+        if (a < 0 || b < a) return s;
+        return _opaqueShader = new Shader { Code = code[..a] + code[(b + "// CUTOUT_END".Length)..] };
+    }
+    static ShaderMaterial MakeMat(BaseMaterial3D src, Shader shader, bool deciduous, float height, bool billboard, bool pack = false)
     {
         string name = src?.ResourceName ?? "";
         bool isLeaves = name.Contains("Leaves", StringComparison.OrdinalIgnoreCase) || name.Contains("Needle", StringComparison.OrdinalIgnoreCase) || name.Contains("Foliage", StringComparison.OrdinalIgnoreCase);
         bool isBillboard = billboard || name.Contains("Billboard", StringComparison.OrdinalIgnoreCase);
         // leaf cards still cast shadows but don't receive them: self-shadowed cards flip between lit and dark every
         // time the sun steps, which made the whole forest blink
-        if (isLeaves || isBillboard)
-            shader = _leafShader ??= new Shader { Code = shader.Code.Replace("render_mode cull_disabled, depth_draw_opaque;", "render_mode cull_disabled, depth_draw_opaque, shadows_disabled;") };
+        // (the vegetation-pack crowns are dense and read flat without shading, and Forward+'s softer 4-split
+        // shadows don't blink, so those leaves do receive shadows)
+        if ((isLeaves && !pack) || isBillboard)
+            shader = _leafShader ??= new Shader { Code = shader.Code.Replace("render_mode cull_disabled, depth_draw_opaque, diffuse_burley;", "render_mode cull_disabled, depth_draw_opaque, diffuse_burley, shadows_disabled;") };
+        bool cutout = src?.AlbedoTexture != null && (isLeaves || isBillboard || src.Transparency is BaseMaterial3D.TransparencyEnum.AlphaScissor or BaseMaterial3D.TransparencyEnum.AlphaHash);
+        if (!cutout) shader = OpaqueOf(shader);
         var m = new ShaderMaterial { Shader = shader };
         m.SetShaderParameter("albedo_tint", src?.AlbedoColor ?? Colors.White);
-        if (src?.AlbedoTexture != null) { m.SetShaderParameter("use_albedo_texture", true); m.SetShaderParameter("albedo_texture", src.AlbedoTexture); m.SetShaderParameter("use_alpha_cutoff", true); m.SetShaderParameter("alpha_cutoff", src.AlphaScissorThreshold > 0 ? src.AlphaScissorThreshold : 0.5f); }
+        if (src?.AlbedoTexture != null) { m.SetShaderParameter("use_albedo_texture", true); m.SetShaderParameter("albedo_texture", src.AlbedoTexture); 
+            m.SetShaderParameter("use_alpha_cutoff", cutout); m.SetShaderParameter("alpha_cutoff", src.AlphaScissorThreshold > 0 ? src.AlphaScissorThreshold : 0.5f); }
         if (src?.NormalEnabled == true && src.NormalTexture != null) { m.SetShaderParameter("use_normal_texture", true); m.SetShaderParameter("normal_texture", src.NormalTexture); m.SetShaderParameter("normal_strength", src.NormalScale); }
         m.SetShaderParameter("vertex_shading", !isBillboard);
         m.SetShaderParameter("leaves", isLeaves);
@@ -124,9 +223,16 @@ public static class NoorFlora
         m.SetShaderParameter("deciduous", deciduous);
         m.SetShaderParameter("tree_height", height);
         m.SetShaderParameter("backlight", isLeaves ? 0.25f : 0f);
+        if (isLeaves) { m.SetShaderParameter("specular_amount", 0.15f); m.SetShaderParameter("roughness", 0.92f); }
         m.SetShaderParameter("wind_enabled", height > 1.2f || isLeaves);
         _mats.Add(m);
         return m;
+    }
+
+    /// <summary>Leaf colour balance and wetness from the sky (golden light, fog, rain).</summary>
+    public static void SetMood(Color grade, float wet)
+    {
+        foreach (var m in _mats) { m.SetShaderParameter("foliage_grade", grade); m.SetShaderParameter("wetness", wet); }
     }
 
     public static void SetSeason(float snow, Color leafTint, float leafCut, float wind, Vector2 windDir)
