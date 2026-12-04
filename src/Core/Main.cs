@@ -8,7 +8,7 @@ namespace NF;
 /// <summary>Boot, main menu, new game / load, world generation in the background, return to menu.</summary>
 public partial class Main : Node
 {
-	public static bool DevFlatClouds;   // dev: --flatclouds (perf comparison)
+	public static bool DevFlatClouds, DevNoWater;   // dev: --flatclouds / --nowater (perf comparison)
 	public static Main I;
 	GameWorld _game;
 	Task<WorldMap> _gen;
@@ -47,6 +47,7 @@ public partial class Main : Node
 		if (ai >= 0) Settings.PauseOnFocusLoss = false; // dev runs must keep going in the background
 		if (ai >= 0 && Array.IndexOf(args, "--uncapped") >= 0) { Settings.VSync = false; Settings.FpsLimit = 0; }   // --perf: real frame times
 		if (ai >= 0 && Array.IndexOf(args, "--flatclouds") >= 0) DevFlatClouds = true;
+		if (ai >= 0 && Array.IndexOf(args, "--nowater") >= 0) DevNoWater = true;
 		if (ai >= 0) { NewGame("Tester", "", "hunter", 1); AutoShots(args); if (Array.IndexOf(args, "--selftest") >= 0) { var t = new SelfTest(); AddChild(t); t.Run(); } if (Array.IndexOf(args, "--perf") >= 0) { var t = new SelfTest(); AddChild(t); t.Perf(); } return; }
 		Ui.MainMenu();
 	}
@@ -80,6 +81,20 @@ public partial class Main : Node
 						if (d > best) { best = d; at = new Vector3(x, W.GroundHeight(x, z) + 0.5f, z); }
 					}
 					if (best >= 0) _game.Player.Teleport(at, _game.Player.Yaw);
+				}
+				// --lake / --river: stand on the shore facing the water (main lake; the first river, a third of the way down)
+				if (Array.IndexOf(args, "--lake") >= 0 && n == 0 && G.World.Lakes.Count > 0)
+				{
+					var l = G.World.Lakes.Find(q => q.Main) ?? G.World.Lakes[0]; float x = l.X, z = l.Z;
+					while (G.World.WaterDepth(x, z) > 0.05f && x < WorldMap.Size) x += 2;
+					x += 2; _game.Player.Teleport(new Vector3(x, G.World.GroundHeight(x, z) + 0.5f, z), MathF.PI / 2);
+				}
+				if (Array.IndexOf(args, "--river") >= 0 && n == 0 && G.World.Rivers.Count > 0)
+				{
+					var r = G.World.Rivers[0]; int k = r.Pts.Count / 3; var p0 = r.Pts[k]; var p1 = r.Pts[k + 1];
+					var d = new Vector2(p1.x - p0.x, p1.z - p0.z).Normalized(); var side = new Vector2(-d.Y, d.X);
+					float off = p0.width * 0.5f + 7f; float x = p0.x + side.X * off, z = p0.z + side.Y * off;
+					_game.Player.Teleport(new Vector3(x, G.World.GroundHeight(x, z) + 0.5f, z), MathF.Atan2(side.X, side.Y));
 				}
 				if (Array.IndexOf(args, "--look") >= 0) { _game.Player.Yaw = Arg("--look", 0, 0) * MathF.PI / 180; _game.Player.Pitch = Arg("--look", 1, 0) * MathF.PI / 180; }
 				if (Array.IndexOf(args, "--fp") >= 0) _game.Player.FirstPerson = true;

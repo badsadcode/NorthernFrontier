@@ -65,7 +65,9 @@ public static class Settings
         e.GlowEnabled = Quality >= 1;
         e.VolumetricFogEnabled = Quality >= 1;
         g.Sky.GodRays = Quality >= 1;
-        g.Sky.VolumetricClouds = Quality >= 1 && !Main.DevFlatClouds;   // ray-marched clouds (JustBad); Low keeps the flat deck
+        g.Sky.VolumetricClouds = Quality >= 1 && !Main.DevFlatClouds;
+        g.Water?.SetQuality(Quality);
+        if (g.Water != null && Main.DevNoWater) g.Water.Visible = false;   // ray-marched clouds (JustBad); Low keeps the flat deck
         g.Sky.PostEnabled = true;
         sun.DirectionalShadowMode = Quality == 0 ? DirectionalLight3D.ShadowMode.Parallel2Splits : DirectionalLight3D.ShadowMode.Parallel4Splits;
         RenderingServer.EnvironmentSetVolumetricFogVolumeSize(Quality >= 2 ? 128 : 64, Quality >= 2 ? 96 : 64);

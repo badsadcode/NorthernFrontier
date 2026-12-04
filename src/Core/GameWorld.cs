@@ -163,6 +163,7 @@ public partial class GameWorld : Node3D
         NoorFlora.SetMood(grade, wet); Grass?.SetMood(grade, wet);
         Water.SetIce(IceCover);
         Water.SetSky(Sky.HorizonColor);
+        Water.SetWeather(Sky.Now.Rain, Sky.WindDir * (0.15f + Sky.Now.Wind * 1.1f), SnowCover);
         Tracks.SetSnow(SnowCover);
     }
 
