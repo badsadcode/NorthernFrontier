@@ -12,7 +12,10 @@ namespace NF;
 /// </summary>
 public static class NoorFlora
 {
-    public class Variant { public Mesh[] Lod = new Mesh[3]; public float Height; }
+    public class Variant { public Mesh[] Lod = new Mesh[3]; public float Height; public string Species = ""; public string File = ""; }
+
+    /// <summary>Which variant a plant uses: from where it was generated, so moving it (BadWORLD) keeps its look.</summary>
+    public static int VariantOf(PlantInst p) => (int)(Hash.U(p.VarX, p.VarZ, 77) % (uint)Sets[p.Kind].Length);
     public static readonly Dictionary<Flora, Variant[]> Sets = new();
     static readonly List<ShaderMaterial> _mats = new();
     public static bool Ready;
@@ -44,7 +47,7 @@ public static class NoorFlora
                 for (int v = 1; v <= 10; v++)
                 {
                     float height = ReadHeight(manifest, v - 1);
-                    var vr = new Variant { Height = height };
+                    var vr = new Variant { Height = height, Species = $"{sp}_{v:00}" };
                     // textured exports ship LOD0/1/3 (lighter meshes): close = LOD0, middle = LOD1; older ones LOD1/2/3
                     bool textured = ResourceLoader.Exists($"res://assets/noor/{dir}/{sp}_{v:00}_LOD0.glb");
                     int[] files = textured ? new[] { 0, 1, 3 } : new[] { 1, 2, 3 };
@@ -53,6 +56,7 @@ public static class NoorFlora
                         string path = $"res://assets/noor/{dir}/{sp}_{v:00}_LOD{files[b]}.glb";
                         if (!ResourceLoader.Exists(path)) continue;
                         vr.Lod[b] = Extract(path, shader, deciduous, height, files[b] == 3);
+                        if (b < 2 && vr.Lod[b] != null) vr.File = path;   // the middle detail level, for BadWORLD and placing
                     }
                     if (vr.Lod[0] != null) list.Add(vr);
                 }

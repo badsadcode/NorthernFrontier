@@ -1,0 +1,195 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using BadWorld.Bridge;
+using BadWorld.Godot;
+using Godot;
+
+namespace NF;
+
+/// <summary>
+/// Northern Frontier's side of the BadWORLD round-trip (BadWORLD's docs/GAME_ROUNDTRIP.md). The generic part is the
+/// BadWORLD Godot kit in <c>src/BadWorld/Kit</c>; this file holds only what is specific to this game.
+/// <list type="bullet">
+/// <item>Overrides: <c>data/world/territory.overrides.json</c> (CHANGES.md next to it), applied at load.</item>
+/// <item>Plants: id = their 6.2 m placement cell. Tom can delete, move, turn, rescale or swap them.</item>
+/// <item>Settlements and points of interest: id = their index. They can be moved and turned, not deleted or
+///   swapped: contracts, trade, lore and homes refer to them by index (locked in the export).</item>
+/// </list>
+/// Command line: <c>--badworld-export=&lt;dir&gt; [--badworld-region=x0,z0,x1,z1]</c>,
+/// <c>--badworldtest=x,z</c>, <c>--nooverrides</c>.
+/// </summary>
+public static class NfBadWorld
+{
+    public const string Game = "northernfrontier";
+    public const string OverridesPath = "res://data/world/territory.overrides.json";
+
+    public static string PlantId(PlantInst p) => $"{Game}:plant/{p.Gi}_{p.Gj}";
+    public static string SettlementId(Settlement s) => $"{Game}:settlement/{s.Id}";
+    public static string PoiId(Poi p) => $"{Game}:poi/{p.Id}";
+
+    static bool Noor(Flora k) => NoorFlora.Ready && NoorFlora.Sets.ContainsKey(k);
+
+    /// <summary>The model a plant uses: a NoorForm variant, or the game's own procedural mesh for its kind.</summary>
+    public static string PlantAsset(PlantInst p) =>
+        Noor(p.Kind) ? $"{Game}:flora/{BadWorldGodot.Slug(NoorFlora.Sets[p.Kind][NoorFlora.VariantOf(p)].Species)}"
+                     : $"{Game}:flora/{BadWorldGodot.Slug(p.Kind.ToString())}";
+
+    static float ModelScale(Flora k) => Noor(k) ? NoorFlora.ScaleOf(k) : 1f;
+
+    /// <summary>The transform the game draws a plant with (as TerrainSystem builds it).</summary>
+    public static Transform3D PlantTransform(PlantInst p) => BadWorldGodot.Placed(p.Pos, p.Yaw, p.Scale * ModelScale(p.Kind));
+
+    // ------------------------------------------------------------------ applying Tom's changes
+
+    /// <summary>Load the overrides and move settlements/POIs. Call once the world is generated, before anything is built.</summary>
+    public static void Load(WorldMap w)
+    {
+        BadWorldOverrides.Load(OverridesPath);
+        if (!BadWorldOverrides.Active) return;
+        foreach (var s in w.Settlements)
+            Move(SettlementId(s), new Vector3(s.X, s.Y, s.Z), s.Rot, $"{Game}:settlement/{s.Id}", w, (x, y, z, rot) => { s.X = x; s.Y = y; s.Z = z; s.Rot = rot; });
+        foreach (var p in w.Pois)
+            Move(PoiId(p), new Vector3(p.X, p.Y, p.Z), p.Rot, $"{Game}:poi/{p.Id}", w, (x, y, z, rot) => { p.X = x; p.Y = y; p.Z = z; p.Rot = rot; });
+    }
+
+    static void Move(string id, Vector3 at, float rot, string asset, WorldMap w, Action<float, float, float, float> set)
+    {
+        var r = BadWorldOverrides.Resolve(id, BadWorldGodot.Placed(at, rot), asset);
+        if (r.Outcome == Outcome.Keep) return;
+        if (r.Outcome == Outcome.Delete) { GD.PushWarning($"[badworld] {id} can't be deleted (other systems refer to it); kept"); return; }
+        var t = BadWorldGodot.ToGodot(r.Xform);
+        // Buildings stand on the ground where they are now (the generator's levelled pad stays where it was).
+        set(t.Origin.X, w.GroundHeight(t.Origin.X, t.Origin.Z), t.Origin.Z, BadWorldGodot.YawOf(t));
+    }
+
+    /// <summary>Tom's changes to one chunk's plants (worker threads: thread-safe).</summary>
+    public static List<PlantInst> ApplyPlants(List<PlantInst> plants)
+    {
+        if (!BadWorldOverrides.Active) return plants;
+        var result = new List<PlantInst>(plants.Count);
+        foreach (var p in plants)
+        {
+            string id = PlantId(p);
+            if (!BadWorldOverrides.Touches(id)) { result.Add(p); continue; }
+            string asset = PlantAsset(p);
+            var r = BadWorldOverrides.Resolve(id, PlantTransform(p), asset);
+            if (r.Outcome == Outcome.Delete) continue;
+            if (r.Outcome == Outcome.Change)
+            {
+                if (r.Asset != asset) { BadWorldOverrides.AddForeign(id, r.Asset, r.Xform); continue; }
+                var t = BadWorldGodot.ToGodot(r.Xform);
+                var q = p;
+                q.Pos = t.Origin; q.Yaw = BadWorldGodot.YawOf(t); q.Scale = BadWorldGodot.ScaleOf(t) / ModelScale(p.Kind);
+                result.Add(q);
+                continue;
+            }
+            result.Add(p);
+        }
+        return result;
+    }
+
+    /// <summary>Make a model Tom placed by hand (a plant of any kind or variant).</summary>
+    public static Node3D Make(string asset)
+    {
+        foreach (var (kind, variants) in NoorFlora.Sets)
+            foreach (var v in variants)
+                if (asset == $"{Game}:flora/{BadWorldGodot.Slug(v.Species)}")
+                {
+                    var mi = new MeshInstance3D { Mesh = v.Lod[0] ?? v.Lod[1] };
+                    var root = new Node3D();
+                    root.AddChild(mi);
+                    mi.Scale = Vector3.One * NoorFlora.ScaleOf(kind);
+                    return root;
+                }
+        for (int f = 0; f < (int)Flora.Count; f++)
+            if (asset == $"{Game}:flora/{BadWorldGodot.Slug(((Flora)f).ToString())}" && Foliage.Near[f] != null)
+                return new MeshInstance3D { Mesh = Foliage.Near[f] };
+        return null;
+    }
+
+    // ------------------------------------------------------------------ export
+
+    public static void Export(BadWorldExporter export, Node main)
+    {
+        var w = WorldGen.Generate();
+        G.World = w;
+        var home = w.Settlements[0];
+        export.Begin(Game, "territory", w.Seed.ToString(), new Rect2(home.X - 750, home.Z - 750, 1500, 1500),
+            note: "Northern Frontier: a 16 km square, origin at the north-west corner, +X east, +Z south, Y up, metres.", north: "-Z");
+
+        // Terrain: the game's own height function on its 4 m mesh lattice; water where lakes and rivers are.
+        export.Terrain(Vector2.Zero, 8, 8, 513, WorldMap.DetailStep, w.VertexHeight,
+            (x, z) => w.WaterLevel(x, z) is var l && l > WorldMap.NoWater + 1 && l > w.VertexHeight(x, z) ? l : float.NaN);
+
+        // Plant models: NoorForm variants are files; the rest are meshes the game builds.
+        foreach (var (kind, variants) in NoorFlora.Sets)
+            foreach (var v in variants.Where(v => v.File.Length > 0))
+                export.SceneAsset($"{Game}:flora/{BadWorldGodot.Slug(v.Species)}", v.Species.Replace('_', ' '), $"flora/{kind.ToString().ToLowerInvariant()}", v.File);
+        for (int f = 0; f < (int)Flora.Count; f++)
+            if (!Noor((Flora)f) && Foliage.Near[f] != null)
+                export.MeshAsset($"{Game}:flora/{BadWorldGodot.Slug(((Flora)f).ToString())}", ((Flora)f).ToString(), $"flora/{((Flora)f).ToString().ToLowerInvariant()}", Foliage.Near[f]);
+
+        // Plants, chunk by chunk as the game streams them.
+        export.Writer.NameLayer("plants", "Plants");
+        var r = export.Region;
+        float cs = TerrainSystem.ChunkSize;
+        for (float z0 = MathF.Floor(r.Position.Y / cs) * cs; z0 < r.End.Y; z0 += cs)
+        for (float x0 = MathF.Floor(r.Position.X / cs) * cs; x0 < r.End.X; x0 += cs)
+            foreach (var p in Foliage.Generate(w, x0, z0, cs))
+                export.Add("plants", PlantId(p), PlantAsset(p), PlantTransform(p), null, p.Kind.ToString().ToLowerInvariant());
+
+        // Settlements and POIs: built from code, each its own model; movable, not deletable.
+        string[] locks = [Placement.LockDelete, Placement.LockReplace];
+        export.Writer.NameLayer("settlements", "Settlements");
+        foreach (var s in w.Settlements.Where(s => export.InRegion(s.X, s.Z)))
+        {
+            var node = StructureBuilder.BuildSettlement(s, w);
+            node.Transform = Transform3D.Identity;   // its own space: the export places it
+            export.NodeAsset(SettlementId(s), s.Name, "settlements", BadWorldExporter.WithStandardMaterials(node), placeable: false);
+            export.AddLocked("settlements", SettlementId(s), SettlementId(s), BadWorldGodot.Placed(new Vector3(s.X, s.Y, s.Z), s.Rot), s.Name, locks, s.Kind.ToString());
+        }
+        export.Writer.NameLayer("pois", "Points of interest");
+        foreach (var p in w.Pois.Where(p => export.InRegion(p.X, p.Z)))
+        {
+            var node = StructureBuilder.BuildPoi(p, w);
+            node.Transform = Transform3D.Identity;
+            export.NodeAsset(PoiId(p), p.Name ?? p.Kind.ToString(), "places", BadWorldExporter.WithStandardMaterials(node), placeable: false);
+            export.AddLocked("pois", PoiId(p), PoiId(p), BadWorldGodot.Placed(new Vector3(p.X, p.Y, p.Z), p.Rot), p.Name ?? p.Kind.ToString(), locks, p.Kind.ToString());
+        }
+
+        int i = 0;
+        foreach (var rv in w.Rivers)
+            export.Spline($"{Game}:river/{i++}", "river", rv.Pts.Select(q => new Vector3(q.x, q.level, q.z)), rv.Pts.Select(q => q.width));
+        i = 0;
+        foreach (var rd in w.Roads)
+            export.Spline($"{Game}:road/{i++}", rd.Kind == RoadKind.Rail ? "rail" : rd.Kind == RoadKind.Track ? "road/track" : "road",
+                rd.Pts.Select(q => new Vector3(q.x, q.y, q.z)), rd.Pts.Select(_ => rd.Width));
+        export.Save();
+    }
+
+    // ------------------------------------------------------------------ test
+
+    /// <summary><c>--badworldtest=x,z</c>: start a game, stand there, report what was applied, quit.</summary>
+    public static async Task RunTest(Node main, string at)
+    {
+        var inv = System.Globalization.CultureInfo.InvariantCulture;
+        var a = at.Split(',');
+        float x = float.Parse(a[0], inv), z = float.Parse(a[1], inv);
+        while (GameWorld.I?.Player == null) await main.ToSignal(main.GetTree(), SceneTree.SignalName.ProcessFrame);
+        for (int f = 0; f < 30; f++) await main.ToSignal(main.GetTree(), SceneTree.SignalName.ProcessFrame);
+        GameWorld.I.Player.Teleport(new Vector3(x, G.World.GroundHeight(x, z) + 0.5f, z), 0);
+        await main.ToSignal(main.GetTree().CreateTimer(3), SceneTreeTimer.SignalName.Timeout);
+        // Plants: run each changed plant's chunk through the same path TerrainSystem uses (it streams hundreds of
+        // chunks in its own order, so waiting for a particular one is slow and not what's being tested here).
+        float cs = TerrainSystem.ChunkSize;
+        foreach (var chunk in BadWorldOverrides.Set.Overrides.Changes.Where(c => c.Id.Contains(":plant/"))
+                     .Select(c => ((int)Math.Floor(c.Expect.Position.X / cs), (int)Math.Floor(c.Expect.Position.Z / cs))).Distinct())
+            ApplyPlants(Foliage.Generate(G.World, chunk.Item1 * cs, chunk.Item2 * cs, cs));
+        int conflicts = BadWorldReport.Print(GameWorld.I.GetChildren().OfType<BadWorldPlaced>().FirstOrDefault());
+        foreach (var p in G.World.Pois.Where(p => new Vector2(p.X - x, p.Z - z).Length() < 800))
+            GD.Print($"[badworldtest] poi {p.Id} {p.Kind} at {p.X:0.0},{p.Y:0.0},{p.Z:0.0} rot {Mathf.RadToDeg(p.Rot):0}°");
+        main.GetTree().Quit(conflicts == 0 ? 0 : 1);
+    }
+}
