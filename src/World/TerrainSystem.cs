@@ -323,7 +323,7 @@ public partial class TerrainSystem : Node3D
             }
             var key = (f, noor ? variant : -1, band);
             if (!groups.TryGetValue(key, out var l)) groups[key] = l = new();
-            l.Add(new Transform3D(new Basis(Vector3.Up, p.Yaw).Scaled(Vector3.One * scale), p.Pos));
+            l.Add(new Transform3D(p.Basis.Scaled(Vector3.One * scale), p.Pos));
         }
         var list = new List<MultiMeshInstance3D>();
         foreach (var ((f, variant, band), xs) in groups)
@@ -363,6 +363,7 @@ public partial class TerrainSystem : Node3D
             if (s == null) continue;
             var cs = new CollisionShape3D { Shape = s, Position = p.Pos + new Vector3(0, p.Kind == Flora.Boulder ? 0.6f * p.Scale : 2f, 0) };
             if (p.Kind == Flora.Log) cs.Rotation = new Vector3(0, p.Yaw, 0);
+            if (p.Tilted) cs.Transform = new Transform3D(p.Basis, p.Pos + p.Basis * new Vector3(0, p.Kind == Flora.Boulder ? 0.6f * p.Scale : 2f, 0));   // leaning with the plant
             body.AddChild(cs);
         }
         AddChild(body);

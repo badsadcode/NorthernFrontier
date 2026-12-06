@@ -13,6 +13,9 @@ public struct PlantInst
     public int Gi, Gj;
     /// <summary>Where it was generated (whole metres): picks the model variant, so a moved plant keeps its look.</summary>
     public int VarX, VarZ;
+    /// <summary>A full rotation from BadWORLD (Tom leaned it or laid it down); otherwise it stands upright at Yaw.</summary>
+    public bool Tilted; public Basis Rot;
+    public Basis Basis => Tilted ? Rot : new Basis(Vector3.Up, Yaw);
 }
 
 /// <summary>Procedural low-poly plants and rocks, and where they grow. Placement is a pure function of

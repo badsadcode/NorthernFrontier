@@ -13,9 +13,10 @@ namespace NF;
 /// BadWORLD Godot kit in <c>src/BadWorld/Kit</c>; this file holds only what is specific to this game.
 /// <list type="bullet">
 /// <item>Overrides: <c>data/world/territory.overrides.json</c> (CHANGES.md next to it), applied at load.</item>
-/// <item>Plants: id = their 6.2 m placement cell. Tom can delete, move, turn, rescale or swap them.</item>
-/// <item>Settlements and points of interest: id = their index. They can be moved and turned, not deleted or
-///   swapped: contracts, trade, lore and homes refer to them by index (locked in the export).</item>
+/// <item>Plants: id = their 6.2 m placement cell. Tom can delete, move, turn, tilt, rescale or swap them.</item>
+/// <item>Settlements and points of interest: id = their index. They can be moved, raised, turned and tilted,
+///   not deleted or swapped: contracts, trade, lore and homes refer to them by index (locked in the export).</item>
+/// <item>Tom's word is final: whatever transform he gives something, even in midair, the game builds it there.</item>
 /// </list>
 /// Command line: <c>--badworld-export=&lt;dir&gt; [--badworld-region=x0,z0,x1,z1]</c>,
 /// <c>--badworldtest=x,z</c>, <c>--nooverrides</c>.
@@ -39,7 +40,7 @@ public static class NfBadWorld
     public static string BuildingAsset(Settlement s, string key) =>
         key.StartsWith("house/") ? $"{Game}:house/{s.Id}_{key[6..]}" : $"{Game}:building/{s.Id}_{key}";
 
-    /// <summary>Buildings trading, quests and the player's property depend on: they move and turn, but stay.</summary>
+    /// <summary>Buildings trading, quests and the player's property depend on: they move freely, but stay.</summary>
     public static bool IsGameplay(Settlement s, string key) => key is "lodging" or "property" || s.Services.Contains(key);
 
     public static string BuildingName(Settlement s, string key) => key switch
@@ -61,8 +62,8 @@ public static class NfBadWorld
 
     /// <summary>
     /// A building built into a capture (see <see cref="Site.BeginCapture"/>), with its interior, sign and people:
-    /// export it, or apply Tom's change: gone, swapped for his model, or moved/turned (the same building, standing on
-    /// the ground where he put it). Gameplay buildings (<see cref="IsGameplay"/>) only move and turn.
+    /// export it, or apply Tom's change: gone, swapped for his model, or moved (the same building, exactly where he put
+    /// it: height, tilt and scale too). Gameplay buildings (<see cref="IsGameplay"/>) can't be deleted or swapped.
     /// </summary>
     public static void BuildingBuilt(Site site, Settlement town, string key, Transform3D local, Site.Capture cap)
     {
@@ -93,12 +94,10 @@ public static class NfBadWorld
                 return;
             case Outcome.Change:
             {
+                // Exactly where Tom put it: height, tilt and scale included, even in midair. (The whole town may be
+                // lifted too, see Lift: undo that, so the building lands on Tom's transform and isn't moved twice.)
                 var t = BadWorldGodot.ToGodot(r.Xform);
-                // Same height above the ground as where it was generated (its foundation follows the ground).
-                var w = G.World;
-                float above = world.Origin.Y - w.GroundHeight(world.Origin.X, world.Origin.Z);
-                var to = new Transform3D(new Basis(Vector3.Up, BadWorldGodot.YawOf(t)), new Vector3(t.Origin.X, w.GroundHeight(t.Origin.X, t.Origin.Z) + above, t.Origin.Z));
-                site.Merge(cap, site.Inv * to * world.AffineInverse() * site.Xf);
+                site.Merge(cap, site.Inv * Lift(SettlementId(town)).AffineInverse() * t * world.AffineInverse() * site.Xf);
                 return;
             }
             default:
@@ -125,6 +124,7 @@ public static class NfBadWorld
     public static void Load(WorldMap w)
     {
         BadWorldOverrides.Load(OverridesPath);
+        _lifts.Clear();
         if (!BadWorldOverrides.Active) return;
         foreach (var s in w.Settlements)
             Move(SettlementId(s), new Vector3(s.X, s.Y, s.Z), s.Rot, $"{Game}:settlement/{s.Id}", w, (x, y, z, rot) => { s.X = x; s.Y = y; s.Z = z; s.Rot = rot; });
@@ -138,9 +138,17 @@ public static class NfBadWorld
         if (r.Outcome == Outcome.Keep) return;
         if (r.Outcome == Outcome.Delete) { GD.PushWarning($"[badworld] {id} can't be deleted (other systems refer to it); kept"); return; }
         var t = BadWorldGodot.ToGodot(r.Xform);
-        // Buildings stand on the ground where they are now (the generator's levelled pad stays where it was).
-        set(t.Origin.X, w.GroundHeight(t.Origin.X, t.Origin.Z), t.Origin.Z, BadWorldGodot.YawOf(t));
+        // The town or place is generated on the ground under Tom's spot (its pieces follow the ground there, and
+        // gameplay finds it by X/Z); whatever else he gave it (height, tilt, scale) lifts the built model as a whole.
+        float yaw = BadWorldGodot.YawOf(t), gy = w.GroundHeight(t.Origin.X, t.Origin.Z);
+        set(t.Origin.X, gy, t.Origin.Z, yaw);
+        var lift = t * BadWorldGodot.Placed(new Vector3(t.Origin.X, gy, t.Origin.Z), yaw).AffineInverse();
+        if (!lift.IsEqualApprox(Transform3D.Identity)) _lifts[id] = lift;
     }
+
+    static readonly Dictionary<string, Transform3D> _lifts = new();
+    /// <summary>What Tom's transform adds to a town or place beyond standing on the ground at his spot (identity if nothing).</summary>
+    public static Transform3D Lift(string id) => _lifts.TryGetValue(id, out var t) ? t : Transform3D.Identity;
 
     /// <summary>Tom's changes to one chunk's plants (worker threads: thread-safe).</summary>
     public static List<PlantInst> ApplyPlants(List<PlantInst> plants)
@@ -160,6 +168,8 @@ public static class NfBadWorld
                 var t = BadWorldGodot.ToGodot(r.Xform);
                 var q = p;
                 q.Pos = t.Origin; q.Yaw = BadWorldGodot.YawOf(t); q.Scale = BadWorldGodot.ScaleOf(t) / ModelScale(p.Kind);
+                var rot = t.Basis.Orthonormalized();
+                if (rot.Y.Dot(Vector3.Up) < 0.9999f) { q.Tilted = true; q.Rot = rot; }   // leaning, or lying down
                 result.Add(q);
                 continue;
             }
@@ -225,10 +235,10 @@ public static class NfBadWorld
         for (float z0 = MathF.Floor(r.Position.Y / cs) * cs; z0 < r.End.Y; z0 += cs)
         for (float x0 = MathF.Floor(r.Position.X / cs) * cs; x0 < r.End.X; x0 += cs)
             foreach (var p in Foliage.Generate(w, x0, z0, cs))
-                export.AddLocked("plants", PlantId(p), PlantAsset(p), PlantTransform(p), null, [Placement.LockTilt], p.Kind.ToString().ToLowerInvariant());   // a plant keeps only its heading (PlantInst.Yaw)
+                export.Add("plants", PlantId(p), PlantAsset(p), PlantTransform(p), null, p.Kind.ToString().ToLowerInvariant());
 
         // Settlements and POIs: built from code, each its own model; movable, not deletable.
-        string[] locks = [Placement.LockDelete, Placement.LockReplace, Placement.LockTilt, Placement.LockHeight];   // Settlement/Poi keep only a heading (Rot) and stand on the ground
+        string[] locks = [Placement.LockDelete, Placement.LockReplace];   // other systems find them by index; height and tilt lift the model (Lift)
         export.Writer.NameLayer("settlements", "Settlements");
         export.Writer.NameLayer("buildings", "Town buildings");
         foreach (var s in w.Settlements.Where(s => export.InRegion(s.X, s.Z)))
@@ -247,9 +257,8 @@ public static class NfBadWorld
                 string name = BuildingName(town, key);
                 bool gameplay = IsGameplay(town, key);
                 export.NodeAsset(BuildingAsset(town, key), name, gameplay ? "town buildings" : "houses", BadWorldExporter.WithStandardMaterials(model), placeable: false);
-                // A building keeps only its heading (it's rebuilt standing on the ground): no tilt. Shops, the tavern,
-                // lodging and the house for sale are needed by the game: no deleting or swapping either.
-                string[] bLocks = gameplay ? [Placement.LockDelete, Placement.LockReplace, Placement.LockTilt, Placement.LockHeight] : [Placement.LockTilt, Placement.LockHeight];
+                // Shops, the tavern, lodging and the house for sale are needed by the game: no deleting or swapping.
+                string[] bLocks = gameplay ? [Placement.LockDelete, Placement.LockReplace] : [];
                 export.AddLocked("buildings", BuildingId(town, key), BuildingAsset(town, key), world, name, bLocks, town.Kind.ToString(), key.Split('/')[0]);
             }
         }
@@ -283,7 +292,8 @@ public static class NfBadWorld
             for (int s = 0; s < mi.Mesh.GetSurfaceCount(); s++)
             {
                 var v = mi.Mesh.SurfaceGetArrays(s)[(int)Mesh.ArrayType.Vertex].AsVector3Array();
-                for (int k = 0; k + 2 < v.Length; k += 3) set.Add((R(v[k]), R(v[k + 1]), R(v[k + 2])));
+                var xf = root.Transform;   // in the world: a town Tom raised or tilted (Lift) counts as moved
+                for (int k = 0; k + 2 < v.Length; k += 3) set.Add((R(xf * v[k]), R(xf * v[k + 1]), R(xf * v[k + 2])));
             }
         root.Free();
         return set;
@@ -304,12 +314,16 @@ public static class NfBadWorld
         float cs = TerrainSystem.ChunkSize;
         foreach (var chunk in BadWorldOverrides.Set.Overrides.Changes.Where(c => c.Id.Contains(":plant/"))
                      .Select(c => ((int)Math.Floor(c.Expect.Position.X / cs), (int)Math.Floor(c.Expect.Position.Z / cs))).Distinct())
-            ApplyPlants(Foliage.Generate(G.World, chunk.Item1 * cs, chunk.Item2 * cs, cs));
+            foreach (var p in ApplyPlants(Foliage.Generate(G.World, chunk.Item1 * cs, chunk.Item2 * cs, cs)))
+                if (BadWorldOverrides.Touches(PlantId(p)))
+                    GD.Print($"[badworldtest] plant {PlantId(p)} at {p.Pos.X:0.0},{p.Pos.Y:0.0},{p.Pos.Z:0.0}, leaning {Mathf.RadToDeg(p.Basis.Y.AngleTo(Vector3.Up)):0}°");
         // Towns: build the nearest one with Tom's house changes and without, and compare every triangle: only the
         // houses he changed may differ.
-        int conflicts = BadWorldReport.Print(GameWorld.I.GetChildren().OfType<BadWorldPlaced>().FirstOrDefault());   // (before the rebuilds below reset the record)
+        // (the nearest town is built with Tom's changes first, so they're in the report even if it hasn't streamed in yet;
+        //  the build without them below resets the record)
         var town = G.World.Settlements.OrderBy(s => new Vector2(s.X - x, s.Z - z).Length()).First();
         var with = Triangles(StructureBuilder.BuildSettlement(town, G.World));
+        int conflicts = BadWorldReport.Print(GameWorld.I.GetChildren().OfType<BadWorldPlaced>().FirstOrDefault());
         string path = BadWorldOverrides.Path;
         BadWorldOverrides.Disable();
         var without = Triangles(StructureBuilder.BuildSettlement(town, G.World));
@@ -317,6 +331,10 @@ public static class NfBadWorld
         int kept = without.Count(t => with.Contains(t));
         GD.Print($"[badworldtest] town {town.Name}: {without.Count:N0} triangles as generated, {with.Count:N0} with changes; " +
                  $"{kept:N0} identical, {without.Count - kept:N0} gone or moved, {with.Count - kept:N0} new (moved)");
+        // where the changed pieces went: their lowest point before and after (a raised house is raised by Tom's amount)
+        var gone = without.Where(t => !with.Contains(t)).ToList(); var moved = with.Where(t => !without.Contains(t)).ToList();
+        if (gone.Count > 0 && moved.Count > 0)
+            GD.Print($"[badworldtest] changed pieces: lowest point {gone.Min(t => Math.Min(t.Item1.Y, Math.Min(t.Item2.Y, t.Item3.Y))) / 100f:0.00} m as generated, {moved.Min(t => Math.Min(t.Item1.Y, Math.Min(t.Item2.Y, t.Item3.Y))) / 100f:0.00} m now");
         foreach (var p in G.World.Pois.Where(p => new Vector2(p.X - x, p.Z - z).Length() < 800))
             GD.Print($"[badworldtest] poi {p.Id} {p.Kind} at {p.X:0.0},{p.Y:0.0},{p.Z:0.0} rot {Mathf.RadToDeg(p.Rot):0}°");
         main.GetTree().Quit(conflicts == 0 ? 0 : 1);

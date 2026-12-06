@@ -22,6 +22,7 @@ public static class StructureBuilder
         Settlements.Build(site, s);
         var n = site.Finish();
         n.SetMeta("settlement", s.Id);
+        n.Transform = NfBadWorld.Lift(NfBadWorld.SettlementId(s)) * n.Transform;   // Tom's height/tilt from BadWORLD
         LastMs = sw.Elapsed.TotalMilliseconds;
         return n;
     }
@@ -34,6 +35,7 @@ public static class StructureBuilder
         catch (Exception e) { GD.PushError($"[Structures] {p.Kind} #{p.Id}: {e}"); }
         var n = site.Finish();
         n.SetMeta("poi", p.Id);
+        n.Transform = NfBadWorld.Lift(NfBadWorld.PoiId(p)) * n.Transform;
         LastMs = sw.Elapsed.TotalMilliseconds;
         return n;
     }
