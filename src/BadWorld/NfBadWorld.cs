@@ -138,10 +138,10 @@ public static class NfBadWorld
         for (float z0 = MathF.Floor(r.Position.Y / cs) * cs; z0 < r.End.Y; z0 += cs)
         for (float x0 = MathF.Floor(r.Position.X / cs) * cs; x0 < r.End.X; x0 += cs)
             foreach (var p in Foliage.Generate(w, x0, z0, cs))
-                export.Add("plants", PlantId(p), PlantAsset(p), PlantTransform(p), null, p.Kind.ToString().ToLowerInvariant());
+                export.AddLocked("plants", PlantId(p), PlantAsset(p), PlantTransform(p), null, [Placement.LockTilt], p.Kind.ToString().ToLowerInvariant());   // a plant keeps only its heading (PlantInst.Yaw)
 
         // Settlements and POIs: built from code, each its own model; movable, not deletable.
-        string[] locks = [Placement.LockDelete, Placement.LockReplace];
+        string[] locks = [Placement.LockDelete, Placement.LockReplace, Placement.LockTilt];   // Settlement/Poi keep only a heading (Rot)
         export.Writer.NameLayer("settlements", "Settlements");
         foreach (var s in w.Settlements.Where(s => export.InRegion(s.X, s.Z)))
         {
