@@ -14,7 +14,7 @@ public static class Settlements
 {
     class Lot { public float X, Z, Dist; }
 
-    static readonly Dictionary<string, string> Labels = new()
+    public static readonly Dictionary<string, string> Labels = new()
     {
         ["general"] = "General store", ["hunting"] = "Hunting supplies", ["gunsmith"] = "Gunsmith", ["butcher"] = "Butcher", ["tavern"] = "Tavern",
         ["doctor"] = "Doctor", ["mechanic"] = "Mechanic", ["fishing"] = "Fishing & bait", ["realty"] = "Land office", ["lodging"] = "Lodging",
@@ -83,6 +83,20 @@ public static class Settlements
             }
             return null;
         }
+        // BadWORLD: one building with everything that belongs to it (interior, sign, villagers...), built as its
+        // own piece when Tom changed it or it's being exported (NfBadWorld.BuildingBuilt); otherwise built as
+        // always. Same random draws and lots either way, so the rest of the town never changes.
+        BRef Building(string key, Func<BRef> build)
+        {
+            var cap = NfBadWorld.CapturesBuilding(st, key) ? s.BeginCapture() : null;
+            var built = build();
+            if (cap != null)
+            {
+                s.EndCapture(cap);
+                if (built == null) Site.Discard(cap); else NfBadWorld.BuildingBuilt(s, st, key, built.T, cap);
+            }
+            return built;
+        }
 
         // ---- services
         string fireP = s.Prefix;
@@ -92,33 +106,43 @@ public static class Settlements
             if (svc == "board" || svc == "lodging") continue;
             if (svc == "fishing" && st.Kind == SettlementKind.FishingVillage && _fishHut) { _fishHut = false; continue; }
             var b = ServiceSpec(st, svc, r);
-            var br = Place(b);
-            if (br == null) { GD.PushWarning($"[Structures] {st.Name}: no lot for {svc}"); continue; }
-            switch (svc)
+            var placed = Building(svc, () =>
             {
-                case "tavern": Furn.Interior(s, br, "tavern", st.Id); break;
-                default: Furn.Interior(s, br, "shop", st.Id, svc); break;
-            }
-            Sign(s, br, svc);
-            if (svc == "hunting" && st.Kind == SettlementKind.HuntingVillage) Furn.Antlers(s, br.T, new Vector3(br.S.DoorX, 2.45f, br.S.D / 2 + 0.3f), 1.3f);
-            if (svc == "mechanic")
-            {
-                s.Marker("VehicleSpot", br.T, new Vector3(br.S.W / 2 + 3.5f, 0, 2), "vehicle_spot");
-                var vp = br.T * new Vector3(-br.S.W / 2 - 3.2f, 0, 1);
-                if (s.Free(vp.X, vp.Z, 3.5f) && s.RoadDist(vp.X, vp.Z) > 5)
+                var br = Place(b);
+                if (br == null) return null;
+                switch (svc)
                 {
-                    Props.Vehicle(s, OnGround(s, vp.X, vp.Z, br.T.Basis.GetEuler().Y), "car", false, true);
-                    s.Claim(vp.X, vp.Z, 3.5f);
+                    case "tavern": Furn.Interior(s, br, "tavern", st.Id); break;
+                    default: Furn.Interior(s, br, "shop", st.Id, svc); break;
                 }
-            }
-            if (svc == "butcher") Props.Draw(s, "smokehouse", br.T * At(new Vector3(br.S.W / 2 + 2.2f, 0, -1)));
-            s.Spawn("villager", br.T, new Vector3(br.S.DoorX + 1.4f, 0, br.S.D / 2 + 1.6f));
+                Sign(s, br, svc);
+                if (svc == "hunting" && st.Kind == SettlementKind.HuntingVillage) Furn.Antlers(s, br.T, new Vector3(br.S.DoorX, 2.45f, br.S.D / 2 + 0.3f), 1.3f);
+                if (svc == "mechanic")
+                {
+                    s.Marker("VehicleSpot", br.T, new Vector3(br.S.W / 2 + 3.5f, 0, 2), "vehicle_spot");
+                    var vp = br.T * new Vector3(-br.S.W / 2 - 3.2f, 0, 1);
+                    if (s.Free(vp.X, vp.Z, 3.5f) && s.RoadDist(vp.X, vp.Z) > 5)
+                    {
+                        Props.Vehicle(s, OnGround(s, vp.X, vp.Z, br.T.Basis.GetEuler().Y), "car", false, true);
+                        s.Claim(vp.X, vp.Z, 3.5f);
+                    }
+                }
+                if (svc == "butcher") Props.Draw(s, "smokehouse", br.T * At(new Vector3(br.S.W / 2 + 2.2f, 0, -1)));
+                s.Spawn("villager", br.T, new Vector3(br.S.DoorX + 1.4f, 0, br.S.D / 2 + 1.6f));
+        
+                return br;
+            });
+            if (placed == null) GD.PushWarning($"[Structures] {st.Name}: no lot for {svc}");
         }
         if (hasLodging)
         {
             var b = new BSpec { W = 8, D = 5.5f, Wall = st.Kind == SettlementKind.LakeTown ? WallStyle.Painted : WallStyle.Log, Lit = true, Porch = true, Shutters = true };
-            var br = Place(b);
-            if (br != null) { Furn.Interior(s, br, "lodging", st.Id); Sign(s, br, "lodging"); }
+            Building("lodging", () =>
+            {
+                var br = Place(b);
+                if (br != null) { Furn.Interior(s, br, "lodging", st.Id); Sign(s, br, "lodging"); }
+                return br;
+            });
         }
 
         // ---- property for sale
@@ -128,15 +152,20 @@ public static class Settlements
             var b = new BSpec { W = 7f, D = 5.5f, Wall = st.Name == "Perevalnoye" ? WallStyle.Stone : WallStyle.Log, Porch = true, Shutters = true, Chimney = false };
             // prefer an outer lot (quiet, with a yard)
             lots.Sort((a, c) => c.Dist.CompareTo(a.Dist));
-            var br = Place(b, 6);
-            lots.Sort((a, c) => a.Dist.CompareTo(c.Dist));
-            if (br != null)
+            Building("property", () =>
             {
-                Furn.Interior(s, br, "property");
-                Property(s, br, propId, st.Name == "Ozyorsk" ? "Lakeside dacha — for sale" : "House for sale");
-                s.Vis(br.T, new Vector3(br.S.W / 2 + 1.5f, 0.9f, br.S.D / 2 + 1.8f), new Vector3(0.9f, 0.6f, 0.05f), Pal.Whitewash);
-                s.Vis(br.T, new Vector3(br.S.W / 2 + 1.5f, 0.45f, br.S.D / 2 + 1.8f), new Vector3(0.06f, 0.9f, 0.06f), Pal.Wood);
-            }
+                var br = Place(b, 6);
+                lots.Sort((a, c) => a.Dist.CompareTo(c.Dist));
+                if (br != null)
+                {
+                    Furn.Interior(s, br, "property");
+                    Property(s, br, propId, st.Name == "Ozyorsk" ? "Lakeside dacha — for sale" : "House for sale");
+                    s.Vis(br.T, new Vector3(br.S.W / 2 + 1.5f, 0.9f, br.S.D / 2 + 1.8f), new Vector3(0.9f, 0.6f, 0.05f), Pal.Whitewash);
+                    s.Vis(br.T, new Vector3(br.S.W / 2 + 1.5f, 0.45f, br.S.D / 2 + 1.8f), new Vector3(0.06f, 0.9f, 0.06f), Pal.Wood);
+                }
+        
+                return br;
+            });
         }
 
         // ---- kind flavour
@@ -145,17 +174,21 @@ public static class Settlements
             case SettlementKind.LakeTown:
             {
                 var pb = new BSpec { W = 18, D = 9, H = 2.9f, Storeys = 3, Wall = WallStyle.Panel, Roof = RoofStyle.Flat, Lit = true, Chimney = false, WinDensity = 1.2f };
-                var br = Place(pb, 3); if (br != null) { Furn.Interior(s, br, "home"); Furn.Shelf(s, br.T * At(new Vector3(-br.HalfW + 0.4f, 0, 2f), MathF.PI / 2), 1.6f, false); }
+                Building("apartments", () => { var br = Place(pb, 3); if (br != null) { Furn.Interior(s, br, "home"); Furn.Shelf(s, br.T * At(new Vector3(-br.HalfW + 0.4f, 0, 2f), MathF.PI / 2), 1.6f, false); } return br; });
                 var ab = new BSpec { W = 12, D = 8, H = 3.2f, Storeys = 2, Wall = WallStyle.Brick, Roof = RoofStyle.Gable, Pitch = 0.35f, Lit = true, Partition = true, RoofCol = Pal.RoofGreen };
-                var ar = Place(ab, 3);
-                if (ar != null)
+                Building("office", () =>
                 {
-                    Furn.Interior(s, ar, "office");
-                    var fp = ar.T * At(new Vector3(ar.S.W / 2 + 2, 0, ar.S.D / 2 + 1));
-                    s.Cyl(fp, new Vector3(0, -1, 0), 10, 0.07f, 0.05f, 6, Pal.Metal, true, true);
-                    s.Vis(fp, new Vector3(0.75f, 8.4f, 0), new Vector3(1.4f, 0.9f, 0.02f), Pal.PaintBlue);
-                    s.Vis(fp, new Vector3(0.75f, 8.25f, 0.005f), new Vector3(1.4f, 0.3f, 0.02f), Pal.Whitewash);
-                }
+                    var ar = Place(ab, 3);
+                    if (ar != null)
+                    {
+                        Furn.Interior(s, ar, "office");
+                        var fp = ar.T * At(new Vector3(ar.S.W / 2 + 2, 0, ar.S.D / 2 + 1));
+                        s.Cyl(fp, new Vector3(0, -1, 0), 10, 0.07f, 0.05f, 6, Pal.Metal, true, true);
+                        s.Vis(fp, new Vector3(0.75f, 8.4f, 0), new Vector3(1.4f, 0.9f, 0.02f), Pal.PaintBlue);
+                        s.Vis(fp, new Vector3(0.75f, 8.25f, 0.005f), new Vector3(1.4f, 0.3f, 0.02f), Pal.Whitewash);
+                    }
+                    return ar;
+                });
                 // market stalls on the square
                 for (int i = 0; i < 4; i++)
                 {
@@ -182,13 +215,13 @@ public static class Settlements
                     for (int i = 0; i < 3; i++) s.Solid(OnGround(s, hf.X + 6 + i * 1.6f, hf.Z + 4, 0.1f * i), new Vector3(0, 0.6f, 0), new Vector3(0.9f, 0.7f, 1.3f), Pal.Rust.Darkened(0.25f), true);
                 }
                 var bb = new BSpec { W = 14, D = 6, Wall = WallStyle.Plank, WallCol = Pal.Grey, Lit = true, RoofCol = Pal.RoofTar };
-                var br = Place(bb); if (br != null) Furn.Interior(s, br, "barracks");
+                Building("barracks", () => { var br = Place(bb); if (br != null) Furn.Interior(s, br, "barracks"); return br; });
                 break;
             }
             case SettlementKind.TradingPost:
             {
                 var wb = new BSpec { W = 16, D = 10, H = 4.5f, Wall = WallStyle.Log, BigDoor = true, Lit = true, Chimney = false, WinDensity = 0.4f };
-                var br = Place(wb, 2); if (br != null) Furn.Interior(s, br, "warehouse");
+                Building("warehouse", () => { var br = Place(wb, 2); if (br != null) Furn.Interior(s, br, "warehouse"); return br; });
                 for (int i = 0; i < 4; i++)
                 {
                     var sp = FindSpot(s, lots, 2.5f, R);
@@ -238,7 +271,7 @@ public static class Settlements
                 }
                 for (int i = 0; i < 2; i++) { var vp = FindSpot(s, lots, 5, R); if (vp == null) break; Props.Vehicle(s, OnGround(s, vp.X, vp.Z, r.Range(0, 3)), "truck", false, i == 1); s.Claim(vp.X, vp.Z, 5); }
                 var bb = new BSpec { W = 13, D = 6, Wall = WallStyle.Plank, Lit = true };
-                var br = Place(bb); if (br != null) Furn.Interior(s, br, "barracks");
+                Building("barracks", () => { var br = Place(bb); if (br != null) Furn.Interior(s, br, "barracks"); return br; });
                 break;
             }
             case SettlementKind.HuntingVillage:
@@ -246,7 +279,7 @@ public static class Settlements
                 // banya by the edge
                 var bb = new BSpec { W = 3.6f, D = 3.2f, Wall = WallStyle.Log, Lit = false, WinDensity = 0.5f };
                 lots.Sort((a, c) => c.Dist.CompareTo(a.Dist));
-                var br = Place(bb); if (br != null) Furn.Stove(s, br, new Vector3(br.HalfW - 0.4f, 0, -br.HalfD + 0.4f), 0, s.Prefix + "_banya", false);
+                Building("banya", () => { var br = Place(bb); if (br != null) Furn.Stove(s, br, new Vector3(br.HalfW - 0.4f, 0, -br.HalfD + 0.4f), 0, s.Prefix + "_banya", false); return br; });
                 lots.Sort((a, c) => a.Dist.CompareTo(c.Dist));
                 break;
             }
@@ -271,15 +304,16 @@ public static class Settlements
                     _ => r.Chance(0.5f) ? WallStyle.Log : WallStyle.Painted,
                 },
             };
-            // BadWORLD: a house Tom changed (or one being exported on its own) is built into a capture first:
-            // same random draws and lot as always, so every other building stays exactly as it was.
-            var cap = NfBadWorld.CapturesHouse(st, i) ? s.BeginCapture() : null;
-            var br = Place(b, 4.5f);
-            if (br == null) { if (cap != null) { s.EndCapture(cap); Site.Discard(cap); } break; }
-            Furn.Interior(s, br, "home");
-            Yard(s, br, r);
-            if (r.Chance(0.6f)) s.Spawn("villager", br.T, new Vector3(br.S.DoorX + 0.8f, 0, br.S.D / 2 + (b.Porch ? 1.0f : 1.6f)));
-            if (cap != null) { s.EndCapture(cap); NfBadWorld.HouseBuilt(s, st, i, br.T, cap); }
+            var home = Building($"house/{i}", () =>
+            {
+                var br = Place(b, 4.5f);
+                if (br == null) return null;
+                Furn.Interior(s, br, "home");
+                Yard(s, br, r);
+                if (r.Chance(0.6f)) s.Spawn("villager", br.T, new Vector3(br.S.DoorX + 0.8f, 0, br.S.D / 2 + (b.Porch ? 1.0f : 1.6f)));
+                return br;
+            });
+            if (home == null) break;
         }
 
         // ---- square: board, well, benches, monument, lamp posts

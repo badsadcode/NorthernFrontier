@@ -122,6 +122,9 @@ public class Site
         c.Nodes.Free();
     }
 
+    /// <summary>A node added to the site by name: in the current capture (a building being built on its own) or the site.</summary>
+    public T GetNode<T>(string name) where T : Node => _captureNodes?.GetNodeOrNull<T>(name) ?? Root.GetNode<T>(name);
+
     /// <summary>Forget a captured building (deleted, or swapped for another model).</summary>
     public static void Discard(Capture c) => c.Nodes.Free();
 

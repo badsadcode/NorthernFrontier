@@ -29,43 +29,67 @@ public static class NfBadWorld
     public static string SettlementId(Settlement s) => $"{Game}:settlement/{s.Id}";
     public static string PoiId(Poi p) => $"{Game}:poi/{p.Id}";
     /// <summary>The i-th home a settlement builds (shops, tavern and the house for sale stay part of the town).</summary>
-    public static string HouseId(Settlement s, int i) => $"{Game}:settlement/{s.Id}/house/{i}";
-    public static string HouseAsset(Settlement s, int i) => $"{Game}:house/{s.Id}_{i}";
+    /// <summary>
+    /// A town building by its key in the town builder: "house/3" (the 4th home), a service ("general", "tavern"...),
+    /// "lodging", "property" (the house for sale), or a town-kind building ("banya", "barracks", "warehouse"...).
+    /// Homes keep their original ids ("settlement/0/house/3").
+    /// </summary>
+    public static string BuildingId(Settlement s, string key) =>
+        key.StartsWith("house/") ? $"{Game}:settlement/{s.Id}/{key}" : $"{Game}:settlement/{s.Id}/building/{key}";
+    public static string BuildingAsset(Settlement s, string key) =>
+        key.StartsWith("house/") ? $"{Game}:house/{s.Id}_{key[6..]}" : $"{Game}:building/{s.Id}_{key}";
 
-    // ------------------------------------------------------------------ town houses
+    /// <summary>Buildings trading, quests and the player's property depend on: they move and turn, but stay.</summary>
+    public static bool IsGameplay(Settlement s, string key) => key is "lodging" or "property" || s.Services.Contains(key);
 
-    /// <summary>Export: houses go here (built on their own) instead of into the town's model.</summary>
-    static List<(Settlement Town, int Index, Transform3D World, Node3D Model)> _exportHouses;
+    public static string BuildingName(Settlement s, string key) => key switch
+    {
+        _ when key.StartsWith("house/") => $"{s.Name} house {int.Parse(key[6..]) + 1}",
+        "lodging" => $"{s.Name} lodging",
+        "property" => $"{s.Name} house for sale",
+        _ when Settlements.Labels.TryGetValue(key, out var label) => $"{s.Name} {label.ToLowerInvariant()}",
+        _ => $"{s.Name} {key}",
+    };
 
-    /// <summary>Does this house need building on its own? (Tom changed it, or it's being exported.)</summary>
-    public static bool CapturesHouse(Settlement s, int i) => _exportHouses != null || BadWorldOverrides.Touches(HouseId(s, i));
+    // ------------------------------------------------------------------ town buildings
+
+    /// <summary>Export: buildings go here (each built on its own) instead of into the town's model.</summary>
+    static List<(Settlement Town, string Key, Transform3D World, Node3D Model)> _exportBuildings;
+
+    /// <summary>Does this building need building on its own? (Tom changed it, or it's being exported.)</summary>
+    public static bool CapturesBuilding(Settlement s, string key) => _exportBuildings != null || BadWorldOverrides.Touches(BuildingId(s, key));
 
     /// <summary>
-    /// A house built into a capture (see <see cref="Site.BeginCapture"/>): export it, or apply Tom's change:
-    /// gone, swapped for his model, or moved/turned (the same house, standing on the ground where he put it).
+    /// A building built into a capture (see <see cref="Site.BeginCapture"/>), with its interior, sign and people:
+    /// export it, or apply Tom's change: gone, swapped for his model, or moved/turned (the same building, standing on
+    /// the ground where he put it). Gameplay buildings (<see cref="IsGameplay"/>) only move and turn.
     /// </summary>
-    public static void HouseBuilt(Site site, Settlement town, int i, Transform3D local, Site.Capture cap)
+    public static void BuildingBuilt(Site site, Settlement town, string key, Transform3D local, Site.Capture cap)
     {
         var world = site.Xf * local;
-        if (_exportHouses != null)
+        if (_exportBuildings != null)
         {
-            var model = new Node3D { Name = $"House_{town.Id}_{i}" };
+            var model = new Node3D { Name = $"Building_{town.Id}_{key.Replace('/', '_')}" };
             var inv = local.AffineInverse();   // into the house's own space
             foreach (var (kit, mat, name) in new[] { (cap.Main, SMat.Main, "Mesh"), (cap.Metal, SMat.Metal, "Metal"), (cap.Glass, SMat.GlassLit, "Windows"), (cap.GlassDark, SMat.GlassDark, "WindowsDark") })
                 if (kit.Count > 0) model.AddChild(new MeshInstance3D { Mesh = kit.ToMesh(null, mat), Name = name, Transform = inv });
             Site.Discard(cap);
-            _exportHouses.Add((town, i, world, model));
+            _exportBuildings.Add((town, key, world, model));
             return;
         }
-        var r = BadWorldOverrides.Resolve(HouseId(town, i), world, HouseAsset(town, i));
+        string id = BuildingId(town, key), asset = BuildingAsset(town, key);
+        var r = BadWorldOverrides.Resolve(id, world, asset);
+        bool gameplay = IsGameplay(town, key);
+        if (gameplay && (r.Outcome == Outcome.Delete || (r.Outcome == Outcome.Change && r.Asset != asset)))
+            GD.PushWarning($"[badworld] {id} is needed by the game (trading, quests, property): it can be moved, not deleted or swapped; kept");
         switch (r.Outcome)
         {
-            case Outcome.Delete:
+            case Outcome.Delete when !gameplay:
                 Site.Discard(cap);
                 return;
-            case Outcome.Change when r.Asset != HouseAsset(town, i):
+            case Outcome.Change when r.Asset != asset && !gameplay:
                 Site.Discard(cap);
-                BadWorldOverrides.AddForeign(HouseId(town, i), r.Asset, r.Xform);
+                BadWorldOverrides.AddForeign(id, r.Asset, r.Xform);
                 return;
             case Outcome.Change:
             {
@@ -195,26 +219,29 @@ public static class NfBadWorld
                 export.AddLocked("plants", PlantId(p), PlantAsset(p), PlantTransform(p), null, [Placement.LockTilt], p.Kind.ToString().ToLowerInvariant());   // a plant keeps only its heading (PlantInst.Yaw)
 
         // Settlements and POIs: built from code, each its own model; movable, not deletable.
-        string[] locks = [Placement.LockDelete, Placement.LockReplace, Placement.LockTilt];   // Settlement/Poi keep only a heading (Rot)
+        string[] locks = [Placement.LockDelete, Placement.LockReplace, Placement.LockTilt, Placement.LockHeight];   // Settlement/Poi keep only a heading (Rot) and stand on the ground
         export.Writer.NameLayer("settlements", "Settlements");
-        export.Writer.NameLayer("houses", "Houses");
+        export.Writer.NameLayer("buildings", "Town buildings");
         foreach (var s in w.Settlements.Where(s => export.InRegion(s.X, s.Z)))
         {
             // The town without its homes (square, shops, tavern, the house for sale: gameplay, so locked) and each
             // home as its own object Tom can delete, move, turn or swap for his own model.
-            _exportHouses = new();
+            _exportBuildings = new();
             var node = StructureBuilder.BuildSettlement(s, w);
-            var houses = _exportHouses;
-            _exportHouses = null;
+            var buildings = _exportBuildings;
+            _exportBuildings = null;
             node.Transform = Transform3D.Identity;   // its own space: the export places it
             export.NodeAsset(SettlementId(s), s.Name, "settlements", BadWorldExporter.WithStandardMaterials(node), placeable: false);
             export.AddLocked("settlements", SettlementId(s), SettlementId(s), BadWorldGodot.Placed(new Vector3(s.X, s.Y, s.Z), s.Rot), s.Name, locks, s.Kind.ToString());
-            foreach (var (town, hi, world, model) in houses)
+            foreach (var (town, key, world, model) in buildings)
             {
-                string name = $"{town.Name} house {hi + 1}";
-                export.NodeAsset(HouseAsset(town, hi), name, "houses", BadWorldExporter.WithStandardMaterials(model), placeable: false);
-                // A home keeps only its heading (it's rebuilt standing on the ground): no tilt.
-                export.AddLocked("houses", HouseId(town, hi), HouseAsset(town, hi), world, name, [Placement.LockTilt], town.Kind.ToString());
+                string name = BuildingName(town, key);
+                bool gameplay = IsGameplay(town, key);
+                export.NodeAsset(BuildingAsset(town, key), name, gameplay ? "town buildings" : "houses", BadWorldExporter.WithStandardMaterials(model), placeable: false);
+                // A building keeps only its heading (it's rebuilt standing on the ground): no tilt. Shops, the tavern,
+                // lodging and the house for sale are needed by the game: no deleting or swapping either.
+                string[] bLocks = gameplay ? [Placement.LockDelete, Placement.LockReplace, Placement.LockTilt, Placement.LockHeight] : [Placement.LockTilt, Placement.LockHeight];
+                export.AddLocked("buildings", BuildingId(town, key), BuildingAsset(town, key), world, name, bLocks, town.Kind.ToString(), key.Split('/')[0]);
             }
         }
         export.Writer.NameLayer("pois", "Points of interest");
