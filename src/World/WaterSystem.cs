@@ -4,9 +4,10 @@ using Godot;
 
 namespace NF;
 
-/// <summary>Lake surfaces (grids clipped to the shoreline) and river ribbons. Depth is baked into vertex colour
-/// so the shader can shade shallow/deep without a depth texture (Compatibility renderer friendly).
-/// In winter the same meshes turn to ice and gain collision.</summary>
+/// <summary>Lake surfaces (grids clipped to the shoreline) and river ribbons, drawn by shaders/water.gdshader (the
+/// river repo's water via DeadRecon: refraction, absorption, screen-space reflections, flow-mapped ripples, foam).
+/// Per vertex: COLOR = (depth / 8 m, current x / 6 + 0.5, current z / 6 + 0.5, foam), UV.x = distance to the bank
+/// (m, negative in the water). In winter the same meshes turn to ice and gain collision.</summary>
 public partial class WaterSystem : Node3D
 {
     WorldMap W;
@@ -19,11 +20,23 @@ public partial class WaterSystem : Node3D
     {
         W = w;
         var shader = GD.Load<Shader>("res://shaders/water.gdshader");
-        var noise = new FastNoiseLite { Seed = 3, Frequency = 0.05f, FractalOctaves = 3 };
-        var tex = new NoiseTexture2D { Width = 256, Height = 256, Seamless = true, Noise = noise, GenerateMipmaps = true };
-        _lakeMat = new ShaderMaterial { Shader = shader }; _lakeMat.SetShaderParameter("noise_tex", tex);
-        _riverMat = new ShaderMaterial { Shader = shader }; _riverMat.SetShaderParameter("noise_tex", tex); _riverMat.SetShaderParameter("flow_speed", 1.2f);
-        _riverMat.SetShaderParameter("shallow_color", new Color(0.26f, 0.36f, 0.32f));
+        var rippleL = ProceduralTextures.WaterNormals(512, 11, 4, 7f); var rippleS = ProceduralTextures.WaterNormals(512, 23, 8, 10f); var foam = ProceduralTextures.Foam(512, 37);
+        ShaderMaterial Mat()
+        {
+            var m = new ShaderMaterial { Shader = shader };
+            m.SetShaderParameter("ripple_large", rippleL); m.SetShaderParameter("ripple_small", rippleS); m.SetShaderParameter("foam_tex", foam);
+            return m;
+        }
+        // cold clear lakes: red goes first, deep water turns blue-green to black
+        _lakeMat = Mat();
+        _lakeMat.SetShaderParameter("absorption", new Vector3(0.42f, 0.13f, 0.10f));
+        _lakeMat.SetShaderParameter("scatter_color", new Color(0.035f, 0.10f, 0.10f));
+        _lakeMat.SetShaderParameter("scatter_density", 0.55f);
+        // taiga rivers run tea-brown from the peat (the river repo's "temperate tannic")
+        _riverMat = Mat();
+        _riverMat.SetShaderParameter("absorption", new Vector3(0.40f, 0.31f, 0.66f));
+        _riverMat.SetShaderParameter("scatter_color", new Color(0.10f, 0.10f, 0.055f));
+        _riverMat.SetShaderParameter("turbidity", 1.3f);
         foreach (var l in w.Lakes) AddChild(LakeMesh(l));
         foreach (var r in w.Rivers) foreach (var m in RiverMeshes(r)) AddChild(m);
     }
@@ -33,7 +46,7 @@ public partial class WaterSystem : Node3D
         float step = l.Main ? 24f : 10f;
         float R = MathF.Max(l.Rx, l.Rz) * 1.35f;
         int n = (int)(R * 2 / step) + 1;
-        var v = new List<Vector3>(); var c = new List<Color>(); var idx = new List<int>();
+        var v = new List<Vector3>(); var c = new List<Color>(); var uv = new List<Vector2>(); var idx = new List<int>();
         var map = new int[n * n];
         for (int j = 0; j < n; j++) for (int i = 0; i < n; i++)
         {
@@ -43,7 +56,8 @@ public partial class WaterSystem : Node3D
             float depth = l.Level - W.MacroHeight(x, z);
             map[j * n + i] = v.Count;
             v.Add(new Vector3(x - l.X, 0, z - l.Z));
-            c.Add(new Color(M.Clamp01(depth / 4f), 0, 0, 1));
+            c.Add(new Color(M.Clamp01(depth / 8f), 0.5f, 0.5f, 0));
+            uv.Add(new Vector2(-MathF.Max(0, depth) * 3f, 0));   // still water: the bank is roughly where it gets shallow
         }
         for (int j = 0; j < n - 1; j++) for (int i = 0; i < n - 1; i++)
         {
@@ -51,7 +65,7 @@ public partial class WaterSystem : Node3D
             if (a < 0 || b < 0 || cc < 0 || d < 0) continue;
             idx.Add(a); idx.Add(b); idx.Add(d); idx.Add(a); idx.Add(d); idx.Add(cc);
         }
-        var mi = new MeshInstance3D { Mesh = Build(v, c, null, idx, _lakeMat), Position = new Vector3(l.X, l.Level, l.Z), Name = "Lake_" + l.Name, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
+        var mi = new MeshInstance3D { Mesh = Build(v, c, uv, idx, _lakeMat), Position = new Vector3(l.X, l.Level, l.Z), Name = "Lake_" + l.Name, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
         return mi;
     }
 
@@ -70,14 +84,17 @@ public partial class WaterSystem : Node3D
                 float dx = q.x - o.x, dz = q.z - o.z, l = MathF.Max(0.01f, MathF.Sqrt(dx * dx + dz * dz));
                 float nx = -dz / l, nz = dx / l;
                 float half = p.width * 0.5f + 3.5f;
+                // the current runs downstream, fastest mid-stream and slow by the banks
+                float fx = dx / l, fz = dz / l, speed = 0.7f + MathF.Min(p.width, 30f) * 0.015f;
                 for (int sIdx = 0; sIdx < 5; sIdx++)
                 {
                     float t = sIdx / 4f * 2 - 1;
                     float x = p.x + nx * half * t, z = p.z + nz * half * t;
                     float depth = p.level - W.MacroHeight(x, z);
+                    float sp = speed * (1f - t * t * 0.8f);
                     v.Add(new Vector3(x, p.level, z));
-                    c.Add(new Color(M.Clamp01(depth / 3f), 0, 0, 1));
-                    uv.Add(new Vector2(t * half, along));
+                    c.Add(new Color(M.Clamp01(depth / 8f), M.Clamp01(fx * sp / 6f + 0.5f), M.Clamp01(fz * sp / 6f + 0.5f), 0));
+                    uv.Add(new Vector2(MathF.Abs(t) * half - p.width * 0.5f, along));
                 }
                 if (k < e) along += MathF.Sqrt((q.x - p.x) * (q.x - p.x) + (q.z - p.z) * (q.z - p.z));
             }
@@ -102,9 +119,22 @@ public partial class WaterSystem : Node3D
         return m;
     }
 
-    public void SetSky(Color sky)
+    public void SetSky(Color sky) { }   // the water reflects the real sky now (engine reflections + SSR)
+
+    /// <summary>Screen-space reflection steps by preset: the reflections are most of the water's cost.</summary>
+    public void SetQuality(int q)
     {
-        _lakeMat.SetShaderParameter("sky_tint", sky); _riverMat.SetShaderParameter("sky_tint", sky);
+        int steps = q >= 2 ? 40 : q == 1 ? 16 : 0;
+        _lakeMat.SetShaderParameter("ssr_steps", steps); _riverMat.SetShaderParameter("ssr_steps", steps);
+    }
+
+    /// <summary>Rain pricks the surface, wind ruffles it, snow settles on the ice.</summary>
+    public void SetWeather(float rain, Vector2 wind, float snow)
+    {
+        foreach (var m in new[] { _lakeMat, _riverMat })
+        {
+            m.SetShaderParameter("rain", rain); m.SetShaderParameter("wind", wind); m.SetShaderParameter("snow_amount", snow);
+        }
     }
 
     /// <summary>0 = open water, 1 = solid ice. Rivers freeze a little later than lakes.</summary>
@@ -115,7 +145,6 @@ public partial class WaterSystem : Node3D
         Ice = ice;
         _lakeMat.SetShaderParameter("ice", ice);
         _riverMat.SetShaderParameter("ice", M.Clamp01(ice * 1.2f - 0.2f));
-        _riverMat.SetShaderParameter("flow_speed", ice > 0.8f ? 0f : 1.2f);
         if (Frozen != was) RebuildIce();
     }
 

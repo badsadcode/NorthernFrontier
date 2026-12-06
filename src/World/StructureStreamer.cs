@@ -103,7 +103,7 @@ public partial class StructureStreamer : Node3D
             ScaleMin = 0.8f, ScaleMax = 1.6f, ScaleCurve = new CurveTexture { Curve = MakeCurve() },
             Color = new Color(0.7f, 0.7f, 0.72f, 0.45f),
         };
-        var mat = new StandardMaterial3D { ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded, Transparency = BaseMaterial3D.TransparencyEnum.Alpha, VertexColorUseAsAlbedo = true, BillboardMode = BaseMaterial3D.BillboardModeEnum.Particles, AlbedoTexture = SoftDot() };
+        var mat = new StandardMaterial3D { ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded, Transparency = BaseMaterial3D.TransparencyEnum.Alpha, VertexColorUseAsAlbedo = true, VertexColorIsSrgb = true, BillboardMode = BaseMaterial3D.BillboardModeEnum.Particles, AlbedoTexture = SoftDot() };
         return new GpuParticles3D { Amount = (int)(28 * amount + 6), Lifetime = 7, ProcessMaterial = pm, DrawPass1 = new QuadMesh { Size = new Vector2(1.2f, 1.2f), Material = mat }, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, VisibilityAabb = new Aabb(new Vector3(-10, -2, -10), new Vector3(20, 30, 20)), Name = "Smoke" };
     }
     static Curve MakeCurve() { var c = new Curve(); c.AddPoint(new Vector2(0, 0.4f)); c.AddPoint(new Vector2(1, 2.5f)); return c; }

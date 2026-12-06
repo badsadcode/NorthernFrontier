@@ -64,6 +64,7 @@ public partial class GameWorld : Node3D
         Dog = Add(new Dog { Name = "Dog" });
         HandMap = new HandMap { Name = "HandMap" }; Player.Cam.AddChild(HandMap);
         HandCompass = new HandCompass { Name = "HandCompass" }; Player.Cam.AddChild(HandCompass);
+        Sky.AttachPost(Player.Cam);
         Hud = new Hud { Name = "Hud" }; AddChild(Hud);
         Skills.LevelUp += (s, l) => { Notify($"{char.ToUpper(s[0]) + s[1..]} skill improved to {l}.", true); Audio.Play("level_up", -4); };
         Settings.Apply(this);
@@ -152,11 +153,17 @@ public partial class GameWorld : Node3D
         tm.SetShaderParameter("snow_amount", SnowCover);
         tm.SetShaderParameter("grass_tint", Climate.GrassTint(yf));
         tm.SetShaderParameter("wetness", G.State.Weather.Wet * (1 - SnowCover));
+        if (RoadSystem.RoadMat is { } rm) { rm.SetShaderParameter("snow_amount", SnowCover); rm.SetShaderParameter("wetness", G.State.Weather.Wet * (1 - SnowCover)); rm.SetShaderParameter("grass_tint", Climate.GrassTint(yf)); }
         tm.SetShaderParameter("snow_line", Sky.Season == Season.Summer ? 640f : Sky.Season == Season.Spring ? 480f : 420f);
         Foliage.SetSeason(SnowCover, Climate.LeafTint(yf), Climate.LeafCut(yf), 0.15f + Sky.Now.Wind * 0.9f);
         Grass?.SetSeason(SnowCover, Climate.GrassTint(yf), 0, 0.2f + Sky.Now.Wind * 0.9f);
+        // leaves warm up in low sun and grey out in fog and rain, like the ground around them
+        var grade = new Color(1, 1, 1).Lerp(new Color(1.08f, 1.0f, 0.82f), Sky.Golden * (1 - Sky.Now.Cloud)).Lerp(new Color(0.9f, 0.93f, 0.95f), M.Clamp01(Sky.Now.Fog + Sky.Now.Rain * 0.5f));
+        float wet = G.State.Weather.Wet * (1 - SnowCover);
+        NoorFlora.SetMood(grade, wet); Grass?.SetMood(grade, wet);
         Water.SetIce(IceCover);
         Water.SetSky(Sky.HorizonColor);
+        Water.SetWeather(Sky.Now.Rain, Sky.WindDir * (0.15f + Sky.Now.Wind * 1.1f), SnowCover);
         Tracks.SetSnow(SnowCover);
     }
 
@@ -486,7 +493,7 @@ public partial class FireFx : Node3D
         f._l = new OmniLight3D { LightColor = new Color(1f, 0.55f, 0.22f), LightEnergy = 2.2f * size, OmniRange = 9 * size, ShadowEnabled = false, Position = new Vector3(0, 0.5f, 0) };
         f.AddChild(f._l);
         var pm = new ParticleProcessMaterial { Direction = Vector3.Up, Spread = 12, InitialVelocityMin = 0.5f, InitialVelocityMax = 1.2f, Gravity = new Vector3(0, 0.6f, 0), ScaleMin = 0.5f, ScaleMax = 1f, Color = new Color(1f, 0.6f, 0.2f), EmissionShape = ParticleProcessMaterial.EmissionShapeEnum.Sphere, EmissionSphereRadius = 0.25f * size };
-        var mat = new StandardMaterial3D { ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded, Transparency = BaseMaterial3D.TransparencyEnum.Alpha, BlendMode = BaseMaterial3D.BlendModeEnum.Add, VertexColorUseAsAlbedo = true, BillboardMode = BaseMaterial3D.BillboardModeEnum.Particles, AlbedoTexture = StructureStreamer.SoftDot(), AlbedoColor = new Color(1, 0.7f, 0.3f) };
+        var mat = new StandardMaterial3D { ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded, Transparency = BaseMaterial3D.TransparencyEnum.Alpha, BlendMode = BaseMaterial3D.BlendModeEnum.Add, VertexColorUseAsAlbedo = true, VertexColorIsSrgb = true, BillboardMode = BaseMaterial3D.BillboardModeEnum.Particles, AlbedoTexture = StructureStreamer.SoftDot(), AlbedoColor = new Color(1, 0.7f, 0.3f) };
         f.AddChild(new GpuParticles3D { Amount = 24, Lifetime = 0.9f, ProcessMaterial = pm, DrawPass1 = new QuadMesh { Size = new Vector2(0.35f, 0.5f) * size, Material = mat }, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
         var smoke = StructureStreamer.Smoke(0.4f); smoke.Position = new Vector3(0, 1.2f, 0); f.AddChild(smoke);
         return f;

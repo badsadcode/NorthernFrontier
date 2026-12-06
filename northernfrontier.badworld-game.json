@@ -1,0 +1,9 @@
+{
+  "format": "badworld.game/1",
+  "extends": "D:/Sage/BadWORLD/integrations/godot/godot.badworld-game.json",
+  "game": "northernfrontier",
+  "name": "Northern Frontier",
+  "world": "territory",
+  "gameRoot": ".",
+  "overrides": "data/world/territory.overrides.json"
+}

@@ -184,7 +184,7 @@ public partial class HandCompass : Node3D
 
     public override void _Ready()
     {
-        var mat = new StandardMaterial3D { VertexColorUseAsAlbedo = true, Roughness = 0.5f, Metallic = 0.3f };
+        var mat = new StandardMaterial3D { VertexColorUseAsAlbedo = true, VertexColorIsSrgb = true, Roughness = 0.5f, Metallic = 0.3f };
         var k = new MeshKit();
         k.Cylinder(Vector3.Zero, 0.012f, 0.045f, 0.045f, 20, new Color("#8a6a3a"));         // brass case
         k.Cylinder(new Vector3(0, 0.012f, 0), 0.001f, 0.04f, 0.04f, 20, new Color("#ece6d4"));  // dial
@@ -199,7 +199,7 @@ public partial class HandCompass : Node3D
         n.Tri(new Vector3(0.005f, 0, 0), new Vector3(0, 0, 0.033f), new Vector3(-0.005f, 0, 0), new Color("#d8d8d8"));
         n.Tri(new Vector3(-0.005f, 0, 0), new Vector3(0.005f, 0, 0), new Vector3(0, 0, -0.033f), new Color("#c02a1a"));
         n.Tri(new Vector3(0.005f, 0, 0), new Vector3(-0.005f, 0, 0), new Vector3(0, 0, 0.033f), new Color("#d8d8d8"));
-        _needle = new MeshInstance3D { Mesh = n.ToMesh(null, new StandardMaterial3D { VertexColorUseAsAlbedo = true, CullMode = BaseMaterial3D.CullModeEnum.Disabled }), Position = new Vector3(0, 0.016f, 0) };
+        _needle = new MeshInstance3D { Mesh = n.ToMesh(null, new StandardMaterial3D { VertexColorUseAsAlbedo = true, VertexColorIsSrgb = true, CullMode = BaseMaterial3D.CullModeEnum.Disabled }), Position = new Vector3(0, 0.016f, 0) };
         AddChild(_needle);
         Visible = false;
     }

@@ -86,7 +86,7 @@ public partial class Camping : Node3D
         var k = new MeshKit();
         if (t.Kind == "snare") { k.Cylinder(Vector3.Zero, 0.5f, 0.02f, 0.015f, 4, new Color("#5a4a3a")); k.Pipe(new Vector3(0, 0.4f, 0), new Vector3(0.3f, 0.05f, 0), 0.004f, 0.004f, 3, new Color("#a0a0a0")); }
         else { k.Cylinder(Vector3.Zero, 0.05f, 0.22f, 0.22f, 8, new Color("#3a3a3a")); k.Box(new Vector3(0, 0.05f, 0), new Vector3(0.3f, 0.04f, 0.06f), new Color("#555")); }
-        root.AddChild(new MeshInstance3D { Mesh = k.ToMesh(null, new StandardMaterial3D { VertexColorUseAsAlbedo = true }) });
+        root.AddChild(new MeshInstance3D { Mesh = k.ToMesh(null, new StandardMaterial3D { VertexColorUseAsAlbedo = true, VertexColorIsSrgb = true }) });
         if (t.Caught != null && Db.Animals.TryGetValue(t.Caught, out var def))
         {
             var a = Animal.Spawn(def, root.GlobalPosition, Hash.Str(t.Id));
@@ -114,7 +114,7 @@ public partial class Camping : Node3D
             k.Box(new Vector3(0, y, z), new Vector3(0.7f, 0.06f, 0.3f), wood);
             body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(0.7f, 0.1f, 0.35f) }, Position = new Vector3(0, y, z) });
         }
-        root.AddChild(new MeshInstance3D { Mesh = k.ToMesh(null, new StandardMaterial3D { VertexColorUseAsAlbedo = true }) });
+        root.AddChild(new MeshInstance3D { Mesh = k.ToMesh(null, new StandardMaterial3D { VertexColorUseAsAlbedo = true, VertexColorIsSrgb = true }) });
         root.AddChild(body);
         return root;
     }

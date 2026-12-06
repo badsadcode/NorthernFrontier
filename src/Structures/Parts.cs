@@ -262,7 +262,7 @@ public static class Parts
         // outdoor slots must sit on the ground
         foreach (var n in new[] { "generator", "water", "smokehouse", "kennel", "garage" })
         {
-            var m = s.Root.GetNode<Marker3D>("home_slot_" + n);
+            var m = s.GetNode<Marker3D>("home_slot_" + n);   // (also while the house is built on its own for BadWORLD)
             var p = m.Position; p.Y = s.Ground(p.X, p.Z); m.Position = p;
         }
     }

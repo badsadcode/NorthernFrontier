@@ -28,11 +28,27 @@ public partial class Animal : Node3D, IShootable
     static readonly Dictionary<string, Dictionary<string, float>> _speeds = new();
     public string CarcassId;
 
+    // ---- wounds (worst one so far decides how the animal behaves; see TakeHit)
+    public enum Wound { None, Leg, Muscle, Gut, Neck, Vital }
+    public Wound WoundKind { get; private set; }
+    public bool Wounded => Alive && WoundKind != Wound.None;
+    float _deathRun;            // heart/lung or neck: seconds of flat-out running left before it drops
+    bool _bedded;               // a gut- or leg-shot animal lying up in cover; it holds until pushed
+    Vector3 _woundAt;           // where it was hit (it beds down some way from here)
+    float _bedAfter;            // how far it runs before lying down
+    float _woundT;              // seconds since the worst wound
+    object _lastShooter;        // credited if it dies later from the wound
+    float _jolt, _joltV, _kick; // procedural reaction on the model: hop and nose-down kick (springs)
+    float _gait;                // stride phase for the limp
+
     public Vector3 Center => GlobalPosition + new Vector3(0, _height * 0.6f, 0);
     public float Radius => MathF.Max(_length, _height) * 0.8f + 0.3f;
     public bool Alive => State != AState.Dead;
     public bool Bird => Def.Fly;
     public float Height => _height;
+    public float Length => _length;
+    public bool Bedded => _bedded;
+    public bool DeathRunning => _deathRun > 0;
 
     public static Animal Spawn(AnimalDef def, Vector3 pos, uint seed, bool legendary = false)
     {
@@ -123,13 +139,54 @@ public partial class Animal : Node3D, IShootable
         var P = Player.I; var W = G.World;
         var pos = GlobalPosition;
         float dist = P != null ? pos.DistanceTo(P.GlobalPosition) : 9999;
-        // bleeding out
+        // a heart/lung or neck hit: it runs flat out for a few seconds, then drops
+        if (_deathRun > 0)
+        {
+            _deathRun -= dt;
+            if (State != AState.Flee) { State = AState.Flee; StateT = 5; }
+            if (_deathRun <= 0) { Die(w, _lastShooter); return; }
+        }
+        // bleeding out: harder while running; a leg or shoulder wound slowly clots
         if (Bleed > 0)
         {
-            Hp -= Bleed * dt * 3f;
+            _woundT += dt;
+            bool moving = Speed > Def.Walk * 1.2f;
+            Hp -= Bleed * dt * 3f * (moving ? 1.5f : 1f);
+            if (WoundKind is Wound.Leg or Wound.Muscle && !moving) Bleed = MathF.Max(0, Bleed - dt * (WoundKind == Wound.Leg ? 0.012f : 0.006f));
             _trackT -= dt;
-            if (_trackT <= 0 && dist < 300) { _trackT = State == AState.Flee ? 0.6f : 2f; Tracks.I?.Add(pos, TrackKind.Blood, Vel, MathF.Min(0.6f, 0.15f + Bleed * 0.4f), Def.Id, true); }
-            if (Hp <= 0) { Die(w, null); return; }
+            if (_trackT <= 0 && dist < 300 && (moving || _woundT < 3))
+            {
+                // the trail says what kind of hit it was (Tracks.Describe): frothy bright for lungs, dark for the gut,
+                // sparse drops for a leg; heavier and closer together the worse it bleeds
+                var (gap, size, sub) = WoundKind switch
+                {
+                    Wound.Vital => (0.35f, 0.5f, Tracks.BloodBright),
+                    Wound.Neck => (0.4f, 0.55f, Tracks.BloodBright),
+                    Wound.Gut => (1.7f, 0.24f, Tracks.BloodDark),
+                    Wound.Leg => (1.1f, 0.16f, Tracks.BloodDrops),
+                    _ => (0.8f, 0.3f, Tracks.BloodPlain),
+                };
+                _trackT = gap / MathF.Max(0.4f, MathF.Min(1.5f, Bleed * 1.5f));
+                Tracks.I?.Add(pos, TrackKind.Blood, Vel, MathF.Min(0.6f, size * (0.7f + Bleed * 0.4f)), Def.Id, moving, 0, sub);
+            }
+            if (Hp <= 0) { Die(w, _lastShooter); return; }
+        }
+        // a wounded animal lying up holds tight until you come too close, then crashes off again (bleeding harder);
+        // the patient hunter waits, and finds it dead in its bed
+        if (_bedded)
+        {
+            float push = P != null && P.Crouching ? 24f : 42f;
+            if (dist < push)
+            {
+                _bedded = false;
+                Tracks.I?.Add(pos, TrackKind.Bed, Vel, MathF.Max(0.5f, _length * 0.8f), Def.Id, false, 0, Tracks.BloodPlain);
+                Bleed *= 1.35f;
+                _bedAfter = _r.Range(120, 220); _woundAt = pos;
+                Flee(P.GlobalPosition, w);
+                StateT = 30;
+            }
+            Move(dt, W, P, dist);
+            return;
         }
         _senseT -= dt;
         if (_senseT <= 0) { _senseT = 0.3f; Sense(w, P, dist); }
@@ -150,6 +207,8 @@ public partial class Animal : Node3D, IShootable
                 if (StateT <= 0) { if (Alertness > 0.7f) Flee(Threat, w); else PickIdle(active, w); }
                 break;
             case AState.Flee:
+                if (Wounded && WoundKind is Wound.Gut or Wound.Leg or Wound.Muscle && Bleed > 0.05f && _deathRun <= 0 && (pos.DistanceTo(_woundAt) > _bedAfter || StateT <= 0) && !Bird)
+                { State = AState.Rest; StateT = 1e9f; _bedded = true; Vel = Vector3.Zero; break; }
                 if (StateT <= 0 || pos.DistanceTo(Threat) > 260) { State = AState.Alert; StateT = 4; Alertness = 0.6f; }
                 break;
             case AState.Investigate:
@@ -292,7 +351,7 @@ public partial class Animal : Node3D, IShootable
     public void Flee(Vector3 from, Wildlife w)
     {
         if (State == AState.Dead || State == AState.Charge && Def.Temper == "aggressive" && Hp > MaxHp * 0.4f) return;
-        Threat = from; Feeding = null;
+        Threat = from; Feeding = null; _bedded = false;
         if (Bird && !Def.Swim || Bird && _r.Chance(0.8f)) { State = AState.Fly; StateT = 9; Audio.Play3D("wingflap", GlobalPosition, 0); var d = (GlobalPosition - from); d.Y = 0; Goal = GlobalPosition + d.Normalized() * 400 + new Vector3(0, 60, 0); return; }
         if (State != AState.Flee && _r.Chance(0.4f)) Call();
         State = AState.Flee; StateT = _r.Range(12, 25);
@@ -317,7 +376,7 @@ public partial class Animal : Node3D, IShootable
         var pos = GlobalPosition;
         float speed = State switch
         {
-            AState.Flee => Def.Run * (Bleed > 0 ? 0.75f : 1f),
+            AState.Flee => Def.Run * (_deathRun > 0 ? 1.1f : WoundKind switch { Wound.Gut => 0.55f, Wound.Leg => 0.62f, Wound.Muscle => 0.8f, _ => Bleed > 0 ? 0.75f : 1f }),
             AState.Charge => Def.Run * 0.95f,
             AState.Hunt => Def.Run * 0.9f,
             AState.Wander or AState.Drink or AState.Investigate => Def.Walk,
@@ -376,6 +435,7 @@ public partial class Animal : Node3D, IShootable
             var tp = Threat - pos; _yaw = LerpAngle(_yaw, MathF.Atan2(tp.X, tp.Z), M.Clamp01(dt * 3));
         }
         Rotation = new Vector3(0, _yaw, 0);
+        ReactPose(dt);
         // animation
         string clip = Speed < 0.12f ? State switch { AState.Graze or AState.Drink or AState.Feed => "Eat", AState.Rest => (_r.Chance(0.5f) ? "Sleep" : "Sit"), _ => "Idle" }
             : Speed > Def.Run * 0.55f ? "Gallop" : Speed > Def.Walk * 1.6f ? "Trot" : "Walk";
@@ -442,22 +502,75 @@ public partial class Animal : Node3D, IShootable
         if (h.AmmoClass > Def.Class + 2) dmg *= 1.0f;       // overkill damages meat (handled at harvest)
         Hp -= dmg;
         Effects.Blood(h.Point, h.Dir);
-        Bleed = MathF.Min(1.5f, Bleed + dmg / MaxHp * (h.Zone is HitZone.Vitals or HitZone.Neck ? 1.6f : 0.7f));
         if (_r.Chance(0.5f)) Audio.Play3D("animal_hit", GlobalPosition, -2);
         var w = Wildlife.I;
         _overkill = h.AmmoClass > Def.Class + 2;
         _hitZone = h.Zone;
+        _lastShooter = h.Shooter ?? _lastShooter;
         if (Hp <= 0) { Die(w, h.Shooter); return; }
-        Tracks.I?.Add(GlobalPosition, TrackKind.Blood, h.Dir, 0.45f, Def.Id);
+        // what kind of wound: the body sphere splits into shoulder (front) and gut (back) by where the bullet went in
+        var local = GlobalBasis.Inverse() * (h.Point - GlobalPosition);
+        var wound = h.Zone switch
+        {
+            HitZone.Vitals => Wound.Vital, HitZone.Neck => Wound.Neck, HitZone.Leg => Wound.Leg, HitZone.Head => Wound.Muscle,
+            _ => local.Z < -_length * 0.08f ? Wound.Gut : Wound.Muscle,
+        };
+        if (Bird) wound = Wound.Muscle;
+        bool worse = wound > WoundKind;
+        if (worse) { WoundKind = wound; _woundT = 0; }
+        _woundAt = GlobalPosition;
+        _bedAfter = WoundKind switch { Wound.Gut => _r.Range(70, 150), Wound.Leg => _r.Range(250, 450), _ => _r.Range(150, 280) };
+        // bleeding: lethal hits drain fast; a gut wound kills slowly (minutes) but surely; legs and shoulders may clot
+        float bleedTo = WoundKind switch
+        {
+            Wound.Vital or Wound.Neck => 1.5f,
+            Wound.Gut => MathF.Max(Hp / (3f * _r.Range(160f, 300f)), 0.05f),   // dead in ~3-5 minutes lying still
+            Wound.Leg => 0.15f + dmg / MaxHp * 0.4f,
+            _ => 0.1f + dmg / MaxHp * 0.7f,
+        };
+        Bleed = MathF.Min(1.5f, MathF.Max(Bleed, bleedTo));
+        // heart/lungs: a kick and a short flat-out run before it drops; the neck sooner; strong animals go further
+        if (wound is Wound.Vital or Wound.Neck && _deathRun <= 0)
+            _deathRun = (wound == Wound.Neck ? _r.Range(2f, 5f) : _r.Range(4f, 9f)) * (Def.Class >= 4 ? 1.5f : 1f) * (Legendary ? 1.4f : 1f);
+        // the body tells you where you hit it: a mule kick for the heart, a hunch for the gut, a stumble for a leg
+        if (wound == Wound.Vital) { _joltV = 2.6f; _kick = 0.35f; Play("Jump"); }
+        else if (wound == Wound.Leg) { _joltV = -1.6f; _kick = -0.2f; Play("Hit"); }
+        else { _joltV = 1.0f; _kick = 0.2f; Play("Hit"); }
+        // the spot where it stood: hair and blood that says what kind of hit it was
+        Tracks.I?.Add(GlobalPosition, TrackKind.Blood, h.Dir, 0.45f, Def.Id, false, 0,
+            wound is Wound.Vital or Wound.Neck ? Tracks.BloodBright : wound == Wound.Gut ? Tracks.BloodDark : wound == Wound.Leg ? Tracks.BloodDrops : Tracks.BloodPlain);
+        _bedded = false;
         if (h.Shooter is Player && (Def.Temper == "aggressive" || Def.Temper == "defensive" && _r.Chance(0.4f)) && GlobalPosition.DistanceTo(Player.I.GlobalPosition) < 45) Charge();
         else Flee(h.Shooter is Node3D n ? n.GlobalPosition : h.Point - h.Dir * 10, w);
     }
     bool _overkill; HitZone _hitZone;
 
+    /// <summary>The body language of a wound, on top of the walk cycle: the hit's hop and kick settle on springs; a
+    /// gut-shot animal goes hunched, a leg-shot one bobs and rolls on the bad leg in time with its stride.</summary>
+    void ReactPose(float dt)
+    {
+        if (_model == null) return;
+        const float w = 9f;
+        _joltV += (-w * w * _jolt - 2 * w * _joltV) * dt; _jolt += _joltV * dt;
+        _kick = M.Lerp(_kick, 0, M.Clamp01(dt * 3.5f));
+        float hunch = WoundKind == Wound.Gut && Alive ? 0.13f : WoundKind == Wound.Muscle && Bleed > 0.3f ? 0.05f : 0f;
+        float y = _jolt * _height * 0.12f, roll = 0;
+        if (WoundKind == Wound.Leg && Alive && Speed > 0.2f)
+        {
+            _gait += dt * Speed / MathF.Max(0.6f, _length * 0.9f) * MathF.Tau;
+            float limp = MathF.Max(0, MathF.Sin(_gait));
+            y -= limp * _height * 0.05f; roll = limp * 0.07f;
+        }
+        if (_bedded) y -= _height * 0.25f;   // lying low in its bed
+        _model.Position = new Vector3(0, y, 0);
+        _model.Rotation = new Vector3(_kick + hunch, 0, roll);
+    }
+
     public void Die(Wildlife w, object killer)
     {
         if (State == AState.Dead) return;
-        State = AState.Dead; Vel = Vector3.Zero; Bleed = 0;
+        State = AState.Dead; Vel = Vector3.Zero; Bleed = 0; _deathRun = 0; _bedded = false;
+        if (_model != null) { _model.Position = Vector3.Zero; _model.Rotation = Vector3.Zero; }
         if (_anim != null) { _anim.Active = true; Play("Death"); }
         Audio.Play3D("animal_death", GlobalPosition, -4);
         if (Bird && GlobalPosition.Y > G.World.GroundHeight(GlobalPosition.X, GlobalPosition.Z) + 1)

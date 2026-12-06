@@ -163,7 +163,7 @@ public static class Furn
         var S = b.S; var r = s.R;
         float hw = b.HalfW, hd = b.HalfD;
         bool der = S.Derelict;
-        string fireId = $"{s.Prefix}_fire{s.Root.GetChildCount()}";
+        string fireId = $"{s.Prefix}_fire{s.NodeCount}";   // (counts captured nodes too: same ids with or without BadWORLD changes)
         switch (role)
         {
             case "home":

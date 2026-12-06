@@ -14,7 +14,9 @@ public enum TrackKind { Hoof, Paw, Bird, Boot, Droppings, Blood, Bed, Feeding }
 public partial class Tracks : Node3D
 {
     public static Tracks I;
-    public struct Sign { public Vector3 Pos, Dir; public TrackKind Kind; public float Size; public string Species; public double Made; public bool Running; public bool Live; }
+    public struct Sign { public Vector3 Pos, Dir; public TrackKind Kind; public float Size; public string Species; public double Made; public bool Running; public bool Live; public byte Sub; }
+    // blood sub-kinds (Sign.Sub): what kind of wound left it; a Bed with Sub > 0 has blood in it
+    public const byte BloodPlain = 1, BloodBright = 2, BloodDark = 3, BloodDrops = 4;
     const int Max = 4000;
     readonly Sign[] _s = new Sign[Max];
     int _head;
@@ -32,12 +34,12 @@ public partial class Tracks : Node3D
         AddChild(_mmi);
     }
 
-    public void Add(Vector3 p, TrackKind k, Vector3 dir, float size, string species, bool running = false, double age = 0)
+    public void Add(Vector3 p, TrackKind k, Vector3 dir, float size, string species, bool running = false, double age = 0, byte sub = 0)
     {
         var W = G.World;
         p.Y = W.GroundHeight(p.X, p.Z) + 0.03f;
         if (W.WaterDepth(p.X, p.Z) > 0.05f && !(GameWorld.I?.Water?.Frozen ?? false)) return;
-        _s[_head] = new Sign { Pos = p, Dir = dir.LengthSquared() > 0.001f ? new Vector3(dir.X, 0, dir.Z).Normalized() : Vector3.Forward, Kind = k, Size = size, Species = species, Made = G.State.Minutes - age, Running = running, Live = true };
+        _s[_head] = new Sign { Pos = p, Dir = dir.LengthSquared() > 0.001f ? new Vector3(dir.X, 0, dir.Z).Normalized() : Vector3.Forward, Kind = k, Size = size, Species = species, Made = G.State.Minutes - age, Running = running, Live = true, Sub = sub };
         _head = (_head + 1) % Max;
         _dirty = true;
     }
@@ -49,7 +51,9 @@ public partial class Tracks : Node3D
     {
         float baseH = k switch { TrackKind.Droppings => 72, TrackKind.Bed => 48, TrackKind.Blood => 10, TrackKind.Feeding => 36, TrackKind.Boot => 8, _ => 20 };
         var w = GameWorld.I?.Sky.Now ?? default;
-        return baseH * (1f - w.Rain * 0.5f) * (1f + (GameWorld.I?.SnowCover ?? 0) * 0.5f);
+        // rain washes blood away much faster than prints; on snow a blood trail stays red for a long time
+        float rain = k == TrackKind.Blood ? 0.8f : 0.5f, snow = k == TrackKind.Blood ? 1.5f : 0.5f;
+        return baseH * (1f - w.Rain * rain) * (1f + (GameWorld.I?.SnowCover ?? 0) * snow);
     }
     public float Freshness(in Sign s) => M.Clamp01(1f - (float)((G.State.Minutes - s.Made) / 60.0) / LifeHours(s.Kind));
 
@@ -77,7 +81,7 @@ public partial class Tracks : Node3D
             buf[o] = b.X.X; buf[o + 1] = b.Y.X; buf[o + 2] = b.Z.X; buf[o + 3] = s.Pos.X;
             buf[o + 4] = b.X.Y; buf[o + 5] = b.Y.Y; buf[o + 6] = b.Z.Y; buf[o + 7] = s.Pos.Y;
             buf[o + 8] = b.X.Z; buf[o + 9] = b.Y.Z; buf[o + 10] = b.Z.Z; buf[o + 11] = s.Pos.Z;
-            buf[o + 12] = (int)s.Kind / 16f; buf[o + 13] = f; buf[o + 14] = i == Highlight ? 1 : 0; buf[o + 15] = (i * 0.618f) % 1f;
+            buf[o + 12] = (int)s.Kind / 16f; buf[o + 13] = f; buf[o + 14] = i == Highlight ? 1 : 0; buf[o + 15] = s.Sub * 0.2f + (i * 0.618f) % 1f * 0.19f;   // sub-kind in 0.2 steps, a little random below
             n++;
         }
         if (n > 0) { Array.Resize(ref buf, Max * 16); _mm.Buffer = buf; }
@@ -116,7 +120,13 @@ public partial class Tracks : Node3D
         string age = hours < 1 ? "very fresh" : hours < 4 ? $"fresh, ~{MathF.Round(hours)} h" : hours < 12 ? $"a few hours old (~{MathF.Round(hours)} h)" : hours < 30 ? "about a day old" : "old";
         string dir = s.Kind is TrackKind.Hoof or TrackKind.Paw or TrackKind.Bird or TrackKind.Boot or TrackKind.Blood ? $", heading {Compass(s.Dir)}" : "";
         string gait = s.Running && skill >= 1 ? ", running" : "";
-        string blood = s.Kind == TrackKind.Blood ? (s.Size > 0.35f ? " Heavy bleeding — it won't go far." : " A light wound.") : "";
+        string blood = s.Kind == TrackKind.Blood ? s.Sub switch
+        {
+            BloodBright => skill >= 1 ? " Bright, frothy blood: a lung or heart shot. It won't go far." : " A lot of bright blood. It won't go far.",
+            BloodDark => skill >= 1 ? " Dark blood, bits of stomach: a gut shot. It will lie down soon; give it time before you follow." : " Dark blood. A bad wound.",
+            BloodDrops => skill >= 1 ? " Sparse drops, a bone chip: a leg hit. It can run a long way." : " A few drops of blood.",
+            _ => s.Size > 0.35f ? " Heavy bleeding — it won't go far." : " A light wound.",
+        } : s.Kind == TrackKind.Bed && s.Sub > 0 ? " Blood in the bed: it lay here wounded, and you pushed it on." : "";
         return $"{who} — {what} ({age}{dir}{gait}).{blood}";
     }
     public static string Compass(Vector3 d)

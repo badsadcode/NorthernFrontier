@@ -26,7 +26,7 @@ public partial class Fishing : Node3D
         var k = new MeshKit();
         k.Blob(Vector3.Zero, new Vector3(0.05f, 0.07f, 0.05f), new Color("#d83020"), 3, 0.05f);
         k.Blob(new Vector3(0, 0.05f, 0), new Vector3(0.03f, 0.03f, 0.03f), new Color("#f0f0e8"), 4, 0.05f);
-        _bobber = new MeshInstance3D { Mesh = k.ToMesh(null, new StandardMaterial3D { VertexColorUseAsAlbedo = true }), Visible = false };
+        _bobber = new MeshInstance3D { Mesh = k.ToMesh(null, new StandardMaterial3D { VertexColorUseAsAlbedo = true, VertexColorIsSrgb = true }), Visible = false };
         AddChild(_bobber);
         _lineMesh = new ImmediateMesh();
         _line = new MeshInstance3D { Mesh = _lineMesh, MaterialOverride = new StandardMaterial3D { AlbedoColor = new Color(0.9f, 0.9f, 0.85f, 0.7f), ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded, Transparency = BaseMaterial3D.TransparencyEnum.Alpha }, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };

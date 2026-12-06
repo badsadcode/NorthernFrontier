@@ -22,7 +22,7 @@ void vertex() {
 void fragment() {
 	vec4 c = albedo;
 	if (use_texture) c *= texture(albedo_texture, UV);
-	if (use_vertex_color) c *= COLOR;
+	if (use_vertex_color) c *= vec4(mix(COLOR.rgb / 12.92, pow((COLOR.rgb + 0.055) / 1.055, vec3(2.4)), step(0.04045, COLOR.rgb)), COLOR.a); // sRGB vertex colour
 	ALBEDO = c.rgb;
 	METALLIC = metallic;
 	ROUGHNESS = roughness;

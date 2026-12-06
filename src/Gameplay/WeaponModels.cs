@@ -56,7 +56,7 @@ public static class WeaponModels
 
     static Node3D Tool(string id)
     {
-        _toolMat ??= new StandardMaterial3D { VertexColorUseAsAlbedo = true, Roughness = 0.8f };
+        _toolMat ??= new StandardMaterial3D { VertexColorUseAsAlbedo = true, VertexColorIsSrgb = true, Roughness = 0.8f };
         var k = new MeshKit();
         var dark = new Color("#2a2a2a"); var wood = new Color("#7a5434"); var steel = new Color("#a8aaa8");
         switch (id)

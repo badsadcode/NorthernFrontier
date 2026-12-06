@@ -6,7 +6,17 @@ namespace NF;
 
 public enum Flora { Spruce, Pine, Birch, Larch, DeadTree, Bush, Willow, Rock, Boulder, Log, Stump, Reeds, BerryBush, Count }
 
-public struct PlantInst { public Flora Kind; public Vector3 Pos; public float Yaw, Scale; }
+public struct PlantInst
+{
+    public Flora Kind; public Vector3 Pos; public float Yaw, Scale;
+    /// <summary>Placement cell (6.2 m grid): the plant's stable id for BadWORLD.</summary>
+    public int Gi, Gj;
+    /// <summary>Where it was generated (whole metres): picks the model variant, so a moved plant keeps its look.</summary>
+    public int VarX, VarZ;
+    /// <summary>A full rotation from BadWORLD (Tom leaned it or laid it down); otherwise it stands upright at Yaw.</summary>
+    public bool Tilted; public Basis Rot;
+    public Basis Basis => Tilted ? Rot : new Basis(Vector3.Up, Yaw);
+}
 
 /// <summary>Procedural low-poly plants and rocks, and where they grow. Placement is a pure function of
 /// position + world seed, so a chunk always regrows the same forest.</summary>
@@ -218,7 +228,7 @@ public static class Foliage
                 if (w.WaterLevel(x, z) > WorldMap.NoWater + 1)
                 {
                     // reeds in shallow water near shores
-                    if (roll < 0.25f && w.WaterDepth(x, z) < 0.5f) list.Add(new PlantInst { Kind = Flora.Reeds, Pos = new Vector3(x, w.GroundHeight(x, z), z), Yaw = roll * 40, Scale = 0.8f + roll });
+                    if (roll < 0.25f && w.WaterDepth(x, z) < 0.5f) list.Add(new PlantInst { Kind = Flora.Reeds, Pos = new Vector3(x, w.GroundHeight(x, z), z), Yaw = roll * 40, Scale = 0.8f + roll, Gi = gi, Gj = gj, VarX = (int)x, VarZ = (int)z });
                     continue;
                 }
                 float ny = w.GroundNormalY(x, z);
@@ -249,7 +259,7 @@ public static class Foliage
                 }
                 if (!have) continue;
                 float y = w.GroundHeight(x, z) - (kind is Flora.Rock or Flora.Boulder ? 0.3f : 0.05f);
-                list.Add(new PlantInst { Kind = kind, Pos = new Vector3(x, y, z), Yaw = (h >> 3) % 628 / 100f, Scale = hgt });
+                list.Add(new PlantInst { Kind = kind, Pos = new Vector3(x, y, z), Yaw = (h >> 3) % 628 / 100f, Scale = hgt, Gi = gi, Gj = gj, VarX = (int)x, VarZ = (int)z });
             }
         return list;
     }

@@ -9,3 +9,6 @@ dist/
 .vscode/
 node_modules/
 .claude/
+
+# BadWORLD foundation export (regenerate with Refresh from game)
+/.badworld/
