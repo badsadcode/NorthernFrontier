@@ -119,7 +119,7 @@ public partial class Dog : Node3D
     /// <summary>Follow the blood trail of the nearest wounded animal.</summary>
     public void Track()
     {
-        var a = Wildlife.I.Animals.Where(x => x.Bleed > 0 || !x.Alive && x.CarcassId != null && Wildlife.I.Carcass(x.CarcassId)?.Player == true).OrderBy(x => x.GlobalPosition.DistanceTo(GlobalPosition)).FirstOrDefault();
+        var a = Wildlife.I.Animals.Where(x => x.Bleed > 0 || x.Wounded || !x.Alive && x.CarcassId != null && Wildlife.I.Carcass(x.CarcassId)?.Player == true).OrderBy(x => x.GlobalPosition.DistanceTo(GlobalPosition)).FirstOrDefault();
         if (a == null) { GameWorld.I.Notify($"{D.Name} sniffs around but finds no blood.", false); return; }
         _task = a.GlobalPosition; _taskKind = "track"; GameWorld.I.Notify($"{D.Name} puts her nose down and sets off {Tracks.Compass((a.GlobalPosition - Player.I.GlobalPosition).Normalized())}.", false);
     }

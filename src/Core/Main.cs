@@ -96,6 +96,19 @@ public partial class Main : Node
 					float off = p0.width * 0.5f + 7f; float x = p0.x + side.X * off, z = p0.z + side.Y * off;
 					_game.Player.Teleport(new Vector3(x, G.World.GroundHeight(x, z) + 0.5f, z), MathF.Atan2(side.X, side.Y));
 				}
+				// --bloodtest: one of each blood sign laid out ahead (plain, bright, dark, drops, bloody bed), left to right
+				if (Array.IndexOf(args, "--bloodtest") >= 0 && n == 1)
+				{
+					var pl = _game.Player; var fw = -new Basis(Vector3.Up, pl.Yaw).Z; var r = new Basis(Vector3.Up, pl.Yaw).X;
+					for (int k = 0; k < 5; k++)
+						for (int j = 0; j < 3; j++)
+						{
+							var p = pl.GlobalPosition + fw * (2.5f + j * 0.9f) + r * ((k - 2) * 1.1f);
+							if (k < 4) Tracks.I.Add(p, TrackKind.Blood, fw, 0.45f, "reddeer", false, 0, (byte)(k + 1));
+							else if (j == 0) Tracks.I.Add(p + fw * 0.6f, TrackKind.Bed, fw, 1.0f, "reddeer", false, 0, Tracks.BloodPlain);
+						}
+					await ToSignal(GetTree().CreateTimer(2.5), SceneTreeTimer.SignalName.Timeout);
+				}
 				if (Array.IndexOf(args, "--look") >= 0) { _game.Player.Yaw = Arg("--look", 0, 0) * MathF.PI / 180; _game.Player.Pitch = Arg("--look", 1, 0) * MathF.PI / 180; }
 				if (Array.IndexOf(args, "--fp") >= 0) _game.Player.FirstPerson = true;
 				if (Array.IndexOf(args, "--equip") >= 0 && n == 0) _game.Player.SelectSlot("primary");

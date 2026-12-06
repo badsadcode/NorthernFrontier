@@ -72,6 +72,37 @@ public partial class SelfTest : Node
                 Ui.OpenHarvest(c); await Frames(3); Ui.CloseAll();
             }
         });
+        await Step("wounds", async () =>
+        {
+            // heart/lung shot: a kick, a short run, then it drops, and it is still the player's kill
+            Animal Deer(float dx) { var p = P.GlobalPosition + new Vector3(dx, 0, 30); p.Y = G.World.GroundHeight(p.X, p.Z); var a = g.Wildlife.SpawnGroup(Db.Animals["reddeer"], p, new Rng((uint)(dx + 100)), false, 1)[0]; return a; }
+            HitInfo Hit(Animal a, HitZone z, Vector3 local) => new() { Damage = 8, Zone = z, Point = a.GlobalPosition + a.GlobalBasis * local, Dir = Vector3.Forward, AmmoClass = 3, AmmoId = "ammo_762x54r", Shooter = P };
+            var lung = Deer(-30); var gut = Deer(0); var leg = Deer(30);
+            await Frames(5);
+            foreach (var a in new[] { lung, gut, leg }) { a.State = AState.Rest; a.StateT = 999; }
+            lung.TakeHit(Hit(lung, HitZone.Vitals, new Vector3(0, lung.Height * 0.58f, lung.Length * 0.2f)));
+            gut.TakeHit(Hit(gut, HitZone.Body, new Vector3(0, gut.Height * 0.6f, -gut.Length * 0.3f)));
+            leg.TakeHit(Hit(leg, HitZone.Leg, new Vector3(0, leg.Height * 0.25f, leg.Length * 0.25f)));
+            Ok("wound kinds", lung.WoundKind == Animal.Wound.Vital && gut.WoundKind == Animal.Wound.Gut && leg.WoundKind == Animal.Wound.Leg, $"{lung.WoundKind} {gut.WoundKind} {leg.WoundKind}");
+            Ok("lung shot runs", lung.Alive && lung.DeathRunning, $"alive={lung.Alive}");
+            int carcasses = st.Carcasses.Count;
+            for (int i = 0; i < 1200 && lung.Alive; i++) await Frames(1);
+            Ok("lung shot drops", !lung.Alive);
+            Ok("lung kill is the player's", st.Carcasses.Count > carcasses && st.Carcasses.Last().Player);
+            for (int i = 0; i < 2400 && !gut.Bedded && gut.Alive; i++) await Frames(1);
+            Ok("gut shot lies down", gut.Bedded || !gut.Alive, $"state={gut.State} hp={gut.Hp:0} bleed={gut.Bleed:0.00}");
+            var signs = 0; for (int i = 0; i < 4000; i++) { var s = Tracks.I.Get(i); if (s.Live && s.Kind == TrackKind.Blood && s.Sub == Tracks.BloodDark) signs++; }
+            Ok("gut blood trail", signs > 0, signs.ToString());
+            if (gut.Bedded)
+            {
+                var keep = P.GlobalPosition;
+                P.Teleport(gut.GlobalPosition + new Vector3(12, 0.5f, 0), P.Yaw); await Frames(10);
+                Ok("pushed from its bed", !gut.Bedded && gut.State == AState.Flee, gut.State.ToString());
+                P.Teleport(keep, P.Yaw); await Frames(5);
+            }
+            float b0 = leg.Bleed; leg.State = AState.Rest; leg.StateT = 999; await Frames(300);
+            Ok("leg wound clots", leg.Alive && leg.Wounded && leg.Bleed < b0, $"{b0:0.00} -> {leg.Bleed:0.00}");
+        });
         await Step("craft", async () =>
         {
             var opts = Crafting.Options("fire"); Ok("cook options", opts.Any(o => o.Group == "Cook"), opts.Count.ToString());
