@@ -28,6 +28,60 @@ public static class NfBadWorld
     public static string PlantId(PlantInst p) => $"{Game}:plant/{p.Gi}_{p.Gj}";
     public static string SettlementId(Settlement s) => $"{Game}:settlement/{s.Id}";
     public static string PoiId(Poi p) => $"{Game}:poi/{p.Id}";
+    /// <summary>The i-th home a settlement builds (shops, tavern and the house for sale stay part of the town).</summary>
+    public static string HouseId(Settlement s, int i) => $"{Game}:settlement/{s.Id}/house/{i}";
+    public static string HouseAsset(Settlement s, int i) => $"{Game}:house/{s.Id}_{i}";
+
+    // ------------------------------------------------------------------ town houses
+
+    /// <summary>Export: houses go here (built on their own) instead of into the town's model.</summary>
+    static List<(Settlement Town, int Index, Transform3D World, Node3D Model)> _exportHouses;
+
+    /// <summary>Does this house need building on its own? (Tom changed it, or it's being exported.)</summary>
+    public static bool CapturesHouse(Settlement s, int i) => _exportHouses != null || BadWorldOverrides.Touches(HouseId(s, i));
+
+    /// <summary>
+    /// A house built into a capture (see <see cref="Site.BeginCapture"/>): export it, or apply Tom's change:
+    /// gone, swapped for his model, or moved/turned (the same house, standing on the ground where he put it).
+    /// </summary>
+    public static void HouseBuilt(Site site, Settlement town, int i, Transform3D local, Site.Capture cap)
+    {
+        var world = site.Xf * local;
+        if (_exportHouses != null)
+        {
+            var model = new Node3D { Name = $"House_{town.Id}_{i}" };
+            var inv = local.AffineInverse();   // into the house's own space
+            foreach (var (kit, mat, name) in new[] { (cap.Main, SMat.Main, "Mesh"), (cap.Metal, SMat.Metal, "Metal"), (cap.Glass, SMat.GlassLit, "Windows"), (cap.GlassDark, SMat.GlassDark, "WindowsDark") })
+                if (kit.Count > 0) model.AddChild(new MeshInstance3D { Mesh = kit.ToMesh(null, mat), Name = name, Transform = inv });
+            Site.Discard(cap);
+            _exportHouses.Add((town, i, world, model));
+            return;
+        }
+        var r = BadWorldOverrides.Resolve(HouseId(town, i), world, HouseAsset(town, i));
+        switch (r.Outcome)
+        {
+            case Outcome.Delete:
+                Site.Discard(cap);
+                return;
+            case Outcome.Change when r.Asset != HouseAsset(town, i):
+                Site.Discard(cap);
+                BadWorldOverrides.AddForeign(HouseId(town, i), r.Asset, r.Xform);
+                return;
+            case Outcome.Change:
+            {
+                var t = BadWorldGodot.ToGodot(r.Xform);
+                // Same height above the ground as where it was generated (its foundation follows the ground).
+                var w = G.World;
+                float above = world.Origin.Y - w.GroundHeight(world.Origin.X, world.Origin.Z);
+                var to = new Transform3D(new Basis(Vector3.Up, BadWorldGodot.YawOf(t)), new Vector3(t.Origin.X, w.GroundHeight(t.Origin.X, t.Origin.Z) + above, t.Origin.Z));
+                site.Merge(cap, site.Inv * to * world.AffineInverse() * site.Xf);
+                return;
+            }
+            default:
+                site.Merge(cap, Transform3D.Identity);   // (a conflict: built where generated)
+                return;
+        }
+    }
 
     static bool Noor(Flora k) => NoorFlora.Ready && NoorFlora.Sets.ContainsKey(k);
 
@@ -143,12 +197,25 @@ public static class NfBadWorld
         // Settlements and POIs: built from code, each its own model; movable, not deletable.
         string[] locks = [Placement.LockDelete, Placement.LockReplace, Placement.LockTilt];   // Settlement/Poi keep only a heading (Rot)
         export.Writer.NameLayer("settlements", "Settlements");
+        export.Writer.NameLayer("houses", "Houses");
         foreach (var s in w.Settlements.Where(s => export.InRegion(s.X, s.Z)))
         {
+            // The town without its homes (square, shops, tavern, the house for sale: gameplay, so locked) and each
+            // home as its own object Tom can delete, move, turn or swap for his own model.
+            _exportHouses = new();
             var node = StructureBuilder.BuildSettlement(s, w);
+            var houses = _exportHouses;
+            _exportHouses = null;
             node.Transform = Transform3D.Identity;   // its own space: the export places it
             export.NodeAsset(SettlementId(s), s.Name, "settlements", BadWorldExporter.WithStandardMaterials(node), placeable: false);
             export.AddLocked("settlements", SettlementId(s), SettlementId(s), BadWorldGodot.Placed(new Vector3(s.X, s.Y, s.Z), s.Rot), s.Name, locks, s.Kind.ToString());
+            foreach (var (town, hi, world, model) in houses)
+            {
+                string name = $"{town.Name} house {hi + 1}";
+                export.NodeAsset(HouseAsset(town, hi), name, "houses", BadWorldExporter.WithStandardMaterials(model), placeable: false);
+                // A home keeps only its heading (it's rebuilt standing on the ground): no tilt.
+                export.AddLocked("houses", HouseId(town, hi), HouseAsset(town, hi), world, name, [Placement.LockTilt], town.Kind.ToString());
+            }
         }
         export.Writer.NameLayer("pois", "Points of interest");
         foreach (var p in w.Pois.Where(p => export.InRegion(p.X, p.Z)))
@@ -171,6 +238,21 @@ public static class NfBadWorld
 
     // ------------------------------------------------------------------ test
 
+    /// <summary>Every triangle a built site draws, as rounded (cm) corner triples, for comparing two builds. Frees the node.</summary>
+    static HashSet<(Vector3I, Vector3I, Vector3I)> Triangles(Node3D root)
+    {
+        var set = new HashSet<(Vector3I, Vector3I, Vector3I)>();
+        Vector3I R(Vector3 v) => new((int)MathF.Round(v.X * 100), (int)MathF.Round(v.Y * 100), (int)MathF.Round(v.Z * 100));
+        foreach (var mi in root.FindChildren("*", nameof(MeshInstance3D), true, false).Cast<MeshInstance3D>())
+            for (int s = 0; s < mi.Mesh.GetSurfaceCount(); s++)
+            {
+                var v = mi.Mesh.SurfaceGetArrays(s)[(int)Mesh.ArrayType.Vertex].AsVector3Array();
+                for (int k = 0; k + 2 < v.Length; k += 3) set.Add((R(v[k]), R(v[k + 1]), R(v[k + 2])));
+            }
+        root.Free();
+        return set;
+    }
+
     /// <summary><c>--badworldtest=x,z</c>: start a game, stand there, report what was applied, quit.</summary>
     public static async Task RunTest(Node main, string at)
     {
@@ -187,7 +269,18 @@ public static class NfBadWorld
         foreach (var chunk in BadWorldOverrides.Set.Overrides.Changes.Where(c => c.Id.Contains(":plant/"))
                      .Select(c => ((int)Math.Floor(c.Expect.Position.X / cs), (int)Math.Floor(c.Expect.Position.Z / cs))).Distinct())
             ApplyPlants(Foliage.Generate(G.World, chunk.Item1 * cs, chunk.Item2 * cs, cs));
-        int conflicts = BadWorldReport.Print(GameWorld.I.GetChildren().OfType<BadWorldPlaced>().FirstOrDefault());
+        // Towns: build the nearest one with Tom's house changes and without, and compare every triangle: only the
+        // houses he changed may differ.
+        int conflicts = BadWorldReport.Print(GameWorld.I.GetChildren().OfType<BadWorldPlaced>().FirstOrDefault());   // (before the rebuilds below reset the record)
+        var town = G.World.Settlements.OrderBy(s => new Vector2(s.X - x, s.Z - z).Length()).First();
+        var with = Triangles(StructureBuilder.BuildSettlement(town, G.World));
+        string path = BadWorldOverrides.Path;
+        BadWorldOverrides.Disable();
+        var without = Triangles(StructureBuilder.BuildSettlement(town, G.World));
+        BadWorldOverrides.Load(path);
+        int kept = without.Count(t => with.Contains(t));
+        GD.Print($"[badworldtest] town {town.Name}: {without.Count:N0} triangles as generated, {with.Count:N0} with changes; " +
+                 $"{kept:N0} identical, {without.Count - kept:N0} gone or moved, {with.Count - kept:N0} new (moved)");
         foreach (var p in G.World.Pois.Where(p => new Vector2(p.X - x, p.Z - z).Length() < 800))
             GD.Print($"[badworldtest] poi {p.Id} {p.Kind} at {p.X:0.0},{p.Y:0.0},{p.Z:0.0} rot {Mathf.RadToDeg(p.Rot):0}°");
         main.GetTree().Quit(conflicts == 0 ? 0 : 1);

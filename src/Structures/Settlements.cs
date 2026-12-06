@@ -271,11 +271,15 @@ public static class Settlements
                     _ => r.Chance(0.5f) ? WallStyle.Log : WallStyle.Painted,
                 },
             };
+            // BadWORLD: a house Tom changed (or one being exported on its own) is built into a capture first:
+            // same random draws and lot as always, so every other building stays exactly as it was.
+            var cap = NfBadWorld.CapturesHouse(st, i) ? s.BeginCapture() : null;
             var br = Place(b, 4.5f);
-            if (br == null) break;
+            if (br == null) { if (cap != null) { s.EndCapture(cap); Site.Discard(cap); } break; }
             Furn.Interior(s, br, "home");
             Yard(s, br, r);
             if (r.Chance(0.6f)) s.Spawn("villager", br.T, new Vector3(br.S.DoorX + 0.8f, 0, br.S.D / 2 + (b.Porch ? 1.0f : 1.6f)));
+            if (cap != null) { s.EndCapture(cap); NfBadWorld.HouseBuilt(s, st, i, br.T, cap); }
         }
 
         // ---- square: board, well, benches, monument, lamp posts
