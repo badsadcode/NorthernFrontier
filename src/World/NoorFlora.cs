@@ -12,7 +12,12 @@ namespace NF;
 /// </summary>
 public static class NoorFlora
 {
-    public class Variant { public Mesh[] Lod = new Mesh[3]; public float Height; }
+    public class Variant { public Mesh[] Lod = new Mesh[3]; public float Height; public string Species = ""; public string File = "";
+        /// <summary>File drawn at this size in the game (a pack plant pre-shrunk to sit in Noor's scaled set).</summary>
+        public float FileScale = 1f; }
+
+    /// <summary>Which variant a plant uses: from where it was generated, so moving it (BadWORLD) keeps its look.</summary>
+    public static int VariantOf(PlantInst p) => (int)(Hash.U(p.VarX, p.VarZ, 77) % (uint)Sets[p.Kind].Length);
     public static readonly Dictionary<Flora, Variant[]> Sets = new();
     static readonly List<ShaderMaterial> _mats = new();
     public static bool Ready;
@@ -61,7 +66,7 @@ public static class NoorFlora
                 for (int v = 1; v <= 10; v++)
                 {
                     float height = ReadHeight(manifest, v - 1);
-                    var vr = new Variant { Height = height };
+                    var vr = new Variant { Height = height, Species = $"{sp}_{v:00}" };
                     // textured exports ship LOD0/1/3 (lighter meshes): close = LOD0, middle = LOD1; older ones LOD1/2/3
                     bool textured = ResourceLoader.Exists($"res://assets/noor/{dir}/{sp}_{v:00}_LOD0.glb");
                     int[] files = textured ? new[] { 0, 1, 3 } : new[] { 1, 2, 3 };
@@ -70,6 +75,7 @@ public static class NoorFlora
                         string path = $"res://assets/noor/{dir}/{sp}_{v:00}_LOD{files[b]}.glb";
                         if (!ResourceLoader.Exists(path)) continue;
                         vr.Lod[b] = Extract(path, shader, deciduous, height, files[b] == 3);
+                        if (b < 2 && vr.Lod[b] != null) vr.File = path;   // the middle detail level, for BadWORLD and placing
                     }
                     if (vr.Lod[0] != null) list.Add(vr);
                 }
@@ -107,7 +113,7 @@ public static class NoorFlora
                     var probe = Extract(p0, shader, deciduous, 10f, false, true);
                     if (probe == null) continue;
                     float h = probe.GetAabb().End.Y;
-                    var vr = new Variant { Height = h };
+                    var vr = new Variant { Height = h, Species = $"{sp}_{letter}", File = ResourceLoader.Exists(p1) ? p1 : p0 };   // BadWORLD shows and places by these
                     for (int si = 0; si < probe.GetSurfaceCount(); si++) (probe.SurfaceGetMaterial(si) as ShaderMaterial)?.SetShaderParameter("tree_height", h);
                     vr.Lod[0] = probe;
                     vr.Lod[1] = ResourceLoader.Exists(p1) ? Extract(p1, shader, deciduous, h, false, true) : vr.Lod[0];
@@ -115,6 +121,7 @@ public static class NoorFlora
                     {
                         // mixed into Noor's set, which is drawn at Noor's scale: pre-shrink so the pack plant keeps its own size
                         if (noorScale != 1f) for (int b = 0; b < 2; b++) if (vr.Lod[b] is ArrayMesh am) vr.Lod[b] = ScaledCopy(am, 1f / noorScale);
+                        vr.FileScale = 1f / noorScale;
                     }
                     else if (Foliage.IsTree[(int)kind])
                     {

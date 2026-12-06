@@ -212,7 +212,7 @@ public partial class TerrainSystem : Node3D
             }
             cd.Faces = faces;
         }
-        if (withPlants) cd.Plants = Foliage.Generate(W, x0, z0, ChunkSize);
+        if (withPlants) cd.Plants = NfBadWorld.ApplyPlants(Foliage.Generate(W, x0, z0, ChunkSize));   // with Tom's BadWORLD changes
         return cd;
     }
 
@@ -310,7 +310,7 @@ public partial class TerrainSystem : Node3D
             if (noor)
             {
                 var vs = NoorFlora.Sets[p.Kind];
-                variant = (int)(Hash.U((int)p.Pos.X, (int)p.Pos.Z, 77) % (uint)vs.Length);
+                variant = NoorFlora.VariantOf(p);
                 band = d < Band0 ? 0 : d < Band1 ? 1 : 2;
                 if (vs[variant].Lod[band] == null) { if (band == 2 && !Foliage.IsTree[f]) continue; band = vs[variant].Lod[1] != null ? 1 : 0; }
                 scale *= NoorFlora.ScaleOf(p.Kind);

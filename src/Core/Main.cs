@@ -38,11 +38,15 @@ public partial class Main : Node
 			AddChild(shot); return;
 		}
 		Foliage.Build();
+		// BadWORLD: write the generated world for the editor and quit (--badworld-export=<dir>)
+		if (BadWorld.Godot.BadWorldExporter.FromCommandLine() is { } badworld) { NfBadWorld.Export(badworld, this); GetTree().Quit(); return; }
 		TreeImpostors.Bake(this);   // far trees: pictures of the real trees, rendered once at start-up
 		// start generating the territory right away; the menu is up while it runs
 		WorldGen.Progress = s => GenStage = s;
 		_gen = Task.Run(() => WorldGen.Generate());
 		Ui.Init(this);
+		// BadWORLD: start a game, stand at x,z, report which of Tom's changes were applied (--badworldtest=x,z)
+		if (args.FirstOrDefault(a => a.StartsWith("--badworldtest=")) is { } bwt) { NewGame("Tester", "", "hunter", 1); _ = NfBadWorld.RunTest(this, bwt.Split('=', 2)[1]); return; }
 		int ai = Array.IndexOf(args, "--autoplay");
 		if (ai >= 0) Settings.PauseOnFocusLoss = false; // dev runs must keep going in the background
 		if (ai >= 0 && Array.IndexOf(args, "--uncapped") >= 0) { Settings.VSync = false; Settings.FpsLimit = 0; }   // --perf: real frame times
@@ -141,6 +145,7 @@ public partial class Main : Node
 		while (!_gen.IsCompleted) await ToSignal(GetTree().CreateTimer(0.1), SceneTreeTimer.SignalName.Timeout);
 		if (_gen.IsFaulted) { GD.PushError(_gen.Exception?.ToString()); Ui.ShowDoc("Error", "World generation failed:\n" + _gen.Exception?.InnerException?.Message); return false; }
 		G.World = _gen.Result;
+		NfBadWorld.Load(G.World);   // Tom's changes from BadWORLD (none: the world as generated)
 		return true;
 	}
 
@@ -184,6 +189,7 @@ public partial class Main : Node
 		_game = new GameWorld { Name = "Game" };
 		AddChild(_game);
 		_game.Init(isNew);
+		if (BadWorld.Godot.BadWorldOverrides.Active) _game.AddChild(new BadWorld.Godot.BadWorldPlaced { Make = NfBadWorld.Make });
 		WaitForGround(isNew);
 	}
 

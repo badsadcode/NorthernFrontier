@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 
 namespace NF;
@@ -39,8 +40,12 @@ public class Site
     public readonly WorldMap W;
     public readonly Transform3D Xf, Inv;
     public readonly Node3D Root;
-    public readonly MeshKit Main = new(), Metal = new(), Glass = new(), GlassDark = new();
-    public readonly List<Vector3> Col = new();
+    // (Properties, not fields: a capture swaps them for one building's own kits; see BeginCapture.)
+    public MeshKit Main { get; private set; } = new();
+    public MeshKit Metal { get; private set; } = new();
+    public MeshKit Glass { get; private set; } = new();
+    public MeshKit GlassDark { get; private set; } = new();
+    public List<Vector3> Col { get; private set; } = new();
     public readonly Rng R;
     public readonly string Prefix;
     int _c;
@@ -57,6 +62,71 @@ public class Site
     }
 
     public string NextId() => $"{Prefix}_c{_c++}";
+
+    int _added;
+    Node3D _captureNodes;
+    /// <summary>Nodes added so far (captured ones included): ids built from it stay the same whether or not a
+    /// building was captured.</summary>
+    public int NodeCount => _added;
+
+    /// <summary>One building's geometry, collision and nodes, built apart from the rest of the site.</summary>
+    public sealed class Capture
+    {
+        public MeshKit Main = new(), Metal = new(), Glass = new(), GlassDark = new();
+        public List<Vector3> Col = new();
+        public Node3D Nodes = new() { Name = "Captured" };
+        internal MeshKit OMain, OMetal, OGlass, OGlassDark;
+        internal List<Vector3> OCol;
+    }
+
+    /// <summary>
+    /// Until <see cref="EndCapture"/>, everything built goes into the capture instead of the site (BadWORLD: a
+    /// building Tom moved, deleted or swapped, or one exported on its own). Random draws and claimed lots are the
+    /// site's as usual, so the rest of the site comes out exactly the same.
+    /// </summary>
+    public Capture BeginCapture()
+    {
+        var c = new Capture { OMain = Main, OMetal = Metal, OGlass = Glass, OGlassDark = GlassDark, OCol = Col };
+        Main = c.Main; Metal = c.Metal; Glass = c.Glass; GlassDark = c.GlassDark; Col = c.Col;
+        _captureNodes = c.Nodes;
+        return c;
+    }
+
+    public void EndCapture(Capture c)
+    {
+        Main = c.OMain; Metal = c.OMetal; Glass = c.OGlass; GlassDark = c.OGlassDark; Col = c.OCol;
+        _captureNodes = null;
+    }
+
+    /// <summary>Put a captured building into the site, moved by <paramref name="delta"/> (site-local).</summary>
+    public void Merge(Capture c, Transform3D delta)
+    {
+        void Kit(MeshKit from, MeshKit to)
+        {
+            for (int i = 0; i < from.V.Count; i++)
+            {
+                to.V.Add(delta * from.V[i]);
+                to.Nrm.Add((delta.Basis * from.Nrm[i]).Normalized());
+                to.Col.Add(from.Col[i]);
+                to.UV.Add(from.UV[i]);
+            }
+        }
+        Kit(c.Main, Main); Kit(c.Metal, Metal); Kit(c.Glass, Glass); Kit(c.GlassDark, GlassDark);
+        foreach (var p in c.Col) Col.Add(delta * p);
+        foreach (var n in c.Nodes.GetChildren().OfType<Node3D>().ToList())
+        {
+            c.Nodes.RemoveChild(n);
+            n.Transform = delta * n.Transform;
+            Root.AddChild(n);
+        }
+        c.Nodes.Free();
+    }
+
+    /// <summary>A node added to the site by name: in the current capture (a building being built on its own) or the site.</summary>
+    public T GetNode<T>(string name) where T : Node => _captureNodes?.GetNodeOrNull<T>(name) ?? Root.GetNode<T>(name);
+
+    /// <summary>Forget a captured building (deleted, or swapped for another model).</summary>
+    public static void Discard(Capture c) => c.Nodes.Free();
 
     public bool Free(float x, float z, float r)
     {
@@ -151,7 +221,7 @@ public class Site
         if (solid) ColBox(t, c, r * 1.5f);
     }
 
-    public T Add<T>(T n, Transform3D t) where T : Node3D { n.Transform = t * n.Transform; Root.AddChild(n); return n; }
+    public T Add<T>(T n, Transform3D t) where T : Node3D { n.Transform = t * n.Transform; (_captureNodes ?? Root).AddChild(n); _added++; return n; }
 
     public Interactable Interact(string kind, string prompt, Transform3D t, Vector3 pos, Vector3 size)
     {

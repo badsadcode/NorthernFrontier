@@ -206,7 +206,8 @@ public partial class CharacterRig : Node3D
         var shR = BoneWorld(_bShoulderR); var shL = BoneWorld(_bShoulderL); var chest = BoneWorld(_bChest);
         var aimRaw = AimDir.LengthSquared() > 0.01f ? AimDir.Normalized() : fwd;
         // light smoothing: the aim ray can jump between near and far hits (grass, branches)
-        _aimS = _aimS.LengthSquared() < 0.5f ? aimRaw : _aimS.Slerp(aimRaw, M.Clamp01(dt * 30f)).Normalized();
+        var aimL = _aimS.Lerp(aimRaw, M.Clamp01(dt * 30f));
+        _aimS = _aimS.LengthSquared() < 0.5f || aimL.LengthSquared() < 0.01f ? aimRaw : aimL.Normalized();   // (Lerp: Slerp throws on near-parallel or opposite vectors)
         var aim = _aimS;
         Basis wb; Vector3 origin;
         if (_heldKind == "bow")
